@@ -5,9 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-site-verification" content="ov_-mSo8RlyC5uygdOj1x7rpWULJNLaK7E_l0Jd7Lt0" />
 <title>ابزارکده — مجموعه ابزارهای آنلاین</title>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;900&family=Orbitron:wght@500;700;900&display=swap');
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;900&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+
+<style>
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
   :root {
@@ -416,7 +419,6 @@
     background: linear-gradient(135deg, rgba(239,68,68,0.5), rgba(236,72,153,0.35));
     border-color: #ef4444;
   }
-  .key.zero { grid-column: span 2; aspect-ratio: auto; }
 
   .ripple {
     position: absolute; border-radius: 50%; background: rgba(255,255,255,0.4);
@@ -632,6 +634,11 @@
     .result { font-size: 1.9rem; }
     .key { font-size: 0.9rem; border-radius: 12px; }
     .keys { gap: 6px; }
+    /* اورب‌ها روی موبایل سبک‌تر بشن تا افت فریم نده */
+    .bg-orb { filter: blur(50px); opacity: 0.3; animation: none !important; }
+    .orb1 { width: 220px; height: 220px; }
+    .orb2 { width: 200px; height: 200px; }
+    .orb3 { display: none; }
   }
 </style>
 </head>
@@ -664,33 +671,33 @@
   <div class="tools-grid">
 
     <button type="button" class="tool-card" data-open="calculatorModal">
-      <div class="tool-icon">🧮</div>
-      <div class="tool-title">ماشین‌حساب</div>
-      <div class="tool-desc">ماشین‌حساب حرفه‌ای با تاریخچه، پشتیبانی از صفحه‌کلید و طراحی مدرن.</div>
-      <div class="tool-footer">
+      <span class="tool-icon">🧮</span>
+      <span class="tool-title">ماشین‌حساب</span>
+      <span class="tool-desc">ماشین‌حساب حرفه‌ای با تاریخچه، پشتیبانی از صفحه‌کلید و طراحی مدرن.</span>
+      <span class="tool-footer">
         <span>باز کردن ابزار</span>
         <span class="arrow">←</span>
-      </div>
+      </span>
     </button>
 
     <button type="button" class="tool-card" data-open="converterModal">
-      <div class="tool-icon">📐</div>
-      <div class="tool-title">تبدیل واحد</div>
-      <div class="tool-desc">تبدیل سریع واحدهای طول، وزن و دما با دقت بالا.</div>
-      <div class="tool-footer">
+      <span class="tool-icon">📐</span>
+      <span class="tool-title">تبدیل واحد</span>
+      <span class="tool-desc">تبدیل سریع واحدهای طول، وزن و دما با دقت بالا.</span>
+      <span class="tool-footer">
         <span>باز کردن ابزار</span>
         <span class="arrow">←</span>
-      </div>
+      </span>
     </button>
 
     <div class="tool-card soon">
-      <div class="tool-icon">🔜</div>
-      <div class="tool-title">به‌زودی...</div>
-      <div class="tool-desc">ابزارهای بیشتری در راه هستند. با ما همراه باشید!</div>
-      <div class="tool-footer">
+      <span class="tool-icon">🔜</span>
+      <span class="tool-title">به‌زودی...</span>
+      <span class="tool-desc">ابزارهای بیشتری در راه هستند. با ما همراه باشید!</span>
+      <span class="tool-footer">
         <span class="soon-badge">در حال ساخت</span>
         <span class="arrow">⏳</span>
-      </div>
+      </span>
     </div>
 
   </div>
@@ -702,14 +709,14 @@
 </footer>
 
 <!-- ===== مودال ماشین‌حساب ===== -->
-<div class="modal-overlay" id="calculatorModal" data-modal>
+<div class="modal-overlay" id="calculatorModal" data-modal role="dialog" aria-modal="true" aria-labelledby="calcModalTitle">
   <div class="modal-window">
     <div class="modal-header">
-      <div class="modal-title">
+      <div class="modal-title" id="calcModalTitle">
         <span class="dot"></span>
         <span>🧮 ماشین‌حساب</span>
       </div>
-      <button type="button" class="modal-close" data-close>✕</button>
+      <button type="button" class="modal-close" data-close aria-label="بستن">✕</button>
     </div>
     <div class="modal-body">
 
@@ -721,7 +728,7 @@
         <button type="button" class="history-toggle" id="historyToggle">تاریخچه</button>
       </div>
 
-      <div class="display">
+      <div class="display" aria-live="polite">
         <div class="expression" id="expression"></div>
         <div class="result" id="result">0</div>
       </div>
@@ -749,8 +756,9 @@
         <button type="button" class="key num" data-action="num" data-value="3">3</button>
         <button type="button" class="key op" data-action="op" data-value="+">+</button>
 
+        <!-- 4 ستون: ± ، 0 ، . ، = -->
         <button type="button" class="key func" data-action="sign">±</button>
-        <button type="button" class="key num zero" data-action="num" data-value="0">0</button>
+        <button type="button" class="key num" data-action="num" data-value="0">0</button>
         <button type="button" class="key num" data-action="num" data-value=".">.</button>
         <button type="button" class="key equals" data-action="equals">=</button>
       </div>
@@ -762,14 +770,14 @@
 </div>
 
 <!-- ===== مودال تبدیل واحد ===== -->
-<div class="modal-overlay" id="converterModal" data-modal>
+<div class="modal-overlay" id="converterModal" data-modal role="dialog" aria-modal="true" aria-labelledby="convModalTitle">
   <div class="modal-window">
     <div class="modal-header">
-      <div class="modal-title">
+      <div class="modal-title" id="convModalTitle">
         <span class="dot" style="background: var(--accent3); box-shadow: 0 0 10px var(--accent3);"></span>
         <span>📐 تبدیل واحد</span>
       </div>
-      <button type="button" class="modal-close" data-close>✕</button>
+      <button type="button" class="modal-close" data-close aria-label="بستن">✕</button>
     </div>
     <div class="modal-body">
       <div class="converter">
@@ -786,12 +794,12 @@
         <div class="conv-row">
           <div class="conv-label">مقدار</div>
           <div class="conv-input-wrap">
-            <input type="number" class="conv-input" id="convFromValue" value="1" step="any">
+            <input type="text" inputmode="decimal" class="conv-input" id="convFromValue" value="1" autocomplete="off">
             <select class="conv-select" id="convFromUnit"></select>
           </div>
         </div>
 
-        <button type="button" class="swap-btn" id="convSwap" title="جابه‌جایی واحدها">⇅</button>
+        <button type="button" class="swap-btn" id="convSwap" title="جابه‌جایی واحدها" aria-label="جابه‌جایی واحدها">⇅</button>
 
         <div class="conv-row">
           <div class="conv-label">تبدیل به</div>
@@ -800,7 +808,7 @@
           </div>
         </div>
 
-        <div class="conv-result" id="convResult">—</div>
+        <div class="conv-result" id="convResult" aria-live="polite">—</div>
 
       </div>
     </div>
@@ -808,14 +816,14 @@
 </div>
 
 <!-- ===== مودال درباره ما ===== -->
-<div class="modal-overlay" id="aboutModal" data-modal>
+<div class="modal-overlay" id="aboutModal" data-modal role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
   <div class="modal-window">
     <div class="modal-header">
-      <div class="modal-title">
+      <div class="modal-title" id="aboutModalTitle">
         <span class="dot" style="background: var(--accent); box-shadow: 0 0 10px var(--accent);"></span>
         <span>💡 درباره ما</span>
       </div>
-      <button type="button" class="modal-close" data-close>✕</button>
+      <button type="button" class="modal-close" data-close aria-label="بستن">✕</button>
     </div>
     <div class="modal-body">
       <div class="about-content">
@@ -850,20 +858,32 @@
 document.addEventListener('DOMContentLoaded', function () {
 
   /* ============ مدیریت مودال‌ها ============ */
+  var lastFocused = null;
+
   function openModal(id) {
     var m = document.getElementById(id);
     if (!m) return;
     document.querySelectorAll('.modal-overlay.open').forEach(function(el){
       el.classList.remove('open');
     });
+    lastFocused = document.activeElement;
     m.classList.add('open');
     document.body.classList.add('modal-open');
+    // فوکوس روی دکمه بستن
+    var closeBtn = m.querySelector('[data-close]');
+    if (closeBtn) setTimeout(function(){ closeBtn.focus(); }, 50);
   }
   function closeModal(m) {
     if (typeof m === 'string') m = document.getElementById(m);
     if (!m) return;
     m.classList.remove('open');
-    document.body.classList.remove('modal-open');
+    if (!document.querySelector('.modal-overlay.open')) {
+      document.body.classList.remove('modal-open');
+    }
+    if (lastFocused && typeof lastFocused.focus === 'function') {
+      lastFocused.focus();
+      lastFocused = null;
+    }
   }
 
   document.querySelectorAll('[data-open]').forEach(function(btn){
@@ -884,10 +904,20 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
+  // فوکوس‌تراپ ساده
   document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape') {
-      var openM = document.querySelector('.modal-overlay.open');
-      if (openM) closeModal(openM);
+    var openM = document.querySelector('.modal-overlay.open');
+    if (!openM) return;
+    if (e.key === 'Escape') { closeModal(openM); return; }
+    if (e.key !== 'Tab') return;
+    var focusables = openM.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+    if (!focusables.length) return;
+    var first = focusables[0];
+    var last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault(); last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault(); first.focus();
     }
   });
 
@@ -907,9 +937,15 @@ document.addEventListener('DOMContentLoaded', function () {
   var expression = '';
   var justCalculated = false;
   var history = [];
+
+  // ✅ باگ #3: تاریخچه به‌صورت آبجکت ذخیره می‌شه
   try {
-    history = JSON.parse(localStorage.getItem('calc_history') || '[]');
-    if (!Array.isArray(history)) history = [];
+    var raw = JSON.parse(localStorage.getItem('calc_history_v2') || '[]');
+    if (Array.isArray(raw)) {
+      history = raw.filter(function(item){
+        return item && typeof item === 'object' && 'expr' in item && 'result' in item;
+      });
+    }
   } catch (e) { history = []; }
 
   function renderCalc() {
@@ -954,13 +990,25 @@ document.addEventListener('DOMContentLoaded', function () {
     renderCalc();
   }
 
+  // ✅ باگ اصلی: تقسیم بر صفر حالا پیام واضح می‌ده
   function calculate() {
     if (!expression && currentInput === '0') return;
     var fullExpr = expression + currentInput;
     try {
       if (!/^[0-9+\-*/.]+$/.test(fullExpr)) throw new Error('invalid');
+
+      // بررسی صریح تقسیم بر صفر
+      if (/\/\s*0(\.0*)?(?![0-9])/.test(fullExpr)) {
+        throw new Error('div0');
+      }
+
       var result = Function('"use strict"; return (' + fullExpr + ')')();
-      if (!isFinite(result)) throw new Error('div0');
+
+      if (!isFinite(result) || isNaN(result)) {
+        // اگر NaN شد یعنی چیزی شبیه 0/0 بوده
+        throw new Error('div0');
+      }
+
       var finalResult = Math.round(result * 1e10) / 1e10;
       expressionEl.textContent = fullExpr + ' =';
       expression = '';
@@ -969,10 +1017,16 @@ document.addEventListener('DOMContentLoaded', function () {
       resultEl.classList.add('flash');
       setTimeout(function () { resultEl.classList.remove('flash'); }, 300);
       justCalculated = true;
-      addCalcHistory(fullExpr + ' = ' + finalResult);
+      addCalcHistory(fullExpr, finalResult);
     } catch (e) {
-      resultEl.textContent = 'خطا';
+      // پیام خطای مخصوص تقسیم بر صفر
+      if (e.message === 'div0') {
+        resultEl.textContent = '÷ صفر مجاز نیست';
+      } else {
+        resultEl.textContent = 'خطا';
+      }
       resultEl.classList.add('error');
+      expressionEl.textContent = fullExpr;
       currentInput = '0';
       expression = '';
       justCalculated = true;
@@ -1012,10 +1066,10 @@ document.addEventListener('DOMContentLoaded', function () {
     renderCalc();
   }
 
-  function addCalcHistory(item) {
-    history.unshift(item);
+  function addCalcHistory(expr, result) {
+    history.unshift({ expr: expr, result: result });
     if (history.length > 30) history.pop();
-    try { localStorage.setItem('calc_history', JSON.stringify(history)); } catch (e) {}
+    try { localStorage.setItem('calc_history_v2', JSON.stringify(history)); } catch (e) {}
     renderCalcHistory();
   }
 
@@ -1025,20 +1079,21 @@ document.addEventListener('DOMContentLoaded', function () {
       return;
     }
     historyEl.innerHTML = '';
-    for (var i = 0; i < history.length; i++) {
-      (function (idx) {
-        var div = document.createElement('div');
-        div.className = 'history-item';
-        div.textContent = history[idx];
-        div.addEventListener('click', function () {
-          var parts = history[idx].split(' = ');
-          currentInput = parts[parts.length - 1];
-          justCalculated = false;
-          renderCalc();
-        });
-        historyEl.appendChild(div);
-      })(i);
-    }
+    history.forEach(function(item){
+      var div = document.createElement('div');
+      div.className = 'history-item';
+      div.textContent = item.expr + ' = ' + item.result;
+      div.addEventListener('click', function () {
+        // ✅ باگ #3: به‌جای split، مستقیم از result آبجکت استفاده می‌کنیم
+        currentInput = String(item.result);
+        expression = '';
+        justCalculated = true;
+        renderCalc();
+        historyEl.classList.remove('open');
+        historyToggle.classList.remove('active');
+      });
+      historyEl.appendChild(div);
+    });
   }
 
   historyToggle.addEventListener('click', function () {
@@ -1086,29 +1141,33 @@ document.addEventListener('DOMContentLoaded', function () {
     handleCalcAction(btn);
   });
 
+  // ✅ باگ #1: نگاشت درست کیبورد (اکشن‌ها نه مقدار)
   var keyMap = {
     '0':'0','1':'1','2':'2','3':'3','4':'4','5':'5','6':'6','7':'7','8':'8','9':'9',
     '.':'.', ',':'.',
     '+':'+', '-':'-', '*':'*', '/':'/',
     'x':'*', 'X':'*',
-    'Enter':'=',
-    '=':'=',
+    'Enter':'equals', '=':'equals',
     'Backspace':'backspace',
-    '%':'%'
+    'Delete':'clear',
+    'Escape':'clear',
+    '%':'percent'
   };
+
   document.addEventListener('keydown', function (e) {
     if (!calculatorModal.classList.contains('open')) return;
-    var key = keyMap[e.key];
-    if (!key) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var mapped = keyMap[e.key];
+    if (!mapped) return;
     e.preventDefault();
+
     var targetBtn = null;
-    if (key === '=' || key === 'backspace' || key === '%') {
-      var actionName = key === '=' ? 'equals' : key;
-      targetBtn = keysEl.querySelector('[data-action="' + actionName + '"]');
-    } else if (['+','-','*','/'].indexOf(key) !== -1) {
-      targetBtn = keysEl.querySelector('[data-action="op"][data-value="' + key + '"]');
+    if (['equals','backspace','clear','percent'].indexOf(mapped) !== -1) {
+      targetBtn = keysEl.querySelector('[data-action="' + mapped + '"]');
+    } else if (['+','-','*','/'].indexOf(mapped) !== -1) {
+      targetBtn = keysEl.querySelector('[data-action="op"][data-value="' + mapped + '"]');
     } else {
-      targetBtn = keysEl.querySelector('[data-action="num"][data-value="' + key + '"]');
+      targetBtn = keysEl.querySelector('[data-action="num"][data-value="' + mapped + '"]');
     }
     if (targetBtn) {
       targetBtn.classList.add('pressed');
@@ -1128,8 +1187,6 @@ document.addEventListener('DOMContentLoaded', function () {
   var convResult = document.getElementById('convResult');
   var convSwap = document.getElementById('convSwap');
 
-  // data-name = نام فارسی تمیز
-  // data-symbol = نماد انگلیسی برای نمایش مقدار
   var unitsData = {
     length: {
       base: 'm',
@@ -1195,8 +1252,21 @@ document.addEventListener('DOMContentLoaded', function () {
     return rounded.toLocaleString('en-US', { maximumFractionDigits: 6 });
   }
 
+  // ✅ باگ #4: ورودی تبدیل واحد حالا type=text هست و به‌صورت دستی parse می‌شه
+  function parseConvInput(str) {
+    if (!str) return NaN;
+    var cleaned = String(str).replace(/[^0-9.\-]/g, '');
+    // فقط یک منفی در ابتدا و یک نقطه مجاز باشه
+    var neg = cleaned.startsWith('-') ? '-' : '';
+    cleaned = cleaned.replace(/-/g, '');
+    var parts = cleaned.split('.');
+    var joined = parts.shift() + (parts.length ? '.' + parts.join('') : '');
+    var n = parseFloat(neg + joined);
+    return n;
+  }
+
   function convert() {
-    var value = parseFloat(convFromValue.value);
+    var value = parseConvInput(convFromValue.value);
     if (isNaN(value)) { convResult.textContent = '—'; return; }
     var from = convFromUnit.value;
     var to = convToUnit.value;
@@ -1255,4 +1325,4 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 
 </body>
-  </html>
+</html>
