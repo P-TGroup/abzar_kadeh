@@ -166,6 +166,8 @@
   .tool-card:nth-child(3) { animation-delay: 0.3s; }
   .tool-card:nth-child(4) { animation-delay: 0.4s; }
   .tool-card:nth-child(5) { animation-delay: 0.5s; }
+  .tool-card:nth-child(6) { animation-delay: 0.6s; }
+  .tool-card:nth-child(7) { animation-delay: 0.7s; }
   @keyframes cardIn {
     from { opacity: 0; transform: translateY(20px) scale(0.96); }
     to { opacity: 1; transform: translateY(0) scale(1); }
@@ -205,6 +207,21 @@
     background: linear-gradient(135deg, rgba(34,197,94,0.25), rgba(6,182,212,0.15));
     border-color: rgba(34,197,94,0.3);
     box-shadow: 0 0 25px -10px #22c55e;
+  }
+  .tool-card:nth-child(5) .tool-icon {
+    background: linear-gradient(135deg, rgba(239,68,68,0.25), rgba(245,158,11,0.15));
+    border-color: rgba(239,68,68,0.3);
+    box-shadow: 0 0 25px -10px #ef4444;
+  }
+  .tool-card:nth-child(6) .tool-icon {
+    background: linear-gradient(135deg, rgba(59,130,246,0.25), rgba(168,85,247,0.15));
+    border-color: rgba(59,130,246,0.3);
+    box-shadow: 0 0 25px -10px #3b82f6;
+  }
+  .tool-card:nth-child(7) .tool-icon {
+    background: linear-gradient(135deg, rgba(236,72,153,0.25), rgba(168,85,247,0.15));
+    border-color: rgba(236,72,153,0.3);
+    box-shadow: 0 0 25px -10px var(--accent2);
   }
   .tool-title { font-size: 1.15rem; font-weight: 700; }
   .tool-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.7; flex: 1; }
@@ -902,6 +919,31 @@
   }
   .g2048-overlay-btn:active { transform: scale(0.95); }
 
+  /* دکمه‌های کنترل ۲۰۴۸ */
+  .g2048-controls {
+    display: flex; flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .g2048-controls .ctrl-row {
+    display: flex; gap: 6px;
+  }
+  .g2048-ctrl-btn {
+    width: 52px; height: 52px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    color: var(--text);
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .g2048-ctrl-btn:hover { background: rgba(168,85,247,0.2); border-color: var(--accent); }
+  .g2048-ctrl-btn:active { transform: scale(0.9); background: rgba(168,85,247,0.35); }
+
   /* بازی مار */
   .snake-info {
     display: flex; align-items: center; justify-content: space-between;
@@ -987,6 +1029,412 @@
     margin-top: 10px;
     opacity: 0.8;
     line-height: 1.7;
+  }
+
+  /* تاس انداختن */
+  .dice-form { display: flex; flex-direction: column; gap: 14px; }
+
+  .dice-color-options {
+    display: flex; gap: 8px;
+  }
+  .dice-color-btn {
+    flex: 1;
+    aspect-ratio: 1 / 1;
+    max-height: 56px;
+    border: 2px solid transparent;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    font-size: 0;
+  }
+  .dice-color-btn::after {
+    content: '✓';
+    position: absolute;
+    inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    color: #fff;
+    opacity: 0;
+    font-weight: 900;
+    text-shadow: 0 0 8px rgba(0,0,0,0.6);
+  }
+  .dice-color-btn.active::after { opacity: 1; }
+  .dice-color-btn.active { border-color: #fff; box-shadow: 0 0 25px -5px currentColor; transform: scale(1.05); }
+
+  .dice-color-green { background: linear-gradient(135deg, #22c55e, #16a34a); color: #22c55e; }
+  .dice-color-red { background: linear-gradient(135deg, #ef4444, #dc2626); color: #ef4444; }
+  .dice-color-purple { background: linear-gradient(135deg, #a855f7, #9333ea); color: #a855f7; }
+  .dice-color-blue { background: linear-gradient(135deg, #06b6d4, #0284c7); color: #06b6d4; }
+
+  .dice-count-row {
+    display: flex; gap: 6px; flex-wrap: wrap;
+    justify-content: center;
+  }
+  .dice-count-btn {
+    width: 38px; height: 38px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    color: var(--muted);
+    font-family: 'Orbitron', monospace;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .dice-count-btn:hover { color: var(--text); border-color: rgba(168,85,247,0.5); }
+  .dice-count-btn.active {
+    background: linear-gradient(135deg, rgba(168,85,247,0.35), rgba(236,72,153,0.25));
+    border-color: var(--accent);
+    color: #fff;
+    box-shadow: 0 0 15px -5px var(--accent);
+  }
+
+  .dice-face-row {
+    display: flex; gap: 6px; flex-wrap: wrap;
+    justify-content: center;
+  }
+  .dice-face-btn {
+    width: 44px; height: 44px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    color: var(--muted);
+    font-family: 'Orbitron', monospace;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .dice-face-btn:hover { color: var(--text); border-color: rgba(168,85,247,0.5); }
+  .dice-face-btn.active {
+    background: linear-gradient(135deg, rgba(168,85,247,0.35), rgba(236,72,153,0.25));
+    border-color: var(--accent);
+    color: #fff;
+    box-shadow: 0 0 15px -5px var(--accent);
+  }
+
+  .dice-start-btn {
+    padding: 14px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border: none; border-radius: 14px;
+    color: #fff;
+    font-family: inherit; font-size: 1rem; font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 0 20px -5px var(--accent);
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-top: 4px;
+  }
+  .dice-start-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px -5px var(--accent);
+  }
+  .dice-start-btn:active { transform: scale(0.97); }
+  .dice-start-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .dice-bowl {
+    margin-top: 18px;
+    background: rgba(0,0,0,0.35);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    padding: 16px;
+    min-height: 120px;
+    position: relative;
+    overflow: hidden;
+  }
+  .dice-bowl::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(168,85,247,0.08), transparent 70%);
+    pointer-events: none;
+  }
+  .dice-bowl-label {
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .dice-container {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    justify-content: center;
+    align-items: center;
+    min-height: 60px;
+  }
+  .dice-empty-msg {
+    color: var(--muted);
+    font-size: 0.8rem;
+    text-align: center;
+    width: 100%;
+    padding: 20px 0;
+    opacity: 0.6;
+  }
+
+  .dice {
+    width: 52px; height: 52px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Orbitron', monospace;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: #fff;
+    box-shadow: inset 0 -4px 8px rgba(0,0,0,0.3), 0 4px 10px -2px rgba(0,0,0,0.5);
+    position: relative;
+    transform-style: preserve-3d;
+    will-change: transform;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+  }
+  .dice.rolling {
+    animation: diceRoll 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes diceRoll {
+    0% { transform: rotate(0deg) scale(1); }
+    25% { transform: rotate(-180deg) scale(0.8); }
+    50% { transform: rotate(180deg) scale(1.15); }
+    75% { transform: rotate(360deg) scale(0.9); }
+    100% { transform: rotate(720deg) scale(1); }
+  }
+  .dice.settled {
+    animation: diceSettle 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes diceSettle {
+    0% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+  }
+
+  .dice-green { background: linear-gradient(135deg, #22c55e, #15803d); }
+  .dice-red { background: linear-gradient(135deg, #ef4444, #b91c1c); }
+  .dice-purple { background: linear-gradient(135deg, #a855f7, #7e22ce); }
+  .dice-blue { background: linear-gradient(135deg, #06b6d4, #0e7490); }
+
+  .dice-sum-box {
+    margin-top: 14px;
+    background: linear-gradient(135deg, rgba(168,85,247,0.2), rgba(236,72,153,0.15));
+    border: 1px solid rgba(168,85,247,0.5);
+    border-radius: 14px;
+    padding: 14px;
+    text-align: center;
+    box-shadow: 0 0 30px -10px var(--accent);
+    animation: sumFade 0.4s ease-out;
+  }
+  @keyframes sumFade {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .dice-sum-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+  .dice-sum-value {
+    font-family: 'Orbitron', monospace;
+    font-size: 2rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--accent3), var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+  }
+
+  /* یادداشت‌ها */
+  .notes-form {
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .notes-input {
+    width: 100%;
+    background: rgba(0,0,0,0.35);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: vertical;
+    min-height: 80px;
+    line-height: 1.7;
+  }
+  .notes-input:focus { border-color: var(--accent); box-shadow: 0 0 15px -5px var(--accent); }
+  .notes-input::placeholder { color: var(--muted); opacity: 0.7; }
+
+  .notes-add-btn {
+    padding: 12px;
+    background: linear-gradient(135deg, #3b82f6, #a855f7);
+    border: none; border-radius: 12px;
+    color: #fff;
+    font-family: inherit; font-size: 0.9rem; font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 0 20px -5px #3b82f6;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .notes-add-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px -5px #3b82f6;
+  }
+  .notes-add-btn:active { transform: scale(0.97); }
+
+  .notes-list {
+    margin-top: 14px;
+    display: flex; flex-direction: column; gap: 8px;
+    max-height: 320px;
+    overflow-y: auto;
+  }
+  .note-item {
+    background: linear-gradient(135deg, rgba(59,130,246,0.12), rgba(168,85,247,0.12));
+    border: 1px solid rgba(59,130,246,0.35);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    animation: noteIn 0.3s ease-out;
+    transition: all 0.2s;
+  }
+  .note-item:hover {
+    background: linear-gradient(135deg, rgba(59,130,246,0.2), rgba(168,85,247,0.2));
+    border-color: rgba(59,130,246,0.6);
+  }
+  @keyframes noteIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .note-content {
+    flex: 1;
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: var(--text);
+    word-break: break-word;
+    white-space: pre-wrap;
+  }
+  .note-date {
+    font-size: 0.65rem;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  .note-delete {
+    background: rgba(239,68,68,0.15);
+    border: 1px solid rgba(239,68,68,0.3);
+    color: #fecaca;
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .note-delete:hover {
+    background: rgba(239,68,68,0.35);
+    border-color: #ef4444;
+  }
+  .notes-empty {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.8rem;
+    padding: 30px 0;
+    opacity: 0.6;
+  }
+
+  /* پیشنهاد فیلم */
+  .movie-form { display: flex; flex-direction: column; gap: 14px; }
+  .movie-options {
+    display: flex; gap: 8px;
+  }
+  .movie-option-btn {
+    flex: 1;
+    padding: 12px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .movie-option-btn:hover { color: var(--text); border-color: rgba(236,72,153,0.5); }
+  .movie-option-btn.active {
+    background: linear-gradient(135deg, rgba(236,72,153,0.35), rgba(168,85,247,0.25));
+    border-color: var(--accent2);
+    color: #fff;
+    box-shadow: 0 0 20px -8px var(--accent2);
+  }
+
+  .movie-suggest-btn {
+    padding: 14px;
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    border: none; border-radius: 14px;
+    color: #fff;
+    font-family: inherit; font-size: 1rem; font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 0 20px -5px var(--accent2);
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-top: 4px;
+  }
+  .movie-suggest-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px -5px var(--accent2);
+  }
+  .movie-suggest-btn:active { transform: scale(0.97); }
+  .movie-suggest-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .movie-result {
+    margin-top: 18px;
+    background: linear-gradient(135deg, rgba(236,72,153,0.2), rgba(168,85,247,0.15));
+    border: 1px solid rgba(236,72,153,0.5);
+    border-radius: 16px;
+    padding: 22px;
+    text-align: center;
+    box-shadow: 0 0 30px -10px var(--accent2);
+    animation: movieIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+  }
+  @keyframes movieIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .movie-result-label {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+  .movie-result-title {
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: var(--text);
+    line-height: 1.5;
+    word-break: break-word;
+    margin-bottom: 6px;
+  }
+  .movie-result-meta {
+    font-size: 0.72rem;
+    color: #f9a8d4;
+    font-weight: 600;
+  }
+  .movie-result::before {
+    content: '🎬';
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    font-size: 3rem;
+    opacity: 0.08;
   }
 
   /* درباره ما */
@@ -1113,6 +1561,12 @@
     .orb2 { width: 200px; height: 200px; }
     .orb3 { display: none; }
     .difficulty-btn { font-size: 0.65rem; padding: 7px 4px; }
+    .dice { width: 46px; height: 46px; font-size: 1.2rem; }
+    .dice-color-btn { max-height: 46px; }
+    .dice-count-btn { width: 34px; height: 34px; font-size: 0.8rem; }
+    .dice-face-btn { width: 40px; height: 40px; font-size: 0.8rem; }
+    .g2048-ctrl-btn { width: 46px; height: 46px; font-size: 1.1rem; }
+    .movie-result-title { font-size: 1.1rem; }
   }
 </style>
 </head>
@@ -1142,7 +1596,7 @@
 <section class="tools-section">
   <div class="tools-header">
     <h2 data-i18n="toolsHeader">ابزارها</h2>
-    <span class="tools-count" data-i18n="toolsCount">۴ ابزار فعال</span>
+    <span class="tools-count" data-i18n="toolsCount">۷ ابزار فعال</span>
   </div>
 
   <div class="tools-grid">
@@ -1181,6 +1635,36 @@
       <span class="tool-icon">🎮</span>
       <span class="tool-title" data-i18n="gamesTitle">بازی‌ها</span>
       <span class="tool-desc" data-i18n="gamesDesc">بازی‌های سرگرم‌کننده ۲۰۴۸ و مار — بدون نصب، مستقیم در مرورگر بازی کنید.</span>
+      <span class="tool-footer">
+        <span data-i18n="openTool">باز کردن ابزار</span>
+        <span class="arrow">←</span>
+      </span>
+    </button>
+
+    <button type="button" class="tool-card" data-open="diceModal">
+      <span class="tool-icon">🎲</span>
+      <span class="tool-title" data-i18n="diceTitle">تاس انداختن</span>
+      <span class="tool-desc" data-i18n="diceDesc">تاس‌های رنگی با تعداد و اعداد دلخواه — تصادفی بینداز و حاصل جمع را ببین.</span>
+      <span class="tool-footer">
+        <span data-i18n="openTool">باز کردن ابزار</span>
+        <span class="arrow">←</span>
+      </span>
+    </button>
+
+    <button type="button" class="tool-card" data-open="notesModal">
+      <span class="tool-icon">📝</span>
+      <span class="tool-title" data-i18n="notesTitle">یادداشت</span>
+      <span class="tool-desc" data-i18n="notesDesc">یادداشت‌های شخصی خود را در مرورگر ذخیره کنید — ساده، سریع و بدون ثبت‌نام.</span>
+      <span class="tool-footer">
+        <span data-i18n="openTool">باز کردن ابزار</span>
+        <span class="arrow">←</span>
+      </span>
+    </button>
+
+    <button type="button" class="tool-card" data-open="movieModal">
+      <span class="tool-icon">🎬</span>
+      <span class="tool-title" data-i18n="movieTitle">پیشنهاد فیلم و سریال</span>
+      <span class="tool-desc" data-i18n="movieDesc">با انتخاب نوع، منبع و ژانر، یک فیلم یا سریال تصادفی برای دیدن پیشنهاد بگیر.</span>
       <span class="tool-footer">
         <span data-i18n="openTool">باز کردن ابزار</span>
         <span class="arrow">←</span>
@@ -1426,7 +1910,7 @@
             <div class="g2048-board" id="g2048Board"></div>
             <div class="game-start-overlay" id="g2048StartOverlay">
               <div class="game-start-title" data-i18n="game2048TitleDisplay">۲۰۴۸</div>
-              <div class="game-start-sub" data-i18n="game2048StartSub">با کشیدن انگشت روی صفحه، خانه‌ها رو جابه‌جا کن و به ۲۰۴۸ برس!</div>
+              <div class="game-start-sub" data-i18n="game2048StartSub">از دکمه‌های زیر برای حرکت دادن کاشی‌ها استفاده کن!</div>
               <button type="button" class="game-start-btn" id="g2048StartBtn" data-i18n="startGame">شروع بازی</button>
             </div>
             <div class="g2048-overlay" id="g2048Overlay">
@@ -1435,7 +1919,18 @@
               <button type="button" class="g2048-overlay-btn" id="g2048OverlayBtn" data-i18n="tryAgain">دوباره تلاش کن</button>
             </div>
           </div>
-          <div class="game-hint" data-i18n="game2048Hint">👆 انگشتت رو روی صفحه بکش تا خانه‌ها جابه‌جا بشن</div>
+          <!-- دکمه‌های کنترل ۲۰۴۸ -->
+          <div class="g2048-controls">
+            <div class="ctrl-row">
+              <button type="button" class="g2048-ctrl-btn" data-dir="up" aria-label="بالا">▲</button>
+            </div>
+            <div class="ctrl-row">
+              <button type="button" class="g2048-ctrl-btn" data-dir="left" aria-label="چپ">◀</button>
+              <button type="button" class="g2048-ctrl-btn" data-dir="down" aria-label="پایین">▼</button>
+              <button type="button" class="g2048-ctrl-btn" data-dir="right" aria-label="راست">▶</button>
+            </div>
+          </div>
+          <div class="game-hint" data-i18n="game2048Hint">👆 از دکمه‌های بالا برای حرکت استفاده کن</div>
         </div>
 
         <!-- بازی مار -->
@@ -1471,6 +1966,148 @@
           </div>
           <div class="game-hint" data-i18n="snakeHint">👆 انگشتت رو روی صفحه بکش تا مار حرکت کنه</div>
         </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== مودال تاس انداختن ===== -->
+<div class="modal-overlay" id="diceModal" data-modal role="dialog" aria-modal="true" aria-labelledby="diceModalTitle">
+  <div class="modal-window">
+    <div class="modal-header">
+      <div class="modal-title" id="diceModalTitle">
+        <span class="dot" style="background: #ef4444; box-shadow: 0 0 10px #ef4444;"></span>
+        <span>🎲 <span data-i18n="diceTitle">تاس انداختن</span></span>
+      </div>
+      <button type="button" class="modal-close" data-close aria-label="بستن">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="dice-form">
+
+        <div class="conv-row">
+          <div class="conv-label" data-i18n="diceColorLabel">رنگ تاس‌ها</div>
+          <div class="dice-color-options" id="diceColorOptions">
+            <button type="button" class="dice-color-btn dice-color-green" data-color="green" aria-label="سبز"></button>
+            <button type="button" class="dice-color-btn dice-color-red active" data-color="red" aria-label="قرمز"></button>
+            <button type="button" class="dice-color-btn dice-color-purple" data-color="purple" aria-label="بنفش"></button>
+            <button type="button" class="dice-color-btn dice-color-blue" data-color="blue" aria-label="آبی"></button>
+          </div>
+        </div>
+
+        <div class="conv-row">
+          <div class="conv-label" data-i18n="diceCountLabel">تعداد تاس‌ها</div>
+          <div class="dice-count-row" id="diceCountRow">
+            <button type="button" class="dice-count-btn active" data-count="1">1</button>
+            <button type="button" class="dice-count-btn" data-count="2">2</button>
+            <button type="button" class="dice-count-btn" data-count="3">3</button>
+            <button type="button" class="dice-count-btn" data-count="4">4</button>
+            <button type="button" class="dice-count-btn" data-count="5">5</button>
+            <button type="button" class="dice-count-btn" data-count="6">6</button>
+            <button type="button" class="dice-count-btn" data-count="7">7</button>
+            <button type="button" class="dice-count-btn" data-count="8">8</button>
+            <button type="button" class="dice-count-btn" data-count="9">9</button>
+            <button type="button" class="dice-count-btn" data-count="10">10</button>
+          </div>
+        </div>
+
+        <div class="conv-row">
+          <div class="conv-label" data-i18n="diceFaceLabel">اعداد روی تاس</div>
+          <div class="dice-face-row" id="diceFaceRow">
+            <button type="button" class="dice-face-btn" data-face="3">3</button>
+            <button type="button" class="dice-face-btn" data-face="4">4</button>
+            <button type="button" class="dice-face-btn" data-face="5">5</button>
+            <button type="button" class="dice-face-btn active" data-face="6">6</button>
+            <button type="button" class="dice-face-btn" data-face="7">7</button>
+            <button type="button" class="dice-face-btn" data-face="8">8</button>
+            <button type="button" class="dice-face-btn" data-face="9">9</button>
+            <button type="button" class="dice-face-btn" data-face="10">10</button>
+          </div>
+        </div>
+
+        <button type="button" class="dice-start-btn" id="diceStartBtn" data-i18n="diceStartBtn">شروع</button>
+
+        <div class="dice-bowl">
+          <div class="dice-bowl-label" data-i18n="diceBowlLabel">ظرف تاس</div>
+          <div class="dice-container" id="diceContainer">
+            <div class="dice-empty-msg" data-i18n="diceEmptyMsg">هنوز تاسی انداخته نشده — دکمه «شروع» را بزن</div>
+          </div>
+          <div id="diceSumBox"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== مودال یادداشت ===== -->
+<div class="modal-overlay" id="notesModal" data-modal role="dialog" aria-modal="true" aria-labelledby="notesModalTitle">
+  <div class="modal-window">
+    <div class="modal-header">
+      <div class="modal-title" id="notesModalTitle">
+        <span class="dot" style="background: #3b82f6; box-shadow: 0 0 10px #3b82f6;"></span>
+        <span>📝 <span data-i18n="notesTitle">یادداشت</span></span>
+      </div>
+      <button type="button" class="modal-close" data-close aria-label="بستن">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="notes-form">
+        <textarea class="notes-input" id="noteInput" data-i18n-placeholder="notePlaceholder" placeholder="یادداشت خود را اینجا بنویسید..." maxlength="1000"></textarea>
+        <button type="button" class="notes-add-btn" id="noteAddBtn" data-i18n="noteAddBtn">افزودن یادداشت</button>
+      </div>
+      <div class="notes-list" id="notesList">
+        <div class="notes-empty" data-i18n="notesEmpty">هنوز یادداشتی ندارید — اولین یادداشت را اضافه کنید</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== مودال پیشنهاد فیلم و سریال ===== -->
+<div class="modal-overlay" id="movieModal" data-modal role="dialog" aria-modal="true" aria-labelledby="movieModalTitle">
+  <div class="modal-window">
+    <div class="modal-header">
+      <div class="modal-title" id="movieModalTitle">
+        <span class="dot" style="background: var(--accent2); box-shadow: 0 0 10px var(--accent2);"></span>
+        <span>🎬 <span data-i18n="movieTitle">پیشنهاد فیلم و سریال</span></span>
+      </div>
+      <button type="button" class="modal-close" data-close aria-label="بستن">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="movie-form">
+
+        <div class="conv-row">
+          <div class="conv-label" data-i18n="movieTypeLabel">نوع</div>
+          <div class="movie-options" id="movieTypeOptions">
+            <button type="button" class="movie-option-btn active" data-type="movie" data-i18n="movieOptionMovie">فیلم</button>
+            <button type="button" class="movie-option-btn" data-type="series" data-i18n="movieOptionSeries">سریال</button>
+          </div>
+        </div>
+
+        <div class="conv-row">
+          <div class="conv-label" data-i18n="movieOriginLabel">منبع</div>
+          <div class="movie-options" id="movieOriginOptions">
+            <button type="button" class="movie-option-btn active" data-origin="iranian" data-i18n="movieOriginIranian">ایرانی</button>
+            <button type="button" class="movie-option-btn" data-origin="foreign" data-i18n="movieOriginForeign">خارجی</button>
+          </div>
+        </div>
+
+        <div class="conv-row">
+          <div class="conv-label" data-i18n="movieGenreLabel">ژانر</div>
+          <div class="movie-options" id="movieGenreOptions" style="flex-wrap: wrap;">
+            <button type="button" class="movie-option-btn active" data-genre="drama" data-i18n="genreDrama">درام</button>
+            <button type="button" class="movie-option-btn" data-genre="comedy" data-i18n="genreComedy">کمدی</button>
+            <button type="button" class="movie-option-btn" data-genre="action" data-i18n="genreAction">اکشن</button>
+            <button type="button" class="movie-option-btn" data-genre="thriller" data-i18n="genreThriller">هیجان‌انگیز</button>
+            <button type="button" class="movie-option-btn" data-genre="scifi" data-i18n="genreScifi">علمی-تخیلی</button>
+            <button type="button" class="movie-option-btn" data-genre="romance" data-i18n="genreRomance">عاشقانه</button>
+            <button type="button" class="movie-option-btn" data-genre="horror" data-i18n="genreHorror">ترسناک</button>
+            <button type="button" class="movie-option-btn" data-genre="animation" data-i18n="genreAnimation">انیمیشن</button>
+          </div>
+        </div>
+
+        <button type="button" class="movie-suggest-btn" id="movieSuggestBtn" data-i18n="movieSuggestBtn">پیشنهاد بده</button>
+
+        <div id="movieResultBox"></div>
 
       </div>
     </div>
@@ -1527,7 +2164,7 @@ var translations = {
     heroDesc: 'مجموعه‌ای از ابزارهای آنلاین رایگان و ساده — بدون نصب، بدون ثبت‌نام، مستقیم در مرورگر.',
     heroBadge: '✨ ابزارهای جدید به‌مرور اضافه می‌شوند',
     toolsHeader: 'ابزارها',
-    toolsCount: '۴ ابزار فعال',
+    toolsCount: '۷ ابزار فعال',
     calcTitle: 'ماشین‌حساب',
     calcDesc: 'ماشین‌حساب حرفه‌ای با تاریخچه، پشتیبانی از صفحه‌کلید و طراحی مدرن.',
     convTitle: 'تبدیل واحد',
@@ -1536,6 +2173,12 @@ var translations = {
     birthdayDesc: 'سن دقیق خود را به سال، ماه، هفته و روز محاسبه کنید و روزهای مانده تا تولد را ببینید.',
     gamesTitle: 'بازی‌ها',
     gamesDesc: 'بازی‌های سرگرم‌کننده ۲۰۴۸ و مار — بدون نصب، مستقیم در مرورگر بازی کنید.',
+    diceTitle: 'تاس انداختن',
+    diceDesc: 'تاس‌های رنگی با تعداد و اعداد دلخواه — تصادفی بینداز و حاصل جمع را ببین.',
+    notesTitle: 'یادداشت',
+    notesDesc: 'یادداشت‌های شخصی خود را در مرورگر ذخیره کنید — ساده، سریع و بدون ثبت‌نام.',
+    movieTitle: 'پیشنهاد فیلم و سریال',
+    movieDesc: 'با انتخاب نوع، منبع و ژانر، یک فیلم یا سریال تصادفی برای دیدن پیشنهاد بگیر.',
     soonTitle: 'به‌زودی...',
     soonDesc: 'ابزارهای بیشتری در راه هستند. با ما همراه باشید!',
     soonBadge: 'در حال ساخت',
@@ -1608,9 +2251,9 @@ var translations = {
     newGame: 'بازی جدید',
     tryAgain: 'دوباره تلاش کن',
     startGame: 'شروع بازی',
-    game2048StartSub: 'با کشیدن انگشت روی صفحه، خانه‌ها رو جابه‌جا کن و به ۲۰۴۸ برس!',
+    game2048StartSub: 'از دکمه‌های زیر برای حرکت دادن کاشی‌ها استفاده کن!',
     snakeStartSub: 'با کشیدن انگشت روی صفحه، مار رو هدایت کن و غذا بخور!',
-    game2048Hint: '👆 انگشتت رو روی صفحه بکش تا خانه‌ها جابه‌جا بشن',
+    game2048Hint: '👆 از دکمه‌های بالا برای حرکت استفاده کن',
     snakeHint: '👆 انگشتت رو روی صفحه بکش تا مار حرکت کنه',
     gameOver: 'باختی!',
     game2048Over: 'دیگه حرکتی نمونده',
@@ -1621,7 +2264,37 @@ var translations = {
     diffEasy: 'آسان',
     diffMedium: 'متوسط',
     diffHard: 'سخت',
-    diffLabel: 'درجه سختی'
+    diffLabel: 'درجه سختی',
+    diceColorLabel: 'رنگ تاس‌ها',
+    diceCountLabel: 'تعداد تاس‌ها',
+    diceFaceLabel: 'اعداد روی تاس',
+    diceStartBtn: 'شروع',
+    diceBowlLabel: 'ظرف تاس',
+    diceEmptyMsg: 'هنوز تاسی انداخته نشده — دکمه «شروع» را بزن',
+    diceSumLabel: 'حاصل جمع',
+    diceRollAgain: 'دوباره بینداز',
+    notePlaceholder: 'یادداشت خود را اینجا بنویسید...',
+    noteAddBtn: 'افزودن یادداشت',
+    notesEmpty: 'هنوز یادداشتی ندارید — اولین یادداشت را اضافه کنید',
+    noteDeleteAria: 'حذف یادداشت',
+    movieTypeLabel: 'نوع',
+    movieOriginLabel: 'منبع',
+    movieGenreLabel: 'ژانر',
+    movieOptionMovie: 'فیلم',
+    movieOptionSeries: 'سریال',
+    movieOriginIranian: 'ایرانی',
+    movieOriginForeign: 'خارجی',
+    movieSuggestBtn: 'پیشنهاد بده',
+    movieResultLabel: 'پیشنهاد امروز شما',
+    genreDrama: 'درام',
+    genreComedy: 'کمدی',
+    genreAction: 'اکشن',
+    genreThriller: 'هیجان‌انگیز',
+    genreScifi: 'علمی-تخیلی',
+    genreRomance: 'عاشقانه',
+    genreHorror: 'ترسناک',
+    genreAnimation: 'انیمیشن',
+    movieNoResult: 'برای این ترکیب، فیلم یا سریالی پیدا نشد — ترکیب دیگری را امتحان کنید'
   },
   en: {
     pageTitle: 'Abzarkade — Online Tools Collection',
@@ -1631,7 +2304,7 @@ var translations = {
     heroDesc: 'A collection of free and simple online tools — no install, no signup, right in your browser.',
     heroBadge: '✨ New tools are added over time',
     toolsHeader: 'Tools',
-    toolsCount: '4 Active Tools',
+    toolsCount: '7 Active Tools',
     calcTitle: 'Calculator',
     calcDesc: 'Professional calculator with history, keyboard support and modern design.',
     convTitle: 'Unit Converter',
@@ -1640,6 +2313,12 @@ var translations = {
     birthdayDesc: 'Calculate your exact age in years, months, weeks and days, and see days until your birthday.',
     gamesTitle: 'Games',
     gamesDesc: 'Fun games 2048 and Snake — no install, play right in your browser.',
+    diceTitle: 'Dice Roller',
+    diceDesc: 'Colored dice with custom count and faces — roll randomly and see the total.',
+    notesTitle: 'Notes',
+    notesDesc: 'Save your personal notes in your browser — simple, fast, no signup.',
+    movieTitle: 'Movie & Series Suggester',
+    movieDesc: 'Pick type, origin and genre to get a random movie or series suggestion.',
     soonTitle: 'Coming Soon...',
     soonDesc: 'More tools are on the way. Stay tuned!',
     soonBadge: 'Under Construction',
@@ -1712,9 +2391,9 @@ var translations = {
     newGame: 'New Game',
     tryAgain: 'Try Again',
     startGame: 'Start Game',
-    game2048StartSub: 'Swipe on the screen to move tiles and reach 2048!',
+    game2048StartSub: 'Use the buttons below to move the tiles!',
     snakeStartSub: 'Swipe on the screen to guide the snake and eat food!',
-    game2048Hint: '👆 Swipe on the screen to move tiles',
+    game2048Hint: '👆 Use the buttons above to move',
     snakeHint: '👆 Swipe on the screen to move the snake',
     gameOver: 'Game Over!',
     game2048Over: 'No moves left',
@@ -1725,7 +2404,37 @@ var translations = {
     diffEasy: 'Easy',
     diffMedium: 'Medium',
     diffHard: 'Hard',
-    diffLabel: 'Difficulty'
+    diffLabel: 'Difficulty',
+    diceColorLabel: 'Dice Color',
+    diceCountLabel: 'Number of Dice',
+    diceFaceLabel: 'Faces per Die',
+    diceStartBtn: 'Start',
+    diceBowlLabel: 'Dice Bowl',
+    diceEmptyMsg: 'No dice rolled yet — press "Start"',
+    diceSumLabel: 'Total Sum',
+    diceRollAgain: 'Roll Again',
+    notePlaceholder: 'Write your note here...',
+    noteAddBtn: 'Add Note',
+    notesEmpty: 'No notes yet — add your first note',
+    noteDeleteAria: 'Delete note',
+    movieTypeLabel: 'Type',
+    movieOriginLabel: 'Origin',
+    movieGenreLabel: 'Genre',
+    movieOptionMovie: 'Movie',
+    movieOptionSeries: 'Series',
+    movieOriginIranian: 'Iranian',
+    movieOriginForeign: 'Foreign',
+    movieSuggestBtn: 'Suggest',
+    movieResultLabel: 'Your today suggestion',
+    genreDrama: 'Drama',
+    genreComedy: 'Comedy',
+    genreAction: 'Action',
+    genreThriller: 'Thriller',
+    genreScifi: 'Sci-Fi',
+    genreRomance: 'Romance',
+    genreHorror: 'Horror',
+    genreAnimation: 'Animation',
+    movieNoResult: 'No movie/series found for this combination — try another one'
   }
 };
 
@@ -2827,22 +3536,15 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
-  var t2048StartX = 0, t2048StartY = 0;
-  g2048Board.addEventListener('touchstart', function(e){
-    var t = e.touches[0];
-    t2048StartX = t.clientX; t2048StartY = t.clientY;
-  }, { passive: true });
-  g2048Board.addEventListener('touchend', function(e){
-    var t = e.changedTouches[0];
-    var dx = t.clientX - t2048StartX;
-    var dy = t.clientY - t2048StartY;
-    if (Math.abs(dx) < 20 && Math.abs(dy) < 20) return;
-    if (Math.abs(dx) > Math.abs(dy)) {
-      move2048(dx > 0 ? 'right' : 'left');
-    } else {
-      move2048(dy > 0 ? 'down' : 'up');
-    }
-  }, { passive: true });
+  // دکمه‌های کنترل ۲۰۴۸
+  document.querySelectorAll('.g2048-ctrl-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var dir = btn.getAttribute('data-dir');
+      move2048(dir);
+    });
+  });
+
+  // حذف کنترل با انگشت روی ۲۰۴۸ (طبق درخواست)
 
   /* ====== بازی مار ====== */
   var snakeCanvas = document.getElementById('snakeCanvas');
@@ -3122,6 +3824,320 @@ document.addEventListener('DOMContentLoaded', function () {
   });
   gamesCloseObserver.observe(gamesModal, { attributes: true, attributeFilter: ['class'] });
 
+  /* ============ تاس انداختن ============ */
+  var diceModal = document.getElementById('diceModal');
+  var diceColorOptions = document.getElementById('diceColorOptions');
+  var diceCountRow = document.getElementById('diceCountRow');
+  var diceFaceRow = document.getElementById('diceFaceRow');
+  var diceStartBtn = document.getElementById('diceStartBtn');
+  var diceContainer = document.getElementById('diceContainer');
+  var diceSumBox = document.getElementById('diceSumBox');
+
+  var diceColor = 'red';
+  var diceCount = 1;
+  var diceFace = 6;
+  var diceIsRolling = false;
+
+  var diceColorClass = {
+    'green': 'dice-green',
+    'red': 'dice-red',
+    'purple': 'dice-purple',
+    'blue': 'dice-blue'
+  };
+
+  diceColorOptions.addEventListener('click', function(e){
+    var btn = e.target.closest('.dice-color-btn');
+    if (!btn || diceIsRolling) return;
+    diceColorOptions.querySelectorAll('.dice-color-btn').forEach(function(b){
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    diceColor = btn.getAttribute('data-color');
+  });
+
+  diceCountRow.addEventListener('click', function(e){
+    var btn = e.target.closest('.dice-count-btn');
+    if (!btn || diceIsRolling) return;
+    diceCountRow.querySelectorAll('.dice-count-btn').forEach(function(b){
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    diceCount = parseInt(btn.getAttribute('data-count'), 10);
+  });
+
+  diceFaceRow.addEventListener('click', function(e){
+    var btn = e.target.closest('.dice-face-btn');
+    if (!btn || diceIsRolling) return;
+    diceFaceRow.querySelectorAll('.dice-face-btn').forEach(function(b){
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    diceFace = parseInt(btn.getAttribute('data-face'), 10);
+  });
+
+  function randomInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+
+  function renderDice(values, animate) {
+    diceContainer.innerHTML = '';
+    values.forEach(function(v, i){
+      var die = document.createElement('div');
+      die.className = 'dice ' + diceColorClass[diceColor];
+      die.textContent = v;
+      if (animate) {
+        die.classList.add('rolling');
+        die.style.animationDelay = (i * 0.06) + 's';
+      }
+      diceContainer.appendChild(die);
+    });
+  }
+
+  function rollDice() {
+    if (diceIsRolling) return;
+    diceIsRolling = true;
+    diceStartBtn.disabled = true;
+    diceSumBox.innerHTML = '';
+
+    var rollingValues = [];
+    for (var i = 0; i < diceCount; i++) {
+      rollingValues.push(randomInt(1, diceFace));
+    }
+    renderDice(rollingValues, true);
+
+    var totalAnim = 0.6 + (diceCount - 1) * 0.06;
+    setTimeout(function(){
+      var finalValues = [];
+      var sum = 0;
+      for (var j = 0; j < diceCount; j++) {
+        var val = randomInt(1, diceFace);
+        finalValues.push(val);
+        sum += val;
+      }
+      renderDice(finalValues, false);
+
+      setTimeout(function(){
+        diceContainer.querySelectorAll('.dice').forEach(function(d, idx){
+          setTimeout(function(){ d.classList.add('settled'); }, idx * 40);
+        });
+      }, 50);
+
+      diceSumBox.innerHTML =
+        '<div class="dice-sum-box">' +
+          '<div class="dice-sum-label">' + t('diceSumLabel') + '</div>' +
+          '<div class="dice-sum-value">' + sum + '</div>' +
+        '</div>';
+
+      diceIsRolling = false;
+      diceStartBtn.disabled = false;
+      diceStartBtn.textContent = t('diceRollAgain');
+    }, totalAnim * 1000);
+  }
+
+  diceStartBtn.addEventListener('click', rollDice);
+
+  /* ============ یادداشت‌ها ============ */
+  var noteInput = document.getElementById('noteInput');
+  var noteAddBtn = document.getElementById('noteAddBtn');
+  var notesList = document.getElementById('notesList');
+
+  var notes = [];
+  try {
+    var notesRaw = JSON.parse(localStorage.getItem('abzarkade_notes') || '[]');
+    if (Array.isArray(notesRaw)) {
+      notes = notesRaw.filter(function(n){
+        return n && typeof n === 'object' && 'text' in n;
+      });
+    }
+  } catch (e) { notes = []; }
+
+  function saveNotes() {
+    try { localStorage.setItem('abzarkade_notes', JSON.stringify(notes)); } catch (e) {}
+  }
+
+  function formatNoteDate(ts) {
+    try {
+      var d = new Date(ts);
+      var faDate = new Intl.DateTimeFormat('fa-IR', {
+        year: 'numeric', month: 'short', day: 'numeric',
+        hour: '2-digit', minute: '2-digit'
+      }).format(d);
+      return faDate;
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function renderNotes() {
+    notesList.innerHTML = '';
+    if (notes.length === 0) {
+      notesList.innerHTML = '<div class="notes-empty">' + t('notesEmpty') + '</div>';
+      return;
+    }
+    notes.forEach(function(note, idx){
+      var item = document.createElement('div');
+      item.className = 'note-item';
+
+      var content = document.createElement('div');
+      content.style.flex = '1';
+      var txt = document.createElement('div');
+      txt.className = 'note-content';
+      txt.textContent = note.text;
+      var date = document.createElement('div');
+      date.className = 'note-date';
+      date.textContent = formatNoteDate(note.ts);
+      content.appendChild(txt);
+      content.appendChild(date);
+
+      var delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'note-delete';
+      delBtn.setAttribute('aria-label', t('noteDeleteAria'));
+      delBtn.textContent = '✕';
+      delBtn.addEventListener('click', function(){
+        notes.splice(idx, 1);
+        saveNotes();
+        renderNotes();
+      });
+
+      item.appendChild(content);
+      item.appendChild(delBtn);
+      notesList.appendChild(item);
+    });
+  }
+
+  function addNote() {
+    var txt = (noteInput.value || '').trim();
+    if (!txt) return;
+    notes.unshift({ text: txt, ts: Date.now() });
+    noteInput.value = '';
+    saveNotes();
+    renderNotes();
+  }
+
+  noteAddBtn.addEventListener('click', addNote);
+  noteInput.addEventListener('keydown', function(e){
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault();
+      addNote();
+    }
+  });
+
+  renderNotes();
+
+  /* ============ پیشنهاد فیلم و سریال ============ */
+  var movieTypeOptions = document.getElementById('movieTypeOptions');
+  var movieOriginOptions = document.getElementById('movieOriginOptions');
+  var movieGenreOptions = document.getElementById('movieGenreOptions');
+  var movieSuggestBtn = document.getElementById('movieSuggestBtn');
+  var movieResultBox = document.getElementById('movieResultBox');
+
+  var movieType = 'movie';
+  var movieOrigin = 'iranian';
+  var movieGenre = 'drama';
+
+  var movieDatabase = {
+    iranian: {
+      movie: {
+        drama: ['جدایی نادر از سیمین', 'فروشنده', 'ابد و یک روز', 'متری شیش و نیم', 'قهرمان', 'برادران لیلا', 'درباره الی', 'بچه‌های آسمان', 'رنگ خدا', 'طعم گیلاس'],
+        comedy: ['مارمولک', 'لیلی با من است', 'اخراجی‌ها', 'ورود آقایان ممنوع', 'من سالوادور نیستم', 'سن پترزبورگ', 'نهنگ عنبر'],
+        action: ['اخراجی‌ها ۲', 'به وقت شام', 'تنگه ابوقریب', 'غریب', 'تکتیرانداز', 'ماجرای نیمروز'],
+        thriller: ['متری شیش و نیم', 'قانون مورفی', 'شنای پروانه', 'مغزهای کوچک زنگ‌زده', 'سرخ‌پوست', 'خط فرضی'],
+        scifi: ['مهمان داریم', 'ماتریکس ایرانی', 'پرواز ممنوع', 'کافه ترانزیت'],
+        romance: ['حوض نقاشی', 'شبی که ماه کامل شد', 'آینه بغل', 'میلیونر می‌شود', 'هزارپا'],
+        horror: ['زیر سایه', 'شب پرروش', 'خانه‌ای در سکوت', 'جن‌گیر ایرانی'],
+        animation: ['شاهزاده روم', 'فیلشاه', 'بچه‌های آسمان (انیمیشن)', 'قلعه موجودات']
+      },
+      series: {
+        drama: ['شهرزاد', 'قهوه تلخ', 'پدر', 'دل‌نوازان', 'کیف انگلیسی', 'بانوی عمارت', 'زیر تیغ'],
+        comedy: ['قهوه تلخ', 'جواهری در قصر', 'پایتخت', 'نون خ', 'لیسانسه‌ها', 'دردسرهای عظیم'],
+        action: ['سرباز', 'هشت و نیم دقیقه', 'رقص روی یخ', 'مانکن'],
+        thriller: ['مانکن', 'هشت و نیم دقیقه', 'شهرزاد', 'داوینچی'],
+        scifi: ['آتش‌بس', 'شب‌های آفتابی', 'روزگار جوانی'],
+        romance: ['شهرزاد', 'عاشقانه', 'دل‌نوازان', 'بانوی عمارت'],
+        horror: ['خانه سبز', 'شب‌های آفتابی'],
+        animation: ['شکرستان', 'پهلوانان', 'قصه‌های مجید (انیمیشن)']
+      }
+    },
+    foreign: {
+      movie: {
+        drama: ['The Shawshank Redemption', 'Forrest Gump', 'The Godfather', 'Schindler\'s List', 'Fight Club', 'The Green Mile', 'The Pursuit of Happyness', 'A Beautiful Mind'],
+        comedy: ['The Hangover', 'Superbad', 'Deadpool', 'Ted', 'The Grand Budapest Hotel', '21 Jump Street', 'The Mask', 'Mrs. Doubtfire'],
+        action: ['The Dark Knight', 'Mad Max: Fury Road', 'John Wick', 'Die Hard', 'Gladiator', 'The Matrix', 'Mission: Impossible', 'Top Gun: Maverick'],
+        thriller: ['Se7en', 'Gone Girl', 'Shutter Island', 'The Silence of the Lambs', 'Prisoners', 'Memento', 'Zodiac', 'Nightcrawler'],
+        scifi: ['Inception', 'Interstellar', 'The Matrix', 'Blade Runner 2049', 'Arrival', 'The Martian', 'Dune', 'Ex Machina'],
+        romance: ['Titanic', 'The Notebook', 'La La Land', 'Pride & Prejudice', 'Eternal Sunshine of the Spotless Mind', 'Before Sunrise', 'Notting Hill', 'About Time'],
+        horror: ['The Conjuring', 'Hereditary', 'The Shining', 'Get Out', 'A Quiet Place', 'It', 'The Exorcist', 'Sinister'],
+        animation: ['Spirited Away', 'Toy Story', 'Up', 'WALL·E', 'The Lion King', 'Coco', 'Inside Out', 'Soul']
+      },
+      series: {
+        drama: ['Breaking Bad', 'The Sopranos', 'The Wire', 'Mad Men', 'Succession', 'Better Call Saul', 'Peaky Blinders', 'The Crown'],
+        comedy: ['Friends', 'The Office', 'Brooklyn Nine-Nine', 'How I Met Your Mother', 'Parks and Recreation', 'Modern Family', 'The Big Bang Theory', 'Schitt\'s Creek'],
+        action: ['Game of Thrones', 'Vikings', 'The Boys', '24', 'Prison Break', 'The Last Kingdom', 'Jack Ryan', 'Reacher'],
+        thriller: ['Mindhunter', 'True Detective', 'Sherlock', 'Money Heist', 'You', 'The Fall', 'Dexter', 'Ozark'],
+        scifi: ['Stranger Things', 'Black Mirror', 'The Expanse', 'Westworld', 'Dark', 'Fringe', 'The Mandalorian', 'Severance'],
+        romance: ['Bridgerton', 'Outlander', 'Normal People', 'You', 'Love', 'Sex Education', 'The Vampire Diaries', 'Grey\'s Anatomy'],
+        horror: ['The Haunting of Hill House', 'American Horror Story', 'The Walking Dead', 'Penny Dreadful', 'The Terror', 'Channel Zero'],
+        animation: ['Rick and Morty', 'BoJack Horseman', 'Avatar: The Last Airbender', 'Arcane', 'Adventure Time', 'Futurama', 'Invincible']
+      }
+    }
+  };
+
+  function setMovieOption(optionsEl, attr, value) {
+    optionsEl.querySelectorAll('.movie-option-btn').forEach(function(b){
+      b.classList.toggle('active', b.getAttribute(attr) === value);
+    });
+  }
+
+  movieTypeOptions.addEventListener('click', function(e){
+    var btn = e.target.closest('.movie-option-btn');
+    if (!btn) return;
+    movieType = btn.getAttribute('data-type');
+    setMovieOption(movieTypeOptions, 'data-type', movieType);
+  });
+
+  movieOriginOptions.addEventListener('click', function(e){
+    var btn = e.target.closest('.movie-option-btn');
+    if (!btn) return;
+    movieOrigin = btn.getAttribute('data-origin');
+    setMovieOption(movieOriginOptions, 'data-origin', movieOrigin);
+  });
+
+  movieGenreOptions.addEventListener('click', function(e){
+    var btn = e.target.closest('.movie-option-btn');
+    if (!btn) return;
+    movieGenre = btn.getAttribute('data-genre');
+    setMovieOption(movieGenreOptions, 'data-genre', movieGenre);
+  });
+
+  movieSuggestBtn.addEventListener('click', function(){
+    var originData = movieDatabase[movieOrigin];
+    var typeData = originData[movieType];
+    var list = typeData[movieGenre];
+
+    if (!list || list.length === 0) {
+      movieResultBox.innerHTML =
+        '<div class="movie-result">' +
+          '<div class="movie-result-title" style="font-size: 0.95rem; color: var(--muted);">' + t('movieNoResult') + '</div>' +
+        '</div>';
+      return;
+    }
+
+    var randomIdx = Math.floor(Math.random() * list.length);
+    var picked = list[randomIdx];
+
+    var typeLabel = t(movieType === 'movie' ? 'movieOptionMovie' : 'movieOptionSeries');
+    var originLabel = t(movieOrigin === 'iranian' ? 'movieOriginIranian' : 'movieOriginForeign');
+    var genreLabel = t('genre' + movieGenre.charAt(0).toUpperCase() + movieGenre.slice(1));
+
+    movieResultBox.innerHTML =
+      '<div class="movie-result">' +
+        '<div class="movie-result-label">' + t('movieResultLabel') + '</div>' +
+        '<div class="movie-result-title">' + picked + '</div>' +
+        '<div class="movie-result-meta">' + typeLabel + ' • ' + originLabel + ' • ' + genreLabel + '</div>' +
+      '</div>';
+  });
+
   /* ============ سیستم زبان ============ */
   function applyLanguage(lang) {
     currentLang = lang;
@@ -3134,6 +4150,12 @@ document.addEventListener('DOMContentLoaded', function () {
       var key = el.getAttribute('data-i18n');
       var val = t(key);
       if (val) el.textContent = val;
+    });
+
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el){
+      var key = el.getAttribute('data-i18n-placeholder');
+      var val = t(key);
+      if (val) el.placeholder = val;
     });
 
     document.querySelectorAll('[data-i18n-title]').forEach(function(el){
@@ -3168,6 +4190,12 @@ document.addEventListener('DOMContentLoaded', function () {
       snakeOverlayMsg.textContent = t('snakeOver');
       snakeOverlayBtn.textContent = t('tryAgain');
     }
+
+    if (diceStartBtn.textContent === translations.fa.diceRollAgain || diceStartBtn.textContent === translations.en.diceRollAgain) {
+      diceStartBtn.textContent = t('diceRollAgain');
+    }
+
+    renderNotes();
   }
 
   document.getElementById('langBtn').addEventListener('click', function(){
@@ -3180,4 +4208,4 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 
 </body>
- </html>
+   </html>
