@@ -1,3183 +1,1559 @@
 <!DOCTYPE html>
+
 <html lang="fa" dir="rtl">
+
 <head>
+
 <meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <meta name="google-site-verification" content="ov_-mSo8RlyC5uygdOj1x7rpWULJNLaK7E_l0Jd7Lt0" />
+
 <title>ابزارکده — مجموعه ابزارهای آنلاین</title>
 
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
+
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;900&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
 
+
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
-  :root {
-    --bg2: #0d001a;
-    --accent: #a855f7;
-    --accent2: #ec4899;
-    --accent3: #06b6d4;
-    --glass: rgba(255, 255, 255, 0.06);
-    --glass-border: rgba(255, 255, 255, 0.12);
-    --text: #f4f4f8;
-    --muted: #8b8ba7;
-  }
+  /* ============ بخش ۲: CSS ============ */
 
-  html, body { min-height: 100%; font-family: 'Vazirmatn', Tahoma, sans-serif; }
-  html { scrollbar-gutter: stable; }
-
-  body {
-    background: var(--bg2);
-    color: var(--text);
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    overflow-x: hidden;
-    min-height: 100vh;
-  }
-  body.modal-open { overflow: hidden; }
-
-  .bg-orb {
-    position: fixed; border-radius: 50%; filter: blur(80px);
-    opacity: 0.5; pointer-events: none; z-index: 0;
-  }
-  .orb1 { width: 400px; height: 400px; background: var(--accent); top: -120px; left: -120px; animation: float1 14s ease-in-out infinite; }
-  .orb2 { width: 380px; height: 380px; background: var(--accent2); bottom: -140px; right: -100px; animation: float2 16s ease-in-out infinite; }
-  .orb3 { width: 300px; height: 300px; background: var(--accent3); top: 40%; left: 60%; animation: float3 18s ease-in-out infinite; opacity: 0.3; }
-  @keyframes float1 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(80px,60px) scale(1.15); } }
-  @keyframes float2 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-70px,-50px) scale(1.2); } }
-  @keyframes float3 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-100px,80px) scale(0.9); } }
-
-  header {
-    position: relative; z-index: 10;
-    padding: 20px 24px;
-    display: flex; justify-content: space-between; align-items: center;
-    max-width: 1100px; width: 100%;
-    margin: 0 auto;
-    gap: 8px;
-  }
-  .header-actions { display: flex; align-items: center; gap: 8px; }
-  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-  .logo-icon {
-    width: 40px; height: 40px; border-radius: 12px;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.3rem;
-    box-shadow: 0 0 20px -5px var(--accent);
-  }
-  .logo-text {
-    font-family: 'Orbitron', sans-serif; font-size: 1.1rem; font-weight: 900;
-    background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent3));
-    -webkit-background-clip: text; background-clip: text;
-    -webkit-text-fill-color: transparent;
-    letter-spacing: 1px;
-  }
-  .nav-btn {
-    background: var(--glass);
-    border: 1px solid var(--glass-border);
-    color: var(--text);
-    padding: 8px 16px; border-radius: 10px;
-    font-family: inherit; font-size: 0.85rem; cursor: pointer;
-    transition: all 0.25s;
-    white-space: nowrap;
-  }
-  .nav-btn:hover {
-    border-color: var(--accent);
-    background: rgba(168, 85, 247, 0.15);
-    box-shadow: 0 0 20px -5px var(--accent);
-  }
-
-  .hero {
-    position: relative; z-index: 2;
-    text-align: center;
-    padding: 30px 24px 50px;
-    max-width: 800px; margin: 0 auto;
-    animation: fadeUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(30px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  .hero h1 {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 2.6rem; font-weight: 900; letter-spacing: 3px;
-    margin-bottom: 12px;
-    background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent3));
-    -webkit-background-clip: text; background-clip: text;
-    -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 0 30px rgba(168, 85, 247, 0.5));
-  }
-  .hero p { color: var(--muted); font-size: 1rem; line-height: 1.8; }
-  .hero .badge {
-    display: inline-block; margin-top: 16px;
-    padding: 6px 16px;
-    background: rgba(6, 182, 212, 0.15);
-    border: 1px solid rgba(6, 182, 212, 0.3);
-    border-radius: 20px;
-    font-size: 0.8rem; color: #a5f3fc;
-  }
-
-  .tools-section {
-    position: relative; z-index: 2;
-    max-width: 1100px; width: 100%;
-    margin: 0 auto;
-    padding: 0 24px 60px;
-  }
-  .tools-header {
-    display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: 24px; padding: 0 4px;
-  }
-  .tools-header h2 { font-size: 1.3rem; font-weight: 700; }
-  .tools-count {
-    font-size: 0.8rem; color: var(--muted);
-    background: var(--glass);
-    border: 1px solid var(--glass-border);
-    padding: 4px 12px; border-radius: 20px;
-  }
-
-  .tools-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 20px;
-  }
-
-  .tool-card {
-    position: relative;
-    background: rgba(20, 10, 40, 0.55);
-    backdrop-filter: blur(20px) saturate(180%);
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
-    border-radius: 22px;
-    padding: 24px;
-    text-decoration: none;
-    color: var(--text);
-    display: flex; flex-direction: column; gap: 14px;
-    cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-    overflow: hidden;
-    animation: cardIn 0.6s backwards;
-    font-family: inherit;
-    text-align: right;
-    border: 1px solid var(--glass-border);
-  }
-  html[dir="ltr"] .tool-card { text-align: left; }
-  .tool-card:nth-child(1) { animation-delay: 0.1s; }
-  .tool-card:nth-child(2) { animation-delay: 0.2s; }
-  .tool-card:nth-child(3) { animation-delay: 0.3s; }
-  .tool-card:nth-child(4) { animation-delay: 0.4s; }
-  .tool-card:nth-child(5) { animation-delay: 0.5s; }
-  @keyframes cardIn {
-    from { opacity: 0; transform: translateY(20px) scale(0.96); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
-  }
-  .tool-card::before {
-    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-    background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), transparent);
-    opacity: 0; transition: opacity 0.3s;
-  }
-  .tool-card:hover {
-    transform: translateY(-6px);
-    border-color: rgba(168, 85, 247, 0.5);
-    box-shadow: 0 20px 50px -20px rgba(0,0,0,0.8), 0 0 40px -10px var(--accent);
-    background: rgba(20, 10, 40, 0.75);
-  }
-  .tool-card:hover::before { opacity: 1; }
-
-  .tool-icon {
-    width: 56px; height: 56px; border-radius: 16px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.6rem;
-    background: linear-gradient(135deg, rgba(168,85,247,0.25), rgba(236,72,153,0.15));
-    border: 1px solid rgba(168,85,247,0.3);
-    box-shadow: 0 0 25px -10px var(--accent);
-  }
-  .tool-card:nth-child(2) .tool-icon {
-    background: linear-gradient(135deg, rgba(6,182,212,0.25), rgba(168,85,247,0.15));
-    border-color: rgba(6,182,212,0.3);
-    box-shadow: 0 0 25px -10px var(--accent3);
-  }
-  .tool-card:nth-child(3) .tool-icon {
-    background: linear-gradient(135deg, rgba(245,158,11,0.25), rgba(236,72,153,0.15));
-    border-color: rgba(245,158,11,0.3);
-    box-shadow: 0 0 25px -10px #f59e0b;
-  }
-  .tool-card:nth-child(4) .tool-icon {
-    background: linear-gradient(135deg, rgba(34,197,94,0.25), rgba(6,182,212,0.15));
-    border-color: rgba(34,197,94,0.3);
-    box-shadow: 0 0 25px -10px #22c55e;
-  }
-  .tool-title { font-size: 1.15rem; font-weight: 700; }
-  .tool-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.7; flex: 1; }
-  .tool-footer {
-    display: flex; align-items: center; justify-content: space-between;
-    padding-top: 14px;
-    border-top: 1px solid var(--glass-border);
-    font-size: 0.8rem; color: var(--accent3); font-weight: 600;
-  }
-  .tool-footer .arrow {
-    font-family: 'Orbitron', sans-serif;
-    transition: transform 0.25s;
-  }
-  .tool-card:hover .tool-footer .arrow { transform: translateX(-5px); }
-  html[dir="ltr"] .tool-card:hover .tool-footer .arrow { transform: translateX(5px); }
-
-  .tool-card.soon {
-    opacity: 0.55; cursor: not-allowed; pointer-events: none;
-  }
-  .tool-card.soon .tool-icon {
-    background: rgba(255,255,255,0.05);
-    border-color: var(--glass-border);
-    box-shadow: none;
-  }
-  .soon-badge {
-    display: inline-block; padding: 4px 10px;
-    background: rgba(236,72,153,0.15);
-    border: 1px solid rgba(236,72,153,0.3);
-    border-radius: 12px;
-    font-size: 0.7rem; color: #f9a8d4;
-  }
-
-  footer {
-    position: relative; z-index: 2;
-    text-align: center;
-    padding: 30px 24px;
-    color: var(--muted); font-size: 0.8rem;
-    border-top: 1px solid var(--glass-border);
-    margin-top: auto;
-  }
-  footer .creator {
-    margin-top: 8px; font-weight: 600; color: var(--text);
-  }
-  footer .creator .name {
-    font-family: 'Orbitron', sans-serif;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    -webkit-background-clip: text; background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .modal-overlay {
-    position: fixed; inset: 0;
-    background: rgba(8, 2, 20, 0.85);
-    z-index: 100;
-    display: flex; align-items: center; justify-content: center;
-    padding: 20px;
-    opacity: 0;
-    pointer-events: none;
-    visibility: hidden;
-    transition: opacity 0.25s ease-out, visibility 0s linear 0.25s;
-    will-change: opacity;
-  }
-  .modal-overlay.open {
-    opacity: 1;
-    pointer-events: all;
-    visibility: visible;
-    transition: opacity 0.25s ease-out, visibility 0s linear 0s;
-  }
-
-  .modal-window {
-    background: rgba(20, 10, 40, 0.96);
-    border: 1px solid var(--glass-border);
-    border-radius: 26px;
-    max-width: 460px; width: 100%;
-    max-height: 92vh;
-    overflow-y: auto;
-    box-shadow: 0 30px 80px -20px rgba(0,0,0,0.9), 0 0 60px -20px var(--accent);
-    transform: scale(0.9) translateY(20px);
-    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-    display: flex; flex-direction: column;
-    will-change: transform;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-  }
-  .modal-overlay.open .modal-window { transform: scale(1) translateY(0); }
-
-  .modal-header {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 16px 20px;
-    border-bottom: 1px solid var(--glass-border);
-    background: rgba(0,0,0,0.2);
-    border-radius: 26px 26px 0 0;
-    position: sticky; top: 0; z-index: 5;
-  }
-  .modal-title {
-    display: flex; align-items: center; gap: 10px;
-    font-size: 1rem; font-weight: 700;
-  }
-  .modal-title .dot {
-    width: 10px; height: 10px; border-radius: 50%;
-    background: var(--accent2);
-    box-shadow: 0 0 10px var(--accent2);
-  }
-  .modal-close {
-    width: 34px; height: 34px; border-radius: 10px;
-    background: rgba(255,255,255,0.06);
-    border: 1px solid var(--glass-border);
-    color: var(--text);
-    cursor: pointer; font-size: 1rem;
-    display: flex; align-items: center; justify-content: center;
-    transition: all 0.2s;
-  }
-  .modal-close:hover {
-    background: rgba(239,68,68,0.3);
-    border-color: #ef4444;
-    color: #fecaca;
-  }
-  .modal-body { padding: 20px; }
-
-  /* ماشین‌حساب */
-  .calc-topbar {
-    display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: 12px;
-  }
-  .calc-brand {
-    display: flex; align-items: center; gap: 8px;
-    font-size: 0.8rem; color: var(--muted); font-weight: 600;
-  }
-  .calc-brand .brand-dot {
-    width: 8px; height: 8px; border-radius: 50%;
-    background: var(--accent3);
-    box-shadow: 0 0 10px var(--accent3);
-    animation: pulse 2s infinite;
-  }
-  @keyframes pulse {
-    0%,100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.4; transform: scale(0.8); }
-  }
-  .history-toggle {
-    background: var(--glass);
-    border: 1px solid var(--glass-border);
-    color: var(--muted);
-    padding: 5px 10px; border-radius: 8px;
-    font-family: inherit; font-size: 0.72rem; cursor: pointer;
-    transition: all 0.25s;
-  }
-  .history-toggle:hover { color: var(--text); border-color: var(--accent); }
-  .history-toggle.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-
-  .display {
-    background: rgba(0,0,0,0.35);
-    border: 1px solid var(--glass-border);
-    border-radius: 16px;
-    padding: 16px;
-    margin-bottom: 14px;
-    text-align: left; direction: ltr;
-    min-height: 100px;
-    display: flex; flex-direction: column; justify-content: flex-end;
-    overflow: hidden; position: relative;
-  }
-  .display::after {
-    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
-    background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), transparent);
-  }
-  .expression {
-    font-family: 'Orbitron', monospace; font-size: 0.85rem;
-    color: var(--muted); min-height: 20px; letter-spacing: 1px;
-    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  }
-  .result {
-    font-family: 'Orbitron', monospace; font-size: 2.2rem; font-weight: 700;
-    letter-spacing: 1px; line-height: 1.15;
-    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  }
-  .result.error { color: var(--accent2); font-size: 1.4rem; }
-  .result.flash { animation: flash 0.3s; }
-  @keyframes flash {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.06); color: var(--accent3); }
-    100% { transform: scale(1); }
-  }
-
-  .calc-history { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
-  .calc-history.open { max-height: 130px; margin-bottom: 12px; overflow-y: auto; }
-  .history-item {
-    padding: 7px 11px; background: rgba(255,255,255,0.04); border-radius: 9px;
-    margin-bottom: 5px; font-family: 'Orbitron', monospace; font-size: 0.75rem;
-    color: var(--muted); direction: ltr; text-align: left;
-    cursor: pointer; transition: all 0.2s; border: 1px solid transparent;
-  }
-  .history-item:hover { background: rgba(168,85,247,0.15); color: var(--text); border-color: var(--accent); }
-  .history-empty { text-align: center; color: var(--muted); font-size: 0.7rem; padding: 8px; }
-
-  .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-  .key {
-    aspect-ratio: 1 / 1; border: none; border-radius: 14px;
-    font-family: 'Orbitron', 'Vazirmatn', sans-serif;
-    font-size: 1rem; font-weight: 600; cursor: pointer;
-    color: var(--text);
-    background: var(--glass);
-    border: 1px solid var(--glass-border);
-    display: flex; align-items: center; justify-content: center;
-    position: relative; overflow: hidden;
-    transition: transform 0.1s, background 0.2s, box-shadow 0.2s, border-color 0.2s;
-    user-select: none;
-  }
-  .key:hover {
-    background: rgba(255,255,255,0.1);
-    border-color: rgba(255,255,255,0.25);
-    transform: translateY(-2px);
-  }
-  .key:active, .key.pressed { transform: scale(0.94); background: rgba(255,255,255,0.15); }
-  .key.num { background: rgba(255,255,255,0.08); }
-  .key.num:hover { background: rgba(255,255,255,0.14); }
-  .key.op {
-    background: linear-gradient(135deg, rgba(168,85,247,0.25), rgba(236,72,153,0.15));
-    border-color: rgba(168,85,247,0.4); color: #e9d5ff;
-  }
-  .key.op:hover {
-    background: linear-gradient(135deg, rgba(168,85,247,0.45), rgba(236,72,153,0.3));
-    box-shadow: 0 0 20px -5px var(--accent); border-color: var(--accent);
-  }
-  .key.func {
-    background: rgba(6,182,212,0.12); border-color: rgba(6,182,212,0.3);
-    color: #a5f3fc; font-size: 0.85rem;
-  }
-  .key.func:hover { background: rgba(6,182,212,0.25); border-color: var(--accent3); }
-  .key.equals {
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    border: none; color: #fff; font-size: 1.3rem;
-    box-shadow: 0 0 20px -5px var(--accent);
-  }
-  .key.equals:hover { background: linear-gradient(135deg, #b975f9, #f46ba8); }
-  .key.clear {
-    background: linear-gradient(135deg, rgba(239,68,68,0.3), rgba(236,72,153,0.2));
-    border-color: rgba(239,68,68,0.4); color: #fecaca;
-  }
-  .key.clear:hover {
-    background: linear-gradient(135deg, rgba(239,68,68,0.5), rgba(236,72,153,0.35));
-    border-color: #ef4444;
-  }
-
-  .ripple {
-    position: absolute; border-radius: 50%; background: rgba(255,255,255,0.4);
-    transform: scale(0); animation: rippleAnim 0.6s linear; pointer-events: none;
-  }
-  @keyframes rippleAnim { to { transform: scale(4); opacity: 0; } }
-
-  .calc-hint { margin-top: 10px; text-align: center; font-size: 0.68rem; color: var(--muted); opacity: 0.7; }
-
-  /* تبدیل واحد */
-  .converter { display: flex; flex-direction: column; gap: 14px; }
-  .conv-row { display: flex; flex-direction: column; gap: 6px; }
-  .conv-label { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
-  .conv-categories {
-    display: flex; gap: 8px; flex-wrap: wrap;
-  }
-  .cat-btn {
-    flex: 1; min-width: 80px;
-    padding: 10px 12px;
-    background: var(--glass);
-    border: 1px solid var(--glass-border);
-    border-radius: 12px;
-    color: var(--muted);
-    font-family: inherit; font-size: 0.85rem; font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-  .cat-btn:hover { color: var(--text); border-color: rgba(168,85,247,0.4); }
-  .cat-btn.active {
-    background: linear-gradient(135deg, rgba(168,85,247,0.3), rgba(236,72,153,0.2));
-    border-color: var(--accent);
-    color: var(--text);
-    box-shadow: 0 0 20px -8px var(--accent);
-  }
-  .conv-input-wrap {
-    display: flex; gap: 8px;
-  }
-  .conv-input {
-    flex: 1;
-    background: rgba(0,0,0,0.35);
-    border: 1px solid var(--glass-border);
-    border-radius: 12px;
-    padding: 12px 14px;
-    color: var(--text);
-    font-family: 'Orbitron', monospace;
-    font-size: 1rem;
-    outline: none;
-    direction: ltr; text-align: left;
-    transition: border-color 0.2s;
-    min-width: 0;
-  }
-  .conv-input:focus { border-color: var(--accent); box-shadow: 0 0 15px -5px var(--accent); }
-  .conv-select {
-    background: rgba(0,0,0,0.35);
-    border: 1px solid var(--glass-border);
-    border-radius: 12px;
-    padding: 12px 14px;
-    color: var(--text);
-    font-family: inherit;
-    font-size: 0.85rem;
-    outline: none;
-    cursor: pointer;
-    transition: border-color 0.2s;
-    min-width: 120px;
-  }
-  .conv-select:focus { border-color: var(--accent); }
-  .conv-select option { background: #1a0a2e; color: var(--text); }
-  .conv-result {
-    background: linear-gradient(135deg, rgba(168,85,247,0.15), rgba(236,72,153,0.1));
-    border: 1px solid rgba(168,85,247,0.35);
-    border-radius: 14px;
-    padding: 16px;
-    text-align: center;
-    font-family: 'Orbitron', monospace;
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: var(--text);
-    box-shadow: 0 0 25px -10px var(--accent);
-    word-break: break-word;
-    line-height: 1.6;
-  }
-  .conv-result .conv-num {
-    color: var(--accent3);
-    font-size: 1.4rem;
-  }
-  .conv-result .conv-unit-fa {
-    font-family: 'Vazirmatn', sans-serif;
-    font-size: 0.95rem;
-    color: var(--text);
-    font-weight: 600;
-  }
-  .conv-result .eq {
-    display: block;
-    color: var(--muted);
-    font-size: 0.9rem;
-    margin: 6px 0;
-  }
-  .swap-btn {
-    align-self: center;
-    background: var(--glass);
-    border: 1px solid var(--glass-border);
-    color: var(--accent3);
-    width: 36px; height: 36px;
-    border-radius: 50%;
-    cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1rem;
-    transition: all 0.2s;
-  }
-  .swap-btn:hover { background: rgba(6,182,212,0.2); border-color: var(--accent3); }
-
-  /* محاسبه سن */
-  .birthday-banner {
-    display: none;
-    text-align: center;
-    padding: 20px;
-    margin-bottom: 16px;
-    background: linear-gradient(135deg, rgba(245,158,11,0.2), rgba(236,72,153,0.2));
-    border: 1px solid rgba(245,158,11,0.5);
-    border-radius: 16px;
-    animation: birthdayPulse 1.5s ease-in-out infinite;
-  }
-  .birthday-banner.show { display: block; }
-  @keyframes birthdayPulse {
-    0%,100% { box-shadow: 0 0 20px -5px rgba(245,158,11,0.6); }
-    50% { box-shadow: 0 0 40px -5px rgba(236,72,153,0.8); }
-  }
-  .birthday-emoji { font-size: 2rem; margin-bottom: 8px; }
-  .birthday-text {
-    font-size: 1.3rem; font-weight: 900;
-    background: linear-gradient(135deg, #f59e0b, #ec4899, #a855f7);
-    -webkit-background-clip: text; background-clip: text;
-    -webkit-text-fill-color: transparent;
-    margin-bottom: 4px;
-  }
-  .birthday-sub { font-size: 0.8rem; color: var(--muted); }
-
-  .birthday-form { display: flex; flex-direction: column; gap: 14px; }
-  .birth-date-row { display: flex; gap: 8px; }
-  .birth-calendar { flex: 1; }
-  .birth-inputs { display: flex; gap: 8px; }
-  .birth-inputs select { flex: 1; min-width: 0; }
-
-  .birth-calc-btn {
-    padding: 14px;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    border: none; border-radius: 14px;
-    color: #fff;
-    font-family: inherit; font-size: 1rem; font-weight: 700;
-    cursor: pointer;
-    box-shadow: 0 0 20px -5px var(--accent);
-    transition: transform 0.2s, box-shadow 0.2s;
-  }
-  .birth-calc-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 0 30px -5px var(--accent);
-  }
-  .birth-calc-btn:active { transform: scale(0.97); }
-
-  .birth-results { margin-top: 20px; display: flex; flex-direction: column; gap: 12px; }
-
-  .birth-result-card {
-    background: rgba(255,255,255,0.04);
-    border: 1px solid var(--glass-border);
-    border-radius: 14px;
-    padding: 14px;
-    text-align: center;
-    transition: all 0.25s;
-  }
-  .birth-result-card.main {
-    background: linear-gradient(135deg, rgba(168,85,247,0.15), rgba(236,72,153,0.1));
-    border-color: rgba(168,85,247,0.4);
-    box-shadow: 0 0 25px -10px var(--accent);
-  }
-  .birth-result-card.highlight {
-    background: linear-gradient(135deg, rgba(245,158,11,0.15), rgba(236,72,153,0.1));
-    border-color: rgba(245,158,11,0.4);
-  }
-  .birth-result-label {
-    font-size: 0.75rem; color: var(--muted);
-    margin-bottom: 6px; font-weight: 600;
-  }
-  .birth-result-value {
-    font-family: 'Orbitron', monospace;
-    font-size: 1.3rem; font-weight: 700;
-    color: var(--text);
-    line-height: 1.5;
-    word-break: break-word;
-  }
-  .birth-result-value.small { font-size: 1.1rem; }
-  .birth-result-value .num {
-    color: var(--accent3);
-    font-size: 1.4em;
-  }
-  .birth-result-value .unit-fa {
-    font-family: 'Vazirmatn', sans-serif;
-    font-size: 0.85em;
-    color: var(--muted);
-    font-weight: 600;
-  }
-
-  .birth-result-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-  }
-
-  .birth-next-birthday {
-    text-align: center;
-    padding: 12px;
-    background: rgba(6,182,212,0.1);
-    border: 1px solid rgba(6,182,212,0.3);
-    border-radius: 12px;
-    font-size: 0.85rem;
-    color: #a5f3fc;
-    line-height: 1.7;
-  }
-
-  /* بازی‌ها */
-  .games-container {
-    display: flex; flex-direction: column; gap: 14px;
-  }
-  .game-tabs {
-    display: flex; gap: 8px;
-    background: rgba(0,0,0,0.3);
-    border: 1px solid var(--glass-border);
-    border-radius: 14px;
-    padding: 6px;
-  }
-  .game-tab {
-    flex: 1;
-    padding: 10px;
-    background: transparent;
-    border: 1px solid transparent;
-    border-radius: 10px;
-    color: var(--muted);
-    font-family: inherit;
-    font-size: 0.85rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-  .game-tab:hover { color: var(--text); }
-  .game-tab.active {
-    background: linear-gradient(135deg, rgba(168,85,247,0.35), rgba(236,72,153,0.25));
-    border-color: var(--accent);
-    color: var(--text);
-    box-shadow: 0 0 20px -8px var(--accent);
-  }
-  .game-panel { display: none; }
-  .game-panel.active { display: block; }
-
-  /* انتخاب درجه سختی */
-  .difficulty-row {
-    display: flex; gap: 6px;
-    margin-bottom: 12px;
-    background: rgba(0,0,0,0.3);
-    border: 1px solid var(--glass-border);
-    border-radius: 12px;
-    padding: 5px;
-  }
-  .difficulty-btn {
-    flex: 1;
-    padding: 8px 6px;
-    background: transparent;
-    border: 1px solid transparent;
-    border-radius: 8px;
-    color: var(--muted);
-    font-family: inherit;
-    font-size: 0.72rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.2s;
-    white-space: nowrap;
-  }
-  .difficulty-btn:hover { color: var(--text); }
-  .difficulty-btn.active.easy {
-    background: linear-gradient(135deg, rgba(34,197,94,0.35), rgba(6,182,212,0.25));
-    border-color: #22c55e;
-    color: #fff;
-    box-shadow: 0 0 15px -5px #22c55e;
-  }
-  .difficulty-btn.active.medium {
-    background: linear-gradient(135deg, rgba(245,158,11,0.35), rgba(236,72,153,0.25));
-    border-color: #f59e0b;
-    color: #fff;
-    box-shadow: 0 0 15px -5px #f59e0b;
-  }
-  .difficulty-btn.active.hard {
-    background: linear-gradient(135deg, rgba(239,68,68,0.35), rgba(236,72,153,0.3));
-    border-color: #ef4444;
-    color: #fff;
-    box-shadow: 0 0 15px -5px #ef4444;
-  }
-
-  /* استارت بازی */
-  .game-start-overlay {
-    position: absolute; inset: 0;
-    background: rgba(20,10,40,0.92);
-    backdrop-filter: blur(6px);
-    border-radius: 14px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    z-index: 5;
-  }
-  .game-start-overlay.hidden { display: none; }
-  .game-start-title {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 1.4rem; font-weight: 900;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    -webkit-background-clip: text; background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  .game-start-sub {
-    color: var(--muted); font-size: 0.85rem; text-align: center;
-    padding: 0 20px; line-height: 1.7;
-  }
-  .game-start-btn {
-    padding: 14px 32px;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    border: none; border-radius: 14px;
-    color: #fff; font-family: inherit; font-size: 1rem; font-weight: 700;
-    cursor: pointer;
-    box-shadow: 0 0 25px -5px var(--accent);
-    transition: transform 0.15s;
-  }
-  .game-start-btn:active { transform: scale(0.95); }
-
-  /* بازی 2048 */
-  .g2048-info {
-    display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: 12px; gap: 10px;
-  }
-  .g2048-score-box {
-    background: rgba(0,0,0,0.35);
-    border: 1px solid var(--glass-border);
-    border-radius: 10px;
-    padding: 8px 14px;
-    text-align: center;
-    min-width: 80px;
-  }
-  .g2048-score-label { font-size: 0.65rem; color: var(--muted); font-weight: 600; }
-  .g2048-score-value {
-    font-family: 'Orbitron', monospace;
-    font-size: 1.1rem; font-weight: 700;
-    color: var(--accent3);
-  }
-  .g2048-newgame {
-    padding: 10px 16px;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    border: none; border-radius: 10px;
-    color: #fff; font-family: inherit; font-size: 0.85rem; font-weight: 700;
-    cursor: pointer;
-    box-shadow: 0 0 15px -5px var(--accent);
-    transition: transform 0.15s;
-  }
-  .g2048-newgame:active { transform: scale(0.95); }
-
-  .g2048-board-wrap {
-    position: relative;
-    width: 100%;
-    max-width: 360px;
-    margin: 0 auto;
-    aspect-ratio: 1 / 1;
-  }
-  .g2048-board {
-    position: absolute; inset: 0;
-    background: rgba(0,0,0,0.4);
-    border: 1px solid var(--glass-border);
-    border-radius: 14px;
-    padding: 8px;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    grid-template-rows: repeat(4, 1fr);
-    gap: 8px;
-    touch-action: none;
-    user-select: none;
-  }
-  .g2048-cell {
-    background: rgba(255,255,255,0.04);
-    border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    font-family: 'Orbitron', monospace;
-    font-weight: 900;
-    font-size: 1.4rem;
-    color: #fff;
-    transition: background 0.15s, color 0.15s;
-    user-select: none;
-    position: relative;
-    will-change: transform;
-  }
-  .g2048-cell.pop {
-    animation: cellPop 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-  @keyframes cellPop {
-    0% { transform: scale(0.3); }
-    60% { transform: scale(1.15); }
-    100% { transform: scale(1); }
-  }
-  .g2048-cell.merge {
-    animation: cellMerge 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-  @keyframes cellMerge {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.25); box-shadow: 0 0 25px rgba(255,255,255,0.5); }
-    100% { transform: scale(1); }
-  }
-  .g2048-cell[data-v="2"]    { background: #eee4da; color: #776e65; }
-  .g2048-cell[data-v="4"]    { background: #ede0c8; color: #776e65; }
-  .g2048-cell[data-v="8"]    { background: #f2b179; color: #f9f6f2; }
-  .g2048-cell[data-v="16"]   { background: #f59563; color: #f9f6f2; }
-  .g2048-cell[data-v="32"]   { background: #f67c5f; color: #f9f6f2; }
-  .g2048-cell[data-v="64"]   { background: #f65e3b; color: #f9f6f2; }
-  .g2048-cell[data-v="128"]  { background: #edcf72; color: #f9f6f2; font-size: 1.2rem; }
-  .g2048-cell[data-v="256"]  { background: #edcc61; color: #f9f6f2; font-size: 1.2rem; }
-  .g2048-cell[data-v="512"]  { background: #edc850; color: #f9f6f2; font-size: 1.2rem; }
-  .g2048-cell[data-v="1024"] { background: #edc53f; color: #f9f6f2; font-size: 1rem; }
-  .g2048-cell[data-v="2048"] { background: #edc22e; color: #f9f6f2; font-size: 1rem; box-shadow: 0 0 20px #edc22e; }
-  .g2048-cell[data-v="4096"] { background: #3c3a32; color: #f9f6f2; font-size: 1rem; }
-  .g2048-cell[data-v="8192"] { background: #3c3a32; color: #f9f6f2; font-size: 1rem; }
-
-  .g2048-overlay {
-    position: absolute; inset: 0;
-    background: rgba(20,10,40,0.85);
-    backdrop-filter: blur(4px);
-    border-radius: 14px;
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    z-index: 2;
-  }
-  .g2048-overlay.show { display: flex; }
-  .g2048-overlay-title {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 1.5rem; font-weight: 900;
-    background: linear-gradient(135deg, #f59e0b, #ec4899);
-    -webkit-background-clip: text; background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  .g2048-overlay-msg { color: var(--muted); font-size: 0.9rem; text-align: center; }
-  .g2048-overlay-btn {
-    padding: 12px 24px;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    border: none; border-radius: 12px;
-    color: #fff; font-family: inherit; font-size: 0.9rem; font-weight: 700;
-    cursor: pointer;
-    box-shadow: 0 0 20px -5px var(--accent);
-    transition: transform 0.15s;
-  }
-  .g2048-overlay-btn:active { transform: scale(0.95); }
-
-  /* بازی مار */
-  .snake-info {
-    display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: 12px; gap: 10px;
-    flex-wrap: wrap;
-  }
-  .snake-score-box {
-    background: rgba(0,0,0,0.35);
-    border: 1px solid var(--glass-border);
-    border-radius: 10px;
-    padding: 8px 14px;
-    text-align: center;
-    min-width: 70px;
-  }
-  .snake-score-label { font-size: 0.65rem; color: var(--muted); font-weight: 600; }
-  .snake-score-value {
-    font-family: 'Orbitron', monospace;
-    font-size: 1.1rem; font-weight: 700;
-    color: var(--accent3);
-  }
-  .snake-newgame {
-    padding: 10px 16px;
-    background: linear-gradient(135deg, #22c55e, #06b6d4);
-    border: none; border-radius: 10px;
-    color: #fff; font-family: inherit; font-size: 0.85rem; font-weight: 700;
-    cursor: pointer;
-    box-shadow: 0 0 15px -5px #22c55e;
-    transition: transform 0.15s;
-  }
-  .snake-newgame:active { transform: scale(0.95); }
-
-  .snake-board-wrap {
-    position: relative;
-    width: 100%;
-    max-width: 360px;
-    margin: 0 auto;
-    aspect-ratio: 1 / 1;
-  }
-  .snake-canvas {
-    width: 100%; height: 100%;
-    display: block;
-    background: rgba(0,0,0,0.4);
-    border: 1px solid var(--glass-border);
-    border-radius: 14px;
-    touch-action: none;
-  }
-  .snake-overlay {
-    position: absolute; inset: 0;
-    background: rgba(20,10,40,0.85);
-    backdrop-filter: blur(4px);
-    border-radius: 14px;
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    z-index: 3;
-  }
-  .snake-overlay.show { display: flex; }
-  .snake-overlay-title {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 1.5rem; font-weight: 900;
-    background: linear-gradient(135deg, #22c55e, #06b6d4);
-    -webkit-background-clip: text; background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  .snake-overlay-msg { color: var(--muted); font-size: 0.9rem; text-align: center; }
-  .snake-overlay-btn {
-    padding: 12px 24px;
-    background: linear-gradient(135deg, #22c55e, #06b6d4);
-    border: none; border-radius: 12px;
-    color: #fff; font-family: inherit; font-size: 0.9rem; font-weight: 700;
-    cursor: pointer;
-    box-shadow: 0 0 20px -5px #22c55e;
-    transition: transform 0.15s;
-  }
-  .snake-overlay-btn:active { transform: scale(0.95); }
-
-  .game-hint {
-    text-align: center;
-    font-size: 0.7rem;
-    color: var(--muted);
-    margin-top: 10px;
-    opacity: 0.8;
-    line-height: 1.7;
-  }
-
-  /* درباره ما */
-  .about-content { text-align: center; padding: 10px 0; }
-  .about-icon {
-    width: 70px; height: 70px;
-    margin: 0 auto 16px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    display: flex; align-items: center; justify-content: center;
-    font-family: 'Orbitron', sans-serif;
-    font-size: 1.4rem; font-weight: 900; color: #fff;
-    box-shadow: 0 0 30px -5px var(--accent);
-  }
-  .about-content h3 {
-    font-size: 1.1rem; margin-bottom: 6px; letter-spacing: 1px;
-  }
-  .about-subtitle {
-    color: var(--muted); font-size: 0.8rem; margin-bottom: 20px;
-  }
-  .creator-card {
-    background: rgba(168,85,247,0.1);
-    border: 1px solid rgba(168,85,247,0.3);
-    border-radius: 16px;
-    padding: 16px;
-    margin-bottom: 16px;
-  }
-  .creator-label { font-size: 0.75rem; color: var(--muted); margin-bottom: 4px; }
-  .creator-name {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 1.4rem; font-weight: 900;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    -webkit-background-clip: text; background-clip: text;
-    -webkit-text-fill-color: transparent;
-    letter-spacing: 2px;
-  }
-  .about-divider {
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--glass-border), transparent);
-    margin: 16px 0;
-  }
-  .other-sites-label { font-size: 0.75rem; color: var(--muted); margin-bottom: 10px; }
-
-  .site-link-card {
-    display: flex; align-items: center; gap: 12px;
-    padding: 14px 16px;
-    background: linear-gradient(135deg, rgba(6,182,212,0.12), rgba(168,85,247,0.12));
-    border: 1px solid rgba(6,182,212,0.35);
-    border-radius: 14px;
-    color: var(--text);
-    text-decoration: none;
-    transition: all 0.25s;
-    text-align: right;
-  }
-  html[dir="ltr"] .site-link-card { text-align: left; }
-  .site-link-card:hover {
-    background: linear-gradient(135deg, rgba(6,182,212,0.25), rgba(168,85,247,0.25));
-    border-color: var(--accent3);
-    box-shadow: 0 0 25px -5px var(--accent3);
-    transform: translateY(-2px);
-  }
-  .site-link-card .site-icon {
-    width: 40px; height: 40px;
-    border-radius: 10px;
-    background: rgba(6,182,212,0.2);
-    border: 1px solid rgba(6,182,212,0.4);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.2rem;
-    flex-shrink: 0;
-  }
-  .site-link-card .site-info { flex: 1; }
-  .site-link-card .site-name {
-    font-weight: 700; font-size: 0.95rem;
-    color: var(--text);
-    margin-bottom: 2px;
-  }
-  .site-link-card .site-url {
-    font-size: 0.72rem;
-    color: var(--muted);
-    direction: ltr;
-    text-align: left;
-    font-family: 'Orbitron', monospace;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .site-link-card .site-arrow {
-    font-size: 1.1rem;
-    color: var(--accent3);
-    flex-shrink: 0;
-    transition: transform 0.25s;
-  }
-  .site-link-card:hover .site-arrow {
-    transform: translateX(-4px);
-  }
-  html[dir="ltr"] .site-link-card:hover .site-arrow {
-    transform: translateX(4px);
-  }
-
-  .lang-btn {
-    display: flex; align-items: center; gap: 6px;
-    font-family: 'Orbitron', 'Vazirmatn', sans-serif;
-    font-weight: 700;
-  }
-
-  @media (max-width: 640px) {
-    .hero h1 { font-size: 1.9rem; letter-spacing: 2px; }
-    .hero p { font-size: 0.9rem; }
-    header { padding: 16px 16px; }
-    .nav-btn { padding: 7px 12px; font-size: 0.78rem; }
-    .tools-section { padding: 0 16px 40px; }
-    .tools-grid { gap: 14px; grid-template-columns: 1fr; }
-    .modal-window { border-radius: 20px; }
-    .modal-body { padding: 16px; }
-    .result { font-size: 1.9rem; }
-    .key { font-size: 0.9rem; border-radius: 12px; }
-    .keys { gap: 6px; }
-    .birth-result-grid { grid-template-columns: 1fr; }
-    .g2048-cell { font-size: 1.1rem; }
-    .g2048-cell[data-v="128"], .g2048-cell[data-v="256"], .g2048-cell[data-v="512"] { font-size: 0.95rem; }
-    .g2048-cell[data-v="1024"], .g2048-cell[data-v="2048"], .g2048-cell[data-v="4096"], .g2048-cell[data-v="8192"] { font-size: 0.8rem; }
-    .bg-orb { filter: blur(50px); opacity: 0.3; animation: none !important; }
-    .orb1 { width: 220px; height: 220px; }
-    .orb2 { width: 200px; height: 200px; }
-    .orb3 { display: none; }
-    .difficulty-btn { font-size: 0.65rem; padding: 7px 4px; }
-  }
 </style>
+
 </head>
+
 <body>
 
+
 <div class="bg-orb orb1"></div>
+
 <div class="bg-orb orb2"></div>
+
 <div class="bg-orb orb3"></div>
 
+
 <header>
-  <a href="#" class="logo">
-    <div class="logo-icon">🛠️</div>
-    <span class="logo-text" data-i18n="logoText">ابزارکده</span>
-  </a>
-  <div class="header-actions">
-    <button type="button" class="nav-btn lang-btn" id="langBtn">🌐 EN</button>
-    <button type="button" class="nav-btn" id="aboutBtn" data-i18n="aboutBtn">💡 درباره ما</button>
-  </div>
+
+  <a href="#" class="logo">
+
+    <div class="logo-icon">🛠️</div>
+
+    <span class="logo-text" data-i18n="logoText">ابزارکده</span>
+
+  </a>
+
+  <div class="header-actions">
+
+    <button type="button" class="nav-btn lang-btn" id="langBtn">🌐 EN</button>
+
+    <button type="button" class="nav-btn" id="aboutBtn" data-i18n="aboutBtn">💡 درباره ما</button>
+
+  </div>
+
 </header>
 
+
 <section class="hero">
-  <h1 data-i18n="heroTitle">ابزارکده</h1>
-  <p data-i18n="heroDesc">مجموعه‌ای از ابزارهای آنلاین رایگان و ساده — بدون نصب، بدون ثبت‌نام، مستقیم در مرورگر.</p>
-  <span class="badge" data-i18n="heroBadge">✨ ابزارهای جدید به‌مرور اضافه می‌شوند</span>
+
+  <h1 data-i18n="heroTitle">ابزارکده</h1>
+
+  <p data-i18n="heroDesc">مجموعه‌ای از ابزارهای آنلاین رایگان و ساده — بدون نصب، بدون ثبت‌نام، مستقیم در مرورگر.</p>
+
+  <span class="badge" data-i18n="heroBadge">✨ ابزارهای جدید به‌مرور اضافه می‌شوند</span>
+
 </section>
+
 
 <section class="tools-section">
-  <div class="tools-header">
-    <h2 data-i18n="toolsHeader">ابزارها</h2>
-    <span class="tools-count" data-i18n="toolsCount">۴ ابزار فعال</span>
-  </div>
 
-  <div class="tools-grid">
+  <div class="tools-header">
 
-    <button type="button" class="tool-card" data-open="calculatorModal">
-      <span class="tool-icon">🧮</span>
-      <span class="tool-title" data-i18n="calcTitle">ماشین‌حساب</span>
-      <span class="tool-desc" data-i18n="calcDesc">ماشین‌حساب حرفه‌ای با تاریخچه، پشتیبانی از صفحه‌کلید و طراحی مدرن.</span>
-      <span class="tool-footer">
-        <span data-i18n="openTool">باز کردن ابزار</span>
-        <span class="arrow">←</span>
-      </span>
-    </button>
+    <h2 data-i18n="toolsHeader">ابزارها</h2>
 
-    <button type="button" class="tool-card" data-open="converterModal">
-      <span class="tool-icon">📐</span>
-      <span class="tool-title" data-i18n="convTitle">تبدیل واحد</span>
-      <span class="tool-desc" data-i18n="convDesc">تبدیل سریع واحدهای طول، وزن و دما با دقت بالا.</span>
-      <span class="tool-footer">
-        <span data-i18n="openTool">باز کردن ابزار</span>
-        <span class="arrow">←</span>
-      </span>
-    </button>
+    <span class="tools-count" data-i18n="toolsCount">۸ ابزار فعال</span>
 
-    <button type="button" class="tool-card" data-open="birthdayModal">
-      <span class="tool-icon">🎂</span>
-      <span class="tool-title" data-i18n="birthdayTitle">محاسبه سن</span>
-      <span class="tool-desc" data-i18n="birthdayDesc">سن دقیق خود را به سال، ماه، هفته و روز محاسبه کنید و روزهای مانده تا تولد را ببینید.</span>
-      <span class="tool-footer">
-        <span data-i18n="openTool">باز کردن ابزار</span>
-        <span class="arrow">←</span>
-      </span>
-    </button>
+  </div>
 
-    <button type="button" class="tool-card" data-open="gamesModal">
-      <span class="tool-icon">🎮</span>
-      <span class="tool-title" data-i18n="gamesTitle">بازی‌ها</span>
-      <span class="tool-desc" data-i18n="gamesDesc">بازی‌های سرگرم‌کننده ۲۰۴۸ و مار — بدون نصب، مستقیم در مرورگر بازی کنید.</span>
-      <span class="tool-footer">
-        <span data-i18n="openTool">باز کردن ابزار</span>
-        <span class="arrow">←</span>
-      </span>
-    </button>
 
-    <div class="tool-card soon">
-      <span class="tool-icon">🔜</span>
-      <span class="tool-title" data-i18n="soonTitle">به‌زودی...</span>
-      <span class="tool-desc" data-i18n="soonDesc">ابزارهای بیشتری در راه هستند. با ما همراه باشید!</span>
-      <span class="tool-footer">
-        <span class="soon-badge" data-i18n="soonBadge">در حال ساخت</span>
-        <span class="arrow">⏳</span>
-      </span>
-    </div>
+  <div class="tools-grid">
 
-  </div>
+
+    <button type="button" class="tool-card" data-open="calculatorModal">
+
+      <span class="tool-icon">🧮</span>
+
+      <span class="tool-title" data-i18n="calcTitle">ماشین‌حساب</span>
+
+      <span class="tool-desc" data-i18n="calcDesc">ماشین‌حساب حرفه‌ای با تاریخچه، پشتیبانی از صفحه‌کلید و طراحی مدرن.</span>
+
+      <span class="tool-footer">
+
+        <span data-i18n="openTool">باز کردن ابزار</span>
+
+        <span class="arrow">←</span>
+
+      </span>
+
+    </button>
+
+
+    <button type="button" class="tool-card" data-open="converterModal">
+
+      <span class="tool-icon">📐</span>
+
+      <span class="tool-title" data-i18n="convTitle">تبدیل واحد</span>
+
+      <span class="tool-desc" data-i18n="convDesc">تبدیل سریع واحدهای طول، وزن و دما با دقت بالا.</span>
+
+      <span class="tool-footer">
+
+        <span data-i18n="openTool">باز کردن ابزار</span>
+
+        <span class="arrow">←</span>
+
+      </span>
+
+    </button>
+
+
+    <button type="button" class="tool-card" data-open="birthdayModal">
+
+      <span class="tool-icon">🎂</span>
+
+      <span class="tool-title" data-i18n="birthdayTitle">محاسبه سن</span>
+
+      <span class="tool-desc" data-i18n="birthdayDesc">سن دقیق خود را به سال، ماه، هفته و روز محاسبه کنید و روزهای مانده تا تولد را ببینید.</span>
+
+      <span class="tool-footer">
+
+        <span data-i18n="openTool">باز کردن ابزار</span>
+
+        <span class="arrow">←</span>
+
+      </span>
+
+    </button>
+
+
+    <button type="button" class="tool-card" data-open="gamesModal">
+
+      <span class="tool-icon">🎮</span>
+
+      <span class="tool-title" data-i18n="gamesTitle">بازی‌ها</span>
+
+      <span class="tool-desc" data-i18n="gamesDesc">بازی‌های سرگرم‌کننده ۲۰۴۸ و مار — بدون نصب، مستقیم در مرورگر بازی کنید.</span>
+
+      <span class="tool-footer">
+
+        <span data-i18n="openTool">باز کردن ابزار</span>
+
+        <span class="arrow">←</span>
+
+      </span>
+
+    </button>
+
+
+    <button type="button" class="tool-card" data-open="diceModal">
+
+      <span class="tool-icon">🎲</span>
+
+      <span class="tool-title" data-i18n="diceTitle">تاس انداختن</span>
+
+      <span class="tool-desc" data-i18n="diceDesc">تاس‌های رنگی با تعداد و اعداد دلخواه — تصادفی بینداز و حاصل جمع را ببین.</span>
+
+      <span class="tool-footer">
+
+        <span data-i18n="openTool">باز کردن ابزار</span>
+
+        <span class="arrow">←</span>
+
+      </span>
+
+    </button>
+
+
+    <button type="button" class="tool-card" data-open="notesModal">
+
+      <span class="tool-icon">📝</span>
+
+      <span class="tool-title" data-i18n="notesTitle">یادداشت</span>
+
+      <span class="tool-desc" data-i18n="notesDesc">یادداشت‌های شخصی خود را در مرورگر ذخیره کنید — ساده، سریع و بدون ثبت‌نام.</span>
+
+      <span class="tool-footer">
+
+        <span data-i18n="openTool">باز کردن ابزار</span>
+
+        <span class="arrow">←</span>
+
+      </span>
+
+    </button>
+
+
+    <button type="button" class="tool-card" data-open="movieModal">
+
+      <span class="tool-icon">🎬</span>
+
+      <span class="tool-title" data-i18n="movieTitle">پیشنهاد فیلم و سریال</span>
+
+      <span class="tool-desc" data-i18n="movieDesc">با انتخاب نوع، منبع و ژانر، یک فیلم یا سریال تصادفی برای دیدن پیشنهاد بگیر.</span>
+
+      <span class="tool-footer">
+
+        <span data-i18n="openTool">باز کردن ابزار</span>
+
+        <span class="arrow">←</span>
+
+      </span>
+
+    </button>
+
+
+    <button type="button" class="tool-card" data-open="factsModal">
+
+      <span class="tool-icon">💡</span>
+
+      <span class="tool-title" data-i18n="factsTitle">آیا می‌دانستید؟</span>
+
+      <span class="tool-desc" data-i18n="factsDesc">هر روز یک دانستنی خاص و عجیب — فقط یک بار در روز، بدون امکان تغییر.</span>
+
+      <span class="tool-footer">
+
+        <span data-i18n="openTool">باز کردن ابزار</span>
+
+        <span class="arrow">←</span>
+
+      </span>
+
+    </button>
+
+
+    <div class="tool-card soon">
+
+      <span class="tool-icon">🔜</span>
+
+      <span class="tool-title" data-i18n="soonTitle">به‌زودی...</span>
+
+      <span class="tool-desc" data-i18n="soonDesc">ابزارهای بیشتری در راه هستند. با ما همراه باشید!</span>
+
+      <span class="tool-footer">
+
+        <span class="soon-badge" data-i18n="soonBadge">در حال ساخت</span>
+
+        <span class="arrow">⏳</span>
+
+      </span>
+
+    </div>
+
+
+  </div>
+
 </section>
 
+
 <footer>
-  <div data-i18n="footerText">مجموعه ابزارهای آنلاین ابزارکده</div>
-  <div class="creator"><span data-i18n="creatorLabel">سازنده:</span> <span class="name">P.T</span></div>
+
+  <div data-i18n="footerText">مجموعه ابزارهای آنلاین ابزارکده</div>
+
+  <div class="creator"><span data-i18n="creatorLabel">سازنده:</span> <span class="name">P.T</span></div>
+
 </footer>
 
+
 <!-- ===== مودال ماشین‌حساب ===== -->
+
 <div class="modal-overlay" id="calculatorModal" data-modal role="dialog" aria-modal="true" aria-labelledby="calcModalTitle">
-  <div class="modal-window">
-    <div class="modal-header">
-      <div class="modal-title" id="calcModalTitle">
-        <span class="dot"></span>
-        <span>🧮 <span data-i18n="calcModalTitle">ماشین‌حساب</span></span>
-      </div>
-      <button type="button" class="modal-close" data-close aria-label="بستن">✕</button>
-    </div>
-    <div class="modal-body">
 
-      <div class="calc-topbar">
-        <div class="calc-brand">
-          <span class="brand-dot"></span>
-          <span>ONLINE</span>
-        </div>
-        <button type="button" class="history-toggle" id="historyToggle" data-i18n="historyBtn">تاریخچه</button>
-      </div>
+  <div class="modal-window">
 
-      <div class="display" aria-live="polite">
-        <div class="expression" id="expression"></div>
-        <div class="result" id="result">0</div>
-      </div>
+    <div class="modal-header">
 
-      <div class="calc-history" id="calcHistory"></div>
+      <div class="modal-title" id="calcModalTitle">
 
-      <div class="keys" id="calcKeys">
-        <button type="button" class="key clear" data-action="clear">AC</button>
-        <button type="button" class="key func" data-action="backspace">⌫</button>
-        <button type="button" class="key func" data-action="percent">%</button>
-        <button type="button" class="key op" data-action="op" data-value="/">÷</button>
+        <span class="dot"></span>
 
-        <button type="button" class="key num" data-action="num" data-value="7">7</button>
-        <button type="button" class="key num" data-action="num" data-value="8">8</button>
-        <button type="button" class="key num" data-action="num" data-value="9">9</button>
-        <button type="button" class="key op" data-action="op" data-value="*">×</button>
+        <span>🧮 <span data-i18n="calcModalTitle">ماشین‌حساب</span></span>
 
-        <button type="button" class="key num" data-action="num" data-value="4">4</button>
-        <button type="button" class="key num" data-action="num" data-value="5">5</button>
-        <button type="button" class="key num" data-action="num" data-value="6">6</button>
-        <button type="button" class="key op" data-action="op" data-value="-">−</button>
+      </div>
 
-        <button type="button" class="key num" data-action="num" data-value="1">1</button>
-        <button type="button" class="key num" data-action="num" data-value="2">2</button>
-        <button type="button" class="key num" data-action="num" data-value="3">3</button>
-        <button type="button" class="key op" data-action="op" data-value="+">+</button>
+      <button type="button" class="modal-close" data-close aria-label="بستن">✕</button>
 
-        <button type="button" class="key func" data-action="sign">±</button>
-        <button type="button" class="key num" data-action="num" data-value="0">0</button>
-        <button type="button" class="key num" data-action="num" data-value=".">.</button>
-        <button type="button" class="key equals" data-action="equals">=</button>
-      </div>
+    </div>
 
-      <div class="calc-hint" data-i18n="calcHint">⌨️ از صفحه‌کلید هم می‌تونی استفاده کنی</div>
+    <div class="modal-body">
 
-    </div>
-  </div>
+      <div class="calc-topbar">
+
+        <div class="calc-brand">
+
+          <span class="brand-dot"></span>
+
+          <span>ONLINE</span>
+
+        </div>
+
+        <button type="button" class="history-toggle" id="historyToggle" data-i18n="historyBtn">تاریخچه</button>
+
+      </div>
+
+      <div class="display" aria-live="polite">
+
+        <div class="expression" id="expression"></div>
+
+        <div class="result" id="result">0</div>
+
+      </div>
+
+      <div class="calc-history" id="calcHistory"></div>
+
+      <div class="keys" id="calcKeys">
+
+        <button type="button" class="key clear" data-action="clear">AC</button>
+
+        <button type="button" class="key func" data-action="backspace">⌫</button>
+
+        <button type="button" class="key func" data-action="percent">%</button>
+
+        <button type="button" class="key op" data-action="op" data-value="/">÷</button>
+
+        <button type="button" class="key num" data-action="num" data-value="7">7</button>
+
+        <button type="button" class="key num" data-action="num" data-value="8">8</button>
+
+        <button type="button" class="key num" data-action="num" data-value="9">9</button>
+
+        <button type="button" class="key op" data-action="op" data-value="*">×</button>
+
+        <button type="button" class="key num" data-action="num" data-value="4">4</button>
+
+        <button type="button" class="key num" data-action="num" data-value="5">5</button>
+
+        <button type="button" class="key num" data-action="num" data-value="6">6</button>
+
+        <button type="button" class="key op" data-action="op" data-value="-">−</button>
+
+        <button type="button" class="key num" data-action="num" data-value="1">1</button>
+
+        <button type="button" class="key num" data-action="num" data-value="2">2</button>
+
+        <button type="button" class="key num" data-action="num" data-value="3">3</button>
+
+        <button type="button" class="key op" data-action="op" data-value="+">+</button>
+
+        <button type="button" class="key func" data-action="sign">±</button>
+
+        <button type="button" class="key num" data-action="num" data-value="0">0</button>
+
+        <button type="button" class="key num" data-action="num" data-value=".">.</button>
+
+        <button type="button" class="key equals" data-action="equals">=</button>
+
+      </div>
+
+      <div class="calc-hint" data-i18n="calcHint">⌨️ از صفحه‌کلید هم می‌تونی استفاده کنی</div>
+
+    </div>
+
+  </div>
+
 </div>
+
 
 <!-- ===== مودال تبدیل واحد ===== -->
+
 <div class="modal-overlay" id="converterModal" data-modal role="dialog" aria-modal="true" aria-labelledby="convModalTitle">
-  <div class="modal-window">
-    <div class="modal-header">
-      <div class="modal-title" id="convModalTitle">
-        <span class="dot" style="background: var(--accent3); box-shadow: 0 0 10px var(--accent3);"></span>
-        <span>📐 <span data-i18n="convModalTitle">تبدیل واحد</span></span>
-      </div>
-      <button type="button" class="modal-close" data-close aria-label="بستن">✕</button>
-    </div>
-    <div class="modal-body">
-      <div class="converter">
 
-        <div class="conv-row">
-          <div class="conv-label" data-i18n="convCategory">دسته</div>
-          <div class="conv-categories" id="convCategories">
-            <button type="button" class="cat-btn active" data-cat="length">📏 <span data-i18n="catLength">طول</span></button>
-            <button type="button" class="cat-btn" data-cat="weight">⚖️ <span data-i18n="catWeight">وزن</span></button>
-            <button type="button" class="cat-btn" data-cat="temp">🌡️ <span data-i18n="catTemp">دما</span></button>
-          </div>
-        </div>
+  <div class="modal-window">
 
-        <div class="conv-row">
-          <div class="conv-label" data-i18n="convValueLabel">مقدار</div>
-          <div class="conv-input-wrap">
-            <input type="text" inputmode="decimal" class="conv-input" id="convFromValue" value="1" autocomplete="off">
-            <select class="conv-select" id="convFromUnit"></select>
-          </div>
-        </div>
+    <div class="modal-header">
 
-        <button type="button" class="swap-btn" id="convSwap" data-i18n-title="convSwapTitle" title="جابه‌جایی واحدها" aria-label="جابه‌جایی واحدها">⇅</button>
+      <div class="modal-title" id="convModalTitle">
 
-        <div class="conv-row">
-          <div class="conv-label" data-i18n="convToLabel">تبدیل به</div>
-          <div class="conv-input-wrap">
-            <select class="conv-select" id="convToUnit" style="flex:1;"></select>
-          </div>
-        </div>
+        <span class="dot" style="background: var(--accent3); box-shadow: 0 0 10px var(--accent3);"></span>
 
-        <div class="conv-result" id="convResult" aria-live="polite">—</div>
+        <span>📐 <span data-i18n="convModalTitle">تبدیل واحد</span></span>
 
-      </div>
-    </div>
-  </div>
+      </div>
+
+      <button type="button" class="modal-close" data-close aria-label="بستن">✕</button>
+
+    </div>
+
+    <div class="modal-body">
+
+      <div class="converter">
+
+        <div class="conv-row">
+
+          <div class="conv-label" data-i18n="convCategory">دسته</div>
+
+          <div class="conv-categories" id="convCategories">
+
+            <button type="button" class="cat-btn active" data-cat="length">📏 <span data-i18n="catLength">طول</span></button>
+
+            <button type="button" class="cat-btn" data-cat="weight">⚖️ <span data-i18n="catWeight">وزن</span></button>
+
+            <button type="button" class="cat-btn" data-cat="temp">🌡️ <span data-i18n="catTemp">دما</span></button>
+
+          </div>
+
+        </div>
+
+        <div class="conv-row">
+
+          <div class="conv-label" data-i18n="convValueLabel">مقدار</div>
+
+          <div class="conv-input-wrap">
+
+            <input type="text" inputmode="decimal" class="conv-input" id="convFromValue" value="1" autocomplete="off">
+
+            <select class="conv-select" id="convFromUnit"></select>
+
+          </div>
+
+        </div>
+
+        <button type="button" class="swap-btn" id="convSwap" data-i18n-title="convSwapTitle" title="جابه‌جایی واحدها" aria-label="جابه‌جایی واحدها">⇅</button>
+
+        <div class="conv-row">
+
+          <div class="conv-label" data-i18n="convToLabel">تبدیل به</div>
+
+          <div class="conv-input-wrap">
+
+            <select class="conv-select" id="convToUnit" style="flex:1;"></select>
+
+          </div>
+
+        </div>
+
+        <div class="conv-result" id="convResult" aria-live="polite">—</div>
+
+      </div>
+
+    </div>
+
+  </div>
+
 </div>
+
 
 <!-- ===== مودال محاسبه سن ===== -->
+
 <div class="modal-overlay" id="birthdayModal" data-modal role="dialog" aria-modal="true" aria-labelledby="birthdayModalTitle">
-  <div class="modal-window">
-    <div class="modal-header">
-      <div class="modal-title" id="birthdayModalTitle">
-        <span class="dot" style="background: #f59e0b; box-shadow: 0 0 10px #f59e0b;"></span>
-        <span>🎂 <span data-i18n="birthdayTitle">محاسبه سن</span></span>
-      </div>
-      <button type="button" class="modal-close" data-close aria-label="بستن">✕</button>
-    </div>
-    <div class="modal-body">
 
-      <div class="birthday-banner" id="birthdayBanner">
-        <div class="birthday-emoji">🎉🎂🎈</div>
-        <div class="birthday-text" data-i18n="happyBirthday">تولدت مبارک!</div>
-        <div class="birthday-sub" data-i18n="happyBirthdaySub">امیدوارم سالی پر از شادی داشته باشی 💜</div>
-      </div>
+  <div class="modal-window">
 
-      <div class="birthday-form">
-        <div class="conv-row">
-          <div class="conv-label" data-i18n="birthDateLabel">تاریخ تولد</div>
-          <div class="birth-date-row">
-            <select class="conv-select birth-calendar" id="birthCalendar">
-              <option value="jalali" data-i18n="calJalali">هجری شمسی</option>
-              <option value="gregorian" data-i18n="calGregorian">میلادی</option>
-            </select>
-          </div>
-        </div>
+    <div class="modal-header">
 
-        <div class="birth-inputs" id="jalaliInputs">
-          <select class="conv-select" id="jYear"></select>
-          <select class="conv-select" id="jMonth"></select>
-          <select class="conv-select" id="jDay"></select>
-        </div>
+      <div class="modal-title" id="birthdayModalTitle">
 
-        <div class="birth-inputs" id="gregorianInputs" style="display:none;">
-          <select class="conv-select" id="gYear"></select>
-          <select class="conv-select" id="gMonth"></select>
-          <select class="conv-select" id="gDay"></select>
-        </div>
+        <span class="dot" style="background: #f59e0b; box-shadow: 0 0 10px #f59e0b;"></span>
 
-        <button type="button" class="birth-calc-btn" id="calcAgeBtn" data-i18n="calcAgeBtn">محاسبه سن</button>
-      </div>
+        <span>🎂 <span data-i18n="birthdayTitle">محاسبه سن</span></span>
 
-      <div class="birth-results" id="birthResults" style="display:none;">
-        <div class="birth-result-card main">
-          <div class="birth-result-label" data-i18n="ageExact">سن دقیق</div>
-          <div class="birth-result-value" id="ageExactValue">—</div>
-        </div>
+      </div>
 
-        <div class="birth-result-grid">
-          <div class="birth-result-card">
-            <div class="birth-result-label" data-i18n="monthsPassed">ماه گذشته</div>
-            <div class="birth-result-value small" id="monthsPassed">—</div>
-          </div>
-          <div class="birth-result-card">
-            <div class="birth-result-label" data-i18n="weeksPassed">هفته گذشته</div>
-            <div class="birth-result-value small" id="weeksPassed">—</div>
-          </div>
-          <div class="birth-result-card">
-            <div class="birth-result-label" data-i18n="daysPassed">روز گذشته</div>
-            <div class="birth-result-value small" id="daysPassed">—</div>
-          </div>
-          <div class="birth-result-card highlight">
-            <div class="birth-result-label" data-i18n="daysUntilBirthday">روز مانده تا تولد</div>
-            <div class="birth-result-value small" id="daysUntilBirthday">—</div>
-          </div>
-        </div>
+      <button type="button" class="modal-close" data-close aria-label="بستن">✕</button>
 
-        <div class="birth-next-birthday" id="nextBirthdayInfo"></div>
-      </div>
+    </div>
 
-    </div>
-  </div>
+    <div class="modal-body">
+
+      <div class="birthday-banner" id="birthdayBanner">
+
+        <div class="birthday-emoji">🎉🎂🎈</div>
+
+        <div class="birthday-text" data-i18n="happyBirthday">تولدت مبارک!</div>
+
+        <div class="birthday-sub" data-i18n="happyBirthdaySub">امیدوارم سالی پر از شادی داشته باشی 💜</div>
+
+      </div>
+
+      <div class="birthday-form">
+
+        <div class="conv-row">
+
+          <div class="conv-label" data-i18n="birthDateLabel">تاریخ تولد</div>
+
+          <div class="birth-date-row">
+
+            <select class="conv-select birth-calendar" id="birthCalendar">
+
+              <option value="jalali" data-i18n="calJalali">هجری شمسی</option>
+
+              <option value="gregorian" data-i18n="calGregorian">میلادی</option>
+
+            </select>
+
+          </div>
+
+        </div>
+
+        <div class="birth-inputs" id="jalaliInputs">
+
+          <select class="conv-select" id="jYear"></select>
+
+          <select class="conv-select" id="jMonth"></select>
+
+          <select class="conv-select" id="jDay"></select>
+
+        </div>
+
+        <div class="birth-inputs" id="gregorianInputs" style="display:none;">
+
+          <select class="conv-select" id="gYear"></select>
+
+          <select class="conv-select" id="gMonth"></select>
+
+          <select class="conv-select" id="gDay"></select>
+
+        </div>
+
+        <button type="button" class="birth-calc-btn" id="calcAgeBtn" data-i18n="calcAgeBtn">محاسبه سن</button>
+
+      </div>
+
+      <div class="birth-results" id="birthResults" style="display:none;">
+
+        <div class="birth-result-card main">
+
+          <div class="birth-result-label" data-i18n="ageExact">سن دقیق</div>
+
+          <div class="birth-result-value" id="ageExactValue">—</div>
+
+        </div>
+
+        <div class="birth-result-grid">
+
+          <div class="birth-result-card">
+
+            <div class="birth-result-label" data-i18n="monthsPassed">ماه گذشته</div>
+
+            <div class="birth-result-value small" id="monthsPassed">—</div>
+
+          </div>
+
+          <div class="birth-result-card">
+
+            <div class="birth-result-label" data-i18n="weeksPassed">هفته گذشته</div>
+
+            <div class="birth-result-value small" id="weeksPassed">—</div>
+
+          </div>
+
+          <div class="birth-result-card">
+
+            <div class="birth-result-label" data-i18n="daysPassed">روز گذشته</div>
+
+            <div class="birth-result-value small" id="daysPassed">—</div>
+
+          </div>
+
+          <div class="birth-result-card highlight">
+
+            <div class="birth-result-label" data-i18n="daysUntilBirthday">روز مانده تا تولد</div>
+
+            <div class="birth-result-value small" id="daysUntilBirthday">—</div>
+
+          </div>
+
+        </div>
+
+        <div class="birth-next-birthday" id="nextBirthdayInfo"></div>
+
+      </div>
+
+    </div>
+
+  </div>
+
 </div>
+
 
 <!-- ===== مودال بازی‌ها ===== -->
+
 <div class="modal-overlay" id="gamesModal" data-modal role="dialog" aria-modal="true" aria-labelledby="gamesModalTitle">
-  <div class="modal-window">
-    <div class="modal-header">
-      <div class="modal-title" id="gamesModalTitle">
-        <span class="dot" style="background: #22c55e; box-shadow: 0 0 10px #22c55e;"></span>
-        <span>🎮 <span data-i18n="gamesTitle">بازی‌ها</span></span>
-      </div>
-      <button type="button" class="modal-close" data-close aria-label="بستن">✕</button>
-    </div>
-    <div class="modal-body">
-      <div class="games-container">
-        <div class="game-tabs">
-          <button type="button" class="game-tab active" data-game="2048" data-i18n="game2048">2048</button>
-          <button type="button" class="game-tab" data-game="snake" data-i18n="gameSnake">مار</button>
-        </div>
 
-        <!-- بازی 2048 -->
-        <div class="game-panel active" id="panel2048">
-          <div class="difficulty-row" id="g2048DifficultyRow">
-            <button type="button" class="difficulty-btn easy" data-diff="easy" data-i18n="diffEasy">آسان</button>
-            <button type="button" class="difficulty-btn medium active" data-diff="medium" data-i18n="diffMedium">متوسط</button>
-            <button type="button" class="difficulty-btn hard" data-diff="hard" data-i18n="diffHard">سخت</button>
-          </div>
-          <div class="g2048-info">
-            <div class="g2048-score-box">
-              <div class="g2048-score-label" data-i18n="score">امتیاز</div>
-              <div class="g2048-score-value" id="g2048Score">0</div>
-            </div>
-            <button type="button" class="g2048-newgame" id="g2048NewGame" data-i18n="newGame">بازی جدید</button>
-            <div class="g2048-score-box">
-              <div class="g2048-score-label" data-i18n="best">رکورد</div>
-              <div class="g2048-score-value" id="g2048Best">0</div>
-            </div>
-          </div>
-          <div class="g2048-board-wrap">
-            <div class="g2048-board" id="g2048Board"></div>
-            <div class="game-start-overlay" id="g2048StartOverlay">
-              <div class="game-start-title" data-i18n="game2048TitleDisplay">۲۰۴۸</div>
-              <div class="game-start-sub" data-i18n="game2048StartSub">با کشیدن انگشت روی صفحه، خانه‌ها رو جابه‌جا کن و به ۲۰۴۸ برس!</div>
-              <button type="button" class="game-start-btn" id="g2048StartBtn" data-i18n="startGame">شروع بازی</button>
-            </div>
-            <div class="g2048-overlay" id="g2048Overlay">
-              <div class="g2048-overlay-title" id="g2048OverlayTitle">باختی!</div>
-              <div class="g2048-overlay-msg" id="g2048OverlayMsg">دیگه حرکتی نمونده</div>
-              <button type="button" class="g2048-overlay-btn" id="g2048OverlayBtn" data-i18n="tryAgain">دوباره تلاش کن</button>
-            </div>
-          </div>
-          <div class="game-hint" data-i18n="game2048Hint">👆 انگشتت رو روی صفحه بکش تا خانه‌ها جابه‌جا بشن</div>
-        </div>
+  <div class="modal-window">
 
-        <!-- بازی مار -->
-        <div class="game-panel" id="panelSnake">
-          <div class="difficulty-row" id="snakeDifficultyRow">
-            <button type="button" class="difficulty-btn easy" data-diff="easy" data-i18n="diffEasy">آسان</button>
-            <button type="button" class="difficulty-btn medium active" data-diff="medium" data-i18n="diffMedium">متوسط</button>
-            <button type="button" class="difficulty-btn hard" data-diff="hard" data-i18n="diffHard">سخت</button>
-          </div>
-          <div class="snake-info">
-            <div class="snake-score-box">
-              <div class="snake-score-label" data-i18n="score">امتیاز</div>
-              <div class="snake-score-value" id="snakeScore">0</div>
-            </div>
-            <button type="button" class="snake-newgame" id="snakeNewGame" data-i18n="newGame">بازی جدید</button>
-            <div class="snake-score-box">
-              <div class="snake-score-label" data-i18n="best">رکورد</div>
-              <div class="snake-score-value" id="snakeBest">0</div>
-            </div>
-          </div>
-          <div class="snake-board-wrap">
-            <canvas class="snake-canvas" id="snakeCanvas"></canvas>
-            <div class="game-start-overlay" id="snakeStartOverlay">
-              <div class="game-start-title" data-i18n="gameSnakeTitleDisplay">مار</div>
-              <div class="game-start-sub" data-i18n="snakeStartSub">با کشیدن انگشت روی صفحه، مار رو هدایت کن و غذا بخور!</div>
-              <button type="button" class="game-start-btn" id="snakeStartBtn" data-i18n="startGame">شروع بازی</button>
-            </div>
-            <div class="snake-overlay" id="snakeOverlay">
-              <div class="snake-overlay-title" id="snakeOverlayTitle">باختی!</div>
-              <div class="snake-overlay-msg" id="snakeOverlayMsg">به دیوار یا خودت خوردی</div>
-              <button type="button" class="snake-overlay-btn" id="snakeOverlayBtn" data-i18n="tryAgain">دوباره تلاش کن</button>
-            </div>
-          </div>
-          <div class="game-hint" data-i18n="snakeHint">👆 انگشتت رو روی صفحه بکش تا مار حرکت کنه</div>
-        </div>
+    <div class="modal-header">
 
-      </div>
-    </div>
-  </div>
+      <div class="modal-title" id="gamesModalTitle">
+
+        <span class="dot" style="background: #22c55e; box-shadow: 0 0 10px #22c55e;"></span>
+
+        <span>🎮 <span data-i18n="gamesTitle">بازی‌ها</span></span>
+
+      </div>
+
+      <button type="button" class="modal-close" data-close aria-label="بستن">✕</button>
+
+    </div>
+
+    <div class="modal-body">
+
+      <div class="games-container">
+
+        <div class="game-tabs">
+
+          <button type="button" class="game-tab active" data-game="2048" data-i18n="game2048">2048</button>
+
+          <button type="button" class="game-tab" data-game="snake" data-i18n="gameSnake">مار</button>
+
+        </div>
+
+
+        <div class="game-panel active" id="panel2048">
+
+          <div class="difficulty-row" id="g2048DifficultyRow">
+
+            <button type="button" class="difficulty-btn easy" data-diff="easy" data-i18n="diffEasy">آسان</button>
+
+            <button type="button" class="difficulty-btn medium active" data-diff="medium" data-i18n="diffMedium">متوسط</button>
+
+            <button type="button" class="difficulty-btn hard" data-diff="hard" data-i18n="diffHard">سخت</button>
+
+          </div>
+
+          <div class="g2048-info">
+
+            <div class="g2048-score-box">
+
+              <div class="g2048-score-label" data-i18n="score">امتیاز</div>
+
+              <div class="g2048-score-value" id="g2048Score">0</div>
+
+            </div>
+
+            <button type="button" class="g2048-newgame" id="g2048NewGame" data-i18n="newGame">بازی جدید</button>
+
+            <div class="g2048-score-box">
+
+              <div class="g2048-score-label" data-i18n="best">رکورد</div>
+
+              <div class="g2048-score-value" id="g2048Best">0</div>
+
+            </div>
+
+          </div>
+
+          <div class="g2048-board-wrap">
+
+            <div class="g2048-board" id="g2048Board"></div>
+
+            <div class="game-start-overlay" id="g2048StartOverlay">
+
+              <div class="game-start-title" data-i18n="game2048TitleDisplay">۲۰۴۸</div>
+
+              <div class="game-start-sub" data-i18n="game2048StartSub">از دکمه‌های زیر برای حرکت دادن کاشی‌ها استفاده کن!</div>
+
+              <button type="button" class="game-start-btn" id="g2048StartBtn" data-i18n="startGame">شروع بازی</button>
+
+            </div>
+
+            <div class="g2048-overlay" id="g2048Overlay">
+
+              <div class="g2048-overlay-title" id="g2048OverlayTitle">باختی!</div>
+
+              <div class="g2048-overlay-msg" id="g2048OverlayMsg">دیگه حرکتی نمونده</div>
+
+              <button type="button" class="g2048-overlay-btn" id="g2048OverlayBtn" data-i18n="tryAgain">دوباره تلاش کن</button>
+
+            </div>
+
+          </div>
+
+          <div class="g2048-controls">
+
+            <div class="ctrl-row">
+
+              <button type="button" class="g2048-ctrl-btn" data-dir="up" aria-label="بالا">▲</button>
+
+            </div>
+
+            <div class="ctrl-row">
+
+              <button type="button" class="g2048-ctrl-btn" data-dir="left" aria-label="چپ">◀</button>
+
+              <button type="button" class="g2048-ctrl-btn" data-dir="down" aria-label="پایین">▼</button>
+
+              <button type="button" class="g2048-ctrl-btn" data-dir="right" aria-label="راست">▶</button>
+
+            </div>
+
+          </div>
+
+          <div class="game-hint" data-i18n="game2048Hint">👆 از دکمه‌های بالا برای حرکت استفاده کن</div>
+
+        </div>
+
+
+        <div class="game-panel" id="panelSnake">
+
+          <div class="difficulty-row" id="snakeDifficultyRow">
+
+            <button type="button" class="difficulty-btn easy" data-diff="easy" data-i18n="diffEasy">آسان</button>
+
+            <button type="button" class="difficulty-btn medium active" data-diff="medium" data-i18n="diffMedium">متوسط</button>
+
+            <button type="button" class="difficulty-btn hard" data-diff="hard" data-i18n="diffHard">سخت</button>
+
+          </div>
+
+          <div class="snake-info">
+
+            <div class="snake-score-box">
+
+              <div class="snake-score-label" data-i18n="score">امتیاز</div>
+
+              <div class="snake-score-value" id="snakeScore">0</div>
+
+            </div>
+
+            <button type="button" class="snake-newgame" id="snakeNewGame" data-i18n="newGame">بازی جدید</button>
+
+            <div class="snake-score-box">
+
+              <div class="snake-score-label" data-i18n="best">رکورد</div>
+
+              <div class="snake-score-value" id="snakeBest">0</div>
+
+            </div>
+
+          </div>
+
+          <div class="snake-board-wrap">
+
+            <canvas class="snake-canvas" id="snakeCanvas"></canvas>
+
+            <div class="game-start-overlay" id="snakeStartOverlay">
+
+              <div class="game-start-title" data-i18n="gameSnakeTitleDisplay">مار</div>
+
+              <div class="game-start-sub" data-i18n="snakeStartSub">با کشیدن انگشت روی صفحه، مار رو هدایت کن و غذا بخور!</div>
+
+              <button type="button" class="game-start-btn" id="snakeStartBtn" data-i18n="startGame">شروع بازی</button>
+
+            </div>
+
+            <div class="snake-overlay" id="snakeOverlay">
+
+              <div class="snake-overlay-title" id="snakeOverlayTitle">باختی!</div>
+
+              <div class="snake-overlay-msg" id="snakeOverlayMsg">به دیوار یا خودت خوردی</div>
+
+              <button type="button" class="snake-overlay-btn" id="snakeOverlayBtn" data-i18n="tryAgain">دوباره تلاش کن</button>
+
+            </div>
+
+          </div>
+
+          <div class="game-hint" data-i18n="snakeHint">👆 انگشتت رو روی صفحه بکش تا مار حرکت کنه</div>
+
+        </div>
+
+
+      </div>
+
+    </div>
+
+  </div>
+
 </div>
+
+
+<!-- ===== مودال تاس ===== -->
+
+<div class="modal-overlay" id="diceModal" data-modal role="dialog" aria-modal="true" aria-labelledby="diceModalTitle">
+
+  <div class="modal-window">
+
+    <div class="modal-header">
+
+      <div class="modal-title" id="diceModalTitle">
+
+        <span class="dot" style="background: #ef4444; box-shadow: 0 0 10px #ef4444;"></span>
+
+        <span>🎲 <span data-i18n="diceTitle">تاس انداختن</span></span>
+
+      </div>
+
+      <button type="button" class="modal-close" data-close aria-label="بستن">✕</button>
+
+    </div>
+
+    <div class="modal-body">
+
+      <div class="dice-form">
+
+        <div class="conv-row">
+
+          <div class="conv-label" data-i18n="diceColorLabel">رنگ تاس‌ها</div>
+
+          <div class="dice-color-options" id="diceColorOptions">
+
+            <button type="button" class="dice-color-btn dice-color-green" data-color="green" aria-label="سبز"></button>
+
+            <button type="button" class="dice-color-btn dice-color-red active" data-color="red" aria-label="قرمز"></button>
+
+            <button type="button" class="dice-color-btn dice-color-purple" data-color="purple" aria-label="بنفش"></button>
+
+            <button type="button" class="dice-color-btn dice-color-blue" data-color="blue" aria-label="آبی"></button>
+
+          </div>
+
+        </div>
+
+        <div class="conv-row">
+
+          <div class="conv-label" data-i18n="diceCountLabel">تعداد تاس‌ها</div>
+
+          <div class="dice-count-row" id="diceCountRow">
+
+            <button type="button" class="dice-count-btn active" data-count="1">1</button>
+
+            <button type="button" class="dice-count-btn" data-count="2">2</button>
+
+            <button type="button" class="dice-count-btn" data-count="3">3</button>
+
+            <button type="button" class="dice-count-btn" data-count="4">4</button>
+
+            <button type="button" class="dice-count-btn" data-count="5">5</button>
+
+            <button type="button" class="dice-count-btn" data-count="6">6</button>
+
+            <button type="button" class="dice-count-btn" data-count="7">7</button>
+
+            <button type="button" class="dice-count-btn" data-count="8">8</button>
+
+            <button type="button" class="dice-count-btn" data-count="9">9</button>
+
+            <button type="button" class="dice-count-btn" data-count="10">10</button>
+
+          </div>
+
+        </div>
+
+        <div class="conv-row">
+
+          <div class="conv-label" data-i18n="diceFaceLabel">اعداد روی تاس</div>
+
+          <div class="dice-face-row" id="diceFaceRow">
+
+            <button type="button" class="dice-face-btn" data-face="3">3</button>
+
+            <button type="button" class="dice-face-btn" data-face="4">4</button>
+
+            <button type="button" class="dice-face-btn" data-face="5">5</button>
+
+            <button type="button" class="dice-face-btn active" data-face="6">6</button>
+
+            <button type="button" class="dice-face-btn" data-face="7">7</button>
+
+            <button type="button" class="dice-face-btn" data-face="8">8</button>
+
+            <button type="button" class="dice-face-btn" data-face="9">9</button>
+
+            <button type="button" class="dice-face-btn" data-face="10">10</button>
+
+          </div>
+
+        </div>
+
+        <button type="button" class="dice-start-btn" id="diceStartBtn" data-i18n="diceStartBtn">شروع</button>
+
+        <div class="dice-bowl">
+
+          <div class="dice-bowl-label" data-i18n="diceBowlLabel">ظرف تاس</div>
+
+          <div class="dice-container" id="diceContainer">
+
+            <div class="dice-empty-msg" data-i18n="diceEmptyMsg">هنوز تاسی انداخته نشده — دکمه «شروع» را بزن</div>
+
+          </div>
+
+          <div id="diceSumBox"></div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- ===== مودال یادداشت ===== -->
+
+<div class="modal-overlay" id="notesModal" data-modal role="dialog" aria-modal="true" aria-labelledby="notesModalTitle">
+
+  <div class="modal-window">
+
+    <div class="modal-header">
+
+      <div class="modal-title" id="notesModalTitle">
+
+        <span class="dot" style="background: #3b82f6; box-shadow: 0 0 10px #3b82f6;"></span>
+
+        <span>📝 <span data-i18n="notesTitle">یادداشت</span></span>
+
+      </div>
+
+      <button type="button" class="modal-close" data-close aria-label="بستن">✕</button>
+
+    </div>
+
+    <div class="modal-body">
+
+      <div class="notes-form">
+
+        <textarea class="notes-input" id="noteInput" data-i18n-placeholder="notePlaceholder" placeholder="یادداشت خود را اینجا بنویسید..." maxlength="1000"></textarea>
+
+        <button type="button" class="notes-add-btn" id="noteAddBtn" data-i18n="noteAddBtn">افزودن یادداشت</button>
+
+      </div>
+
+      <div class="notes-list" id="notesList">
+
+        <div class="notes-empty" data-i18n="notesEmpty">هنوز یادداشتی ندارید — اولین یادداشت را اضافه کنید</div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- ===== مودال پیشنهاد فیلم ===== -->
+
+<div class="modal-overlay" id="movieModal" data-modal role="dialog" aria-modal="true" aria-labelledby="movieModalTitle">
+
+  <div class="modal-window">
+
+    <div class="modal-header">
+
+      <div class="modal-title" id="movieModalTitle">
+
+        <span class="dot" style="background: var(--accent2); box-shadow: 0 0 10px var(--accent2);"></span>
+
+        <span>🎬 <span data-i18n="movieTitle">پیشنهاد فیلم و سریال</span></span>
+
+      </div>
+
+      <button type="button" class="modal-close" data-close aria-label="بستن">✕</button>
+
+    </div>
+
+    <div class="modal-body">
+
+      <div class="movie-form">
+
+        <div class="conv-row">
+
+          <div class="conv-label" data-i18n="movieTypeLabel">نوع</div>
+
+          <div class="movie-options" id="movieTypeOptions">
+
+            <button type="button" class="movie-option-btn active" data-type="movie" data-i18n="movieOptionMovie">فیلم</button>
+
+            <button type="button" class="movie-option-btn" data-type="series" data-i18n="movieOptionSeries">سریال</button>
+
+          </div>
+
+        </div>
+
+        <div class="conv-row">
+
+          <div class="conv-label" data-i18n="movieOriginLabel">منبع</div>
+
+          <div class="movie-options" id="movieOriginOptions">
+
+            <button type="button" class="movie-option-btn active" data-origin="iranian" data-i18n="movieOriginIranian">ایرانی</button>
+
+            <button type="button" class="movie-option-btn" data-origin="foreign" data-i18n="movieOriginForeign">خارجی</button>
+
+          </div>
+
+        </div>
+
+        <div class="conv-row">
+
+          <div class="conv-label" data-i18n="movieGenreLabel">ژانر</div>
+
+          <div class="movie-options" id="movieGenreOptions" style="flex-wrap: wrap;">
+
+            <button type="button" class="movie-option-btn active" data-genre="drama" data-i18n="genreDrama">درام</button>
+
+            <button type="button" class="movie-option-btn" data-genre="comedy" data-i18n="genreComedy">کمدی</button>
+
+            <button type="button" class="movie-option-btn" data-genre="action" data-i18n="genreAction">اکشن</button>
+
+            <button type="button" class="movie-option-btn" data-genre="thriller" data-i18n="genreThriller">هیجان‌انگیز</button>
+
+            <button type="button" class="movie-option-btn" data-genre="scifi" data-i18n="genreScifi">علمی-تخیلی</button>
+
+            <button type="button" class="movie-option-btn" data-genre="romance" data-i18n="genreRomance">عاشقانه</button>
+
+            <button type="button" class="movie-option-btn" data-genre="horror" data-i18n="genreHorror">ترسناک</button>
+
+            <button type="button" class="movie-option-btn" data-genre="animation" data-i18n="genreAnimation">انیمیشن</button>
+
+          </div>
+
+        </div>
+
+        <button type="button" class="movie-suggest-btn" id="movieSuggestBtn" data-i18n="movieSuggestBtn">پیشنهاد بده</button>
+
+        <div id="movieResultBox"></div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- ===== مودال آیا می‌دانستید ===== -->
+
+<div class="modal-overlay" id="factsModal" data-modal role="dialog" aria-modal="true" aria-labelledby="factsModalTitle">
+
+  <div class="modal-window">
+
+    <div class="modal-header">
+
+      <div class="modal-title" id="factsModalTitle">
+
+        <span class="dot" style="background: #f59e0b; box-shadow: 0 0 10px #f59e0b;"></span>
+
+        <span>💡 <span data-i18n="factsTitle">آیا می‌دانستید؟</span></span>
+
+      </div>
+
+      <button type="button" class="modal-close" data-close aria-label="بستن">✕</button>
+
+    </div>
+
+    <div class="modal-body">
+
+      <div class="fact-box">
+
+        <div class="fact-icon">💡</div>
+
+        <div class="fact-text" id="factText">—</div>
+
+        <div class="fact-date" id="factDate"></div>
+
+      </div>
+
+      <div class="fact-hint" data-i18n="factHint">این دانستنی هر روز به‌طور خودکار عوض می‌شود — امکان تغییر دستی وجود ندارد.</div>
+
+    </div>
+
+  </div>
+
+</div>
+
 
 <!-- ===== مودال درباره ما ===== -->
+
 <div class="modal-overlay" id="aboutModal" data-modal role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
-  <div class="modal-window">
-    <div class="modal-header">
-      <div class="modal-title" id="aboutModalTitle">
-        <span class="dot" style="background: var(--accent); box-shadow: 0 0 10px var(--accent);"></span>
-        <span>💡 <span data-i18n="aboutTitle">درباره ما</span></span>
-      </div>
-      <button type="button" class="modal-close" data-close aria-label="بستن">✕</button>
-    </div>
-    <div class="modal-body">
-      <div class="about-content">
-        <div class="about-icon">P.T</div>
-        <h3 data-i18n="logoText">ابزارکده</h3>
-        <p class="about-subtitle" data-i18n="aboutSubtitle">مجموعه ابزارهای آنلاین رایگان</p>
 
-        <div class="creator-card">
-          <div class="creator-label" data-i18n="createdBy">ساخته شده توسط</div>
-          <div class="creator-name">P.T</div>
-        </div>
+  <div class="modal-window">
 
-        <div class="about-divider"></div>
+    <div class="modal-header">
 
-        <div class="other-sites-label" data-i18n="otherSites">دیگر سایت‌های ما</div>
+      <div class="modal-title" id="aboutModalTitle">
 
-        <a href="https://timeinworld.github.io/Timeinworld/" target="_blank" rel="noopener" class="site-link-card">
-          <div class="site-icon">🌍</div>
-          <div class="site-info">
-            <div class="site-name">TimeinWorld</div>
-            <div class="site-url">timeinworld.github.io/Timeinworld</div>
-          </div>
-          <div class="site-arrow">↗</div>
-        </a>
+        <span class="dot" style="background: var(--accent); box-shadow: 0 0 10px var(--accent);"></span>
 
-      </div>
-    </div>
-  </div>
+        <span>💡 <span data-i18n="aboutTitle">درباره ما</span></span>
+
+      </div>
+
+      <button type="button" class="modal-close" data-close aria-label="بستن">✕</button>
+
+    </div>
+
+    <div class="modal-body">
+
+      <div class="about-content">
+
+        <div class="about-icon">P.T</div>
+
+        <h3 data-i18n="logoText">ابزارکده</h3>
+
+        <p class="about-subtitle" data-i18n="aboutSubtitle">مجموعه ابزارهای آنلاین رایگان</p>
+
+        <div class="creator-card">
+
+          <div class="creator-label" data-i18n="createdBy">ساخته شده توسط</div>
+
+          <div class="creator-name">P.T</div>
+
+        </div>
+
+        <div class="about-divider"></div>
+
+        <div class="other-sites-label" data-i18n="otherSites">دیگر سایت‌های ما</div>
+
+        <a href="https://timeinworld.github.io/Timeinworld/" target="_blank" rel="noopener" class="site-link-card">
+
+          <div class="site-icon">🌍</div>
+
+          <div class="site-info">
+
+            <div class="site-name">TimeinWorld</div>
+
+            <div class="site-url">timeinworld.github.io/Timeinworld</div>
+
+          </div>
+
+          <div class="site-arrow">↗</div>
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
 </div>
 
+
 <script>
-/* ============ دیکشنری ترجمه ============ */
-var translations = {
-  fa: {
-    pageTitle: 'ابزارکده — مجموعه ابزارهای آنلاین',
-    logoText: 'ابزارکده',
-    aboutBtn: '💡 درباره ما',
-    heroTitle: 'ابزارکده',
-    heroDesc: 'مجموعه‌ای از ابزارهای آنلاین رایگان و ساده — بدون نصب، بدون ثبت‌نام، مستقیم در مرورگر.',
-    heroBadge: '✨ ابزارهای جدید به‌مرور اضافه می‌شوند',
-    toolsHeader: 'ابزارها',
-    toolsCount: '۴ ابزار فعال',
-    calcTitle: 'ماشین‌حساب',
-    calcDesc: 'ماشین‌حساب حرفه‌ای با تاریخچه، پشتیبانی از صفحه‌کلید و طراحی مدرن.',
-    convTitle: 'تبدیل واحد',
-    convDesc: 'تبدیل سریع واحدهای طول، وزن و دما با دقت بالا.',
-    birthdayTitle: 'محاسبه سن',
-    birthdayDesc: 'سن دقیق خود را به سال، ماه، هفته و روز محاسبه کنید و روزهای مانده تا تولد را ببینید.',
-    gamesTitle: 'بازی‌ها',
-    gamesDesc: 'بازی‌های سرگرم‌کننده ۲۰۴۸ و مار — بدون نصب، مستقیم در مرورگر بازی کنید.',
-    soonTitle: 'به‌زودی...',
-    soonDesc: 'ابزارهای بیشتری در راه هستند. با ما همراه باشید!',
-    soonBadge: 'در حال ساخت',
-    openTool: 'باز کردن ابزار',
-    footerText: 'مجموعه ابزارهای آنلاین ابزارکده',
-    creatorLabel: 'سازنده:',
-    calcModalTitle: 'ماشین‌حساب',
-    convModalTitle: 'تبدیل واحد',
-    aboutTitle: 'درباره ما',
-    aboutSubtitle: 'مجموعه ابزارهای آنلاین رایگان',
-    createdBy: 'ساخته شده توسط',
-    otherSites: 'دیگر سایت‌های ما',
-    historyBtn: 'تاریخچه',
-    calcHint: '⌨️ از صفحه‌کلید هم می‌تونی استفاده کنی',
-    historyEmpty: 'تاریخچه خالی است',
-    calcError: 'خطا',
-    divZero: '÷ صفر مجاز نیست',
-    convCategory: 'دسته',
-    catLength: 'طول',
-    catWeight: 'وزن',
-    catTemp: 'دما',
-    convValueLabel: 'مقدار',
-    convToLabel: 'تبدیل به',
-    convSwapTitle: 'جابه‌جایی واحدها',
-    convEquals: '⬇ معادل ⬇',
-    unit_mm: 'میلی‌متر',
-    unit_cm: 'سانتی‌متر',
-    unit_m: 'متر',
-    unit_km: 'کیلومتر',
-    unit_in: 'اینچ',
-    unit_ft: 'فوت',
-    unit_yd: 'یارد',
-    unit_mi: 'مایل',
-    unit_mg: 'میلی‌گرم',
-    unit_g: 'گرم',
-    unit_kg: 'کیلوگرم',
-    unit_t: 'تن',
-    unit_oz: 'اونس',
-    unit_lb: 'پوند',
-    unit_C: 'سلسیوس (°C)',
-    unit_F: 'فارنهایت (°F)',
-    unit_K: 'کلوین (K)',
-    langBtn: '🌐 EN',
-    closeAria: 'بستن',
-    happyBirthday: 'تولدت مبارک! 🎉',
-    happyBirthdaySub: 'امیدوارم سالی پر از شادی داشته باشی 💜',
-    birthDateLabel: 'تاریخ تولد',
-    calJalali: 'هجری شمسی',
-    calGregorian: 'میلادی',
-    calcAgeBtn: 'محاسبه سن',
-    ageExact: 'سن دقیق',
-    monthsPassed: 'ماه گذشته',
-    weeksPassed: 'هفته گذشته',
-    daysPassed: 'روز گذشته',
-    daysUntilBirthday: 'روز مانده تا تولد',
-    yearUnit: 'سال',
-    monthUnit: 'ماه',
-    dayUnit: 'روز',
-    weekUnit: 'هفته',
-    birthInvalid: 'تاریخ نامعتبر است',
-    birthFuture: 'تاریخ تولد نمی‌تواند در آینده باشد',
-    birthNextIn: 'تولد بعدی شما در {days} روز دیگر است',
-    birthToday: 'امروز روز تولد شماست! 🎂',
-    game2048: '۲۰۴۸',
-    gameSnake: 'مار',
-    game2048TitleDisplay: '۲۰۴۸',
-    gameSnakeTitleDisplay: 'مار',
-    score: 'امتیاز',
-    best: 'رکورد',
-    newGame: 'بازی جدید',
-    tryAgain: 'دوباره تلاش کن',
-    startGame: 'شروع بازی',
-    game2048StartSub: 'با کشیدن انگشت روی صفحه، خانه‌ها رو جابه‌جا کن و به ۲۰۴۸ برس!',
-    snakeStartSub: 'با کشیدن انگشت روی صفحه، مار رو هدایت کن و غذا بخور!',
-    game2048Hint: '👆 انگشتت رو روی صفحه بکش تا خانه‌ها جابه‌جا بشن',
-    snakeHint: '👆 انگشتت رو روی صفحه بکش تا مار حرکت کنه',
-    gameOver: 'باختی!',
-    game2048Over: 'دیگه حرکتی نمونده',
-    snakeOver: 'به دیوار یا خودت خوردی',
-    youWon: 'بردی! 🎉',
-    game2048Won: 'به ۲۰۴۸ رسیدی! می‌تونی ادامه بدی',
-    continueGame: 'ادامه بده',
-    diffEasy: 'آسان',
-    diffMedium: 'متوسط',
-    diffHard: 'سخت',
-    diffLabel: 'درجه سختی'
-  },
-  en: {
-    pageTitle: 'Abzarkade — Online Tools Collection',
-    logoText: 'Abzarkade',
-    aboutBtn: '💡 About Us',
-    heroTitle: 'Abzarkade',
-    heroDesc: 'A collection of free and simple online tools — no install, no signup, right in your browser.',
-    heroBadge: '✨ New tools are added over time',
-    toolsHeader: 'Tools',
-    toolsCount: '4 Active Tools',
-    calcTitle: 'Calculator',
-    calcDesc: 'Professional calculator with history, keyboard support and modern design.',
-    convTitle: 'Unit Converter',
-    convDesc: 'Fast conversion of length, weight and temperature units with high precision.',
-    birthdayTitle: 'Age Calculator',
-    birthdayDesc: 'Calculate your exact age in years, months, weeks and days, and see days until your birthday.',
-    gamesTitle: 'Games',
-    gamesDesc: 'Fun games 2048 and Snake — no install, play right in your browser.',
-    soonTitle: 'Coming Soon...',
-    soonDesc: 'More tools are on the way. Stay tuned!',
-    soonBadge: 'Under Construction',
-    openTool: 'Open Tool',
-    footerText: 'Abzarkade Online Tools Collection',
-    creatorLabel: 'Creator:',
-    calcModalTitle: 'Calculator',
-    convModalTitle: 'Unit Converter',
-    aboutTitle: 'About Us',
-    aboutSubtitle: 'Free online tools collection',
-    createdBy: 'Created by',
-    otherSites: 'Our other sites',
-    historyBtn: 'History',
-    calcHint: '⌨️ You can also use the keyboard',
-    historyEmpty: 'History is empty',
-    calcError: 'Error',
-    divZero: '÷ Division by zero',
-    convCategory: 'Category',
-    catLength: 'Length',
-    catWeight: 'Weight',
-    catTemp: 'Temperature',
-    convValueLabel: 'Value',
-    convToLabel: 'Convert to',
-    convSwapTitle: 'Swap units',
-    convEquals: '⬇ equals ⬇',
-    unit_mm: 'Millimeter',
-    unit_cm: 'Centimeter',
-    unit_m: 'Meter',
-    unit_km: 'Kilometer',
-    unit_in: 'Inch',
-    unit_ft: 'Foot',
-    unit_yd: 'Yard',
-    unit_mi: 'Mile',
-    unit_mg: 'Milligram',
-    unit_g: 'Gram',
-    unit_kg: 'Kilogram',
-    unit_t: 'Ton',
-    unit_oz: 'Ounce',
-    unit_lb: 'Pound',
-    unit_C: 'Celsius (°C)',
-    unit_F: 'Fahrenheit (°F)',
-    unit_K: 'Kelvin (K)',
-    langBtn: '🌐 فارسی',
-    closeAria: 'Close',
-    happyBirthday: 'Happy Birthday! 🎉',
-    happyBirthdaySub: 'Wishing you a year full of joy 💜',
-    birthDateLabel: 'Birth Date',
-    calJalali: 'Solar Hijri',
-    calGregorian: 'Gregorian',
-    calcAgeBtn: 'Calculate Age',
-    ageExact: 'Exact Age',
-    monthsPassed: 'Months passed',
-    weeksPassed: 'Weeks passed',
-    daysPassed: 'Days passed',
-    daysUntilBirthday: 'Days until birthday',
-    yearUnit: 'years',
-    monthUnit: 'months',
-    dayUnit: 'days',
-    weekUnit: 'weeks',
-    birthInvalid: 'Invalid date',
-    birthFuture: 'Birth date cannot be in the future',
-    birthNextIn: 'Your next birthday is in {days} days',
-    birthToday: 'Today is your birthday! 🎂',
-    game2048: '2048',
-    gameSnake: 'Snake',
-    game2048TitleDisplay: '2048',
-    gameSnakeTitleDisplay: 'Snake',
-    score: 'Score',
-    best: 'Best',
-    newGame: 'New Game',
-    tryAgain: 'Try Again',
-    startGame: 'Start Game',
-    game2048StartSub: 'Swipe on the screen to move tiles and reach 2048!',
-    snakeStartSub: 'Swipe on the screen to guide the snake and eat food!',
-    game2048Hint: '👆 Swipe on the screen to move tiles',
-    snakeHint: '👆 Swipe on the screen to move the snake',
-    gameOver: 'Game Over!',
-    game2048Over: 'No moves left',
-    snakeOver: 'Hit the wall or yourself',
-    youWon: 'You Won! 🎉',
-    game2048Won: 'You reached 2048! You can continue',
-    continueGame: 'Continue',
-    diffEasy: 'Easy',
-    diffMedium: 'Medium',
-    diffHard: 'Hard',
-    diffLabel: 'Difficulty'
-  }
-};
 
-var currentLang = 'fa';
-try {
-  var savedLang = localStorage.getItem('abzarkade_lang');
-  if (savedLang === 'fa' || savedLang === 'en') currentLang = savedLang;
-} catch (e) {}
+  /* ============ بخش ۳: JavaScript ============ */
 
-function t(key) {
-  return (translations[currentLang] && translations[currentLang][key]) || key;
-}
-
-document.addEventListener('DOMContentLoaded', function () {
-
-  /* ============ مدیریت مودال‌ها ============ */
-  var lastFocused = null;
-
-  function openModal(id) {
-    var m = document.getElementById(id);
-    if (!m) return;
-    document.querySelectorAll('.modal-overlay.open').forEach(function(el){
-      el.classList.remove('open');
-    });
-    lastFocused = document.activeElement;
-    m.classList.add('open');
-    document.body.classList.add('modal-open');
-    var closeBtn = m.querySelector('[data-close]');
-    if (closeBtn) setTimeout(function(){ closeBtn.focus(); }, 50);
-  }
-  function closeModal(m) {
-    if (typeof m === 'string') m = document.getElementById(m);
-    if (!m) return;
-    m.classList.remove('open');
-    if (!document.querySelector('.modal-overlay.open')) {
-      document.body.classList.remove('modal-open');
-    }
-    if (lastFocused && typeof lastFocused.focus === 'function') {
-      lastFocused.focus();
-      lastFocused = null;
-    }
-  }
-
-  document.querySelectorAll('[data-open]').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      openModal(btn.getAttribute('data-open'));
-    });
-  });
-
-  document.querySelectorAll('[data-close]').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      closeModal(btn.closest('.modal-overlay'));
-    });
-  });
-
-  document.querySelectorAll('.modal-overlay').forEach(function(m){
-    m.addEventListener('click', function(e){
-      if (e.target === m) closeModal(m);
-    });
-  });
-
-  document.addEventListener('keydown', function(e){
-    var openM = document.querySelector('.modal-overlay.open');
-    if (!openM) return;
-    if (e.key === 'Escape') { closeModal(openM); return; }
-    if (e.key !== 'Tab') return;
-    var focusables = openM.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
-    if (!focusables.length) return;
-    var first = focusables[0];
-    var last = focusables[focusables.length - 1];
-    if (e.shiftKey && document.activeElement === first) {
-      e.preventDefault(); last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault(); first.focus();
-    }
-  });
-
-  document.getElementById('aboutBtn').addEventListener('click', function(){
-    openModal('aboutModal');
-  });
-
-  /* ============ ماشین‌حساب ============ */
-  var expressionEl = document.getElementById('expression');
-  var resultEl = document.getElementById('result');
-  var keysEl = document.getElementById('calcKeys');
-  var historyEl = document.getElementById('calcHistory');
-  var historyToggle = document.getElementById('historyToggle');
-  var calculatorModal = document.getElementById('calculatorModal');
-
-  var currentInput = '0';
-  var expression = '';
-  var justCalculated = false;
-  var history = [];
-
-  try {
-    var raw = JSON.parse(localStorage.getItem('calc_history_v2') || '[]');
-    if (Array.isArray(raw)) {
-      history = raw.filter(function(item){
-        return item && typeof item === 'object' && 'expr' in item && 'result' in item;
-      });
-    }
-  } catch (e) { history = []; }
-
-  function renderCalc() {
-    expressionEl.textContent = expression || '';
-    var displayValue = currentInput;
-    if (displayValue.length > 10 && displayValue.indexOf('e') === -1) {
-      var num = parseFloat(displayValue);
-      if (!isNaN(num)) {
-        if (Math.abs(num) >= 1e12 || (Math.abs(num) < 1e-6 && num !== 0)) {
-          displayValue = num.toExponential(6);
-        } else {
-          displayValue = num.toLocaleString('en-US', { maximumFractionDigits: 8 });
-        }
-      }
-    }
-    resultEl.textContent = displayValue;
-    resultEl.classList.remove('error');
-  }
-
-  function inputNumber(num) {
-    if (justCalculated) {
-      currentInput = '';
-      expression = '';
-      justCalculated = false;
-    }
-    if (num === '.' && currentInput.indexOf('.') !== -1) return;
-    if (currentInput === '0' && num !== '.') {
-      currentInput = num;
-    } else if (currentInput.length < 15) {
-      currentInput += num;
-    }
-    renderCalc();
-  }
-
-  function inputOperator(op) {
-    justCalculated = false;
-    if (expression && /[+\-*/]$/.test(expression)) {
-      expression = expression.slice(0, -1);
-    }
-    expression += currentInput + op;
-    currentInput = '0';
-    renderCalc();
-  }
-
-  function calculate() {
-    if (!expression && currentInput === '0') return;
-    var fullExpr = expression + currentInput;
-    try {
-      if (!/^[0-9+\-*/.]+$/.test(fullExpr)) throw new Error('invalid');
-
-      if (/\/\s*0(\.0*)?(?![0-9])/.test(fullExpr)) {
-        throw new Error('div0');
-      }
-
-      var result = Function('"use strict"; return (' + fullExpr + ')')();
-
-      if (!isFinite(result) || isNaN(result)) {
-        throw new Error('div0');
-      }
-
-      var finalResult = Math.round(result * 1e10) / 1e10;
-      expressionEl.textContent = fullExpr + ' =';
-      expression = '';
-      currentInput = String(finalResult);
-      resultEl.textContent = currentInput;
-      resultEl.classList.add('flash');
-      setTimeout(function () { resultEl.classList.remove('flash'); }, 300);
-      justCalculated = true;
-      addCalcHistory(fullExpr, finalResult);
-    } catch (e) {
-      if (e.message === 'div0') {
-        resultEl.textContent = t('divZero');
-      } else {
-        resultEl.textContent = t('calcError');
-      }
-      resultEl.classList.add('error');
-      expressionEl.textContent = fullExpr;
-      currentInput = '0';
-      expression = '';
-      justCalculated = true;
-    }
-  }
-
-  function clearAll() {
-    currentInput = '0';
-    expression = '';
-    justCalculated = false;
-    renderCalc();
-  }
-
-  function backspace() {
-    if (justCalculated) { clearAll(); return; }
-    if (currentInput.length > 1) {
-      currentInput = currentInput.slice(0, -1);
-    } else {
-      currentInput = '0';
-    }
-    renderCalc();
-  }
-
-  function percent() {
-    var num = parseFloat(currentInput) / 100;
-    currentInput = String(num);
-    renderCalc();
-  }
-
-  function toggleSign() {
-    if (currentInput === '0') return;
-    if (currentInput.charAt(0) === '-') {
-      currentInput = currentInput.slice(1);
-    } else {
-      currentInput = '-' + currentInput;
-    }
-    renderCalc();
-  }
-
-  function addCalcHistory(expr, result) {
-    history.unshift({ expr: expr, result: result });
-    if (history.length > 30) history.pop();
-    try { localStorage.setItem('calc_history_v2', JSON.stringify(history)); } catch (e) {}
-    renderCalcHistory();
-  }
-
-  function renderCalcHistory() {
-    if (history.length === 0) {
-      historyEl.innerHTML = '<div class="history-empty">' + t('historyEmpty') + '</div>';
-      return;
-    }
-    historyEl.innerHTML = '';
-    history.forEach(function(item){
-      var div = document.createElement('div');
-      div.className = 'history-item';
-      div.textContent = item.expr + ' = ' + item.result;
-      div.addEventListener('click', function () {
-        currentInput = String(item.result);
-        expression = '';
-        justCalculated = true;
-        renderCalc();
-        historyEl.classList.remove('open');
-        historyToggle.classList.remove('active');
-      });
-      historyEl.appendChild(div);
-    });
-  }
-
-  historyToggle.addEventListener('click', function () {
-    historyEl.classList.toggle('open');
-    historyToggle.classList.toggle('active');
-  });
-
-  function handleCalcAction(btn) {
-    var action = btn.getAttribute('data-action');
-    var value = btn.getAttribute('data-value');
-    switch (action) {
-      case 'num': inputNumber(value); break;
-      case 'op': inputOperator(value); break;
-      case 'equals': calculate(); break;
-      case 'clear': clearAll(); break;
-      case 'backspace': backspace(); break;
-      case 'percent': percent(); break;
-      case 'sign': toggleSign(); break;
-    }
-  }
-
-  keysEl.addEventListener('click', function (e) {
-    var btn = e.target.closest ? e.target.closest('.key') : null;
-    if (!btn) {
-      var el = e.target;
-      while (el && el !== keysEl) {
-        if (el.classList && el.classList.contains('key')) { btn = el; break; }
-        el = el.parentNode;
-      }
-    }
-    if (!btn) return;
-
-    try {
-      var rect = btn.getBoundingClientRect();
-      var ripple = document.createElement('span');
-      ripple.className = 'ripple';
-      var size = Math.max(rect.width, rect.height);
-      ripple.style.width = ripple.style.height = size + 'px';
-      ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
-      ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
-      btn.appendChild(ripple);
-      setTimeout(function () { ripple.remove(); }, 600);
-    } catch (err) {}
-
-    handleCalcAction(btn);
-  });
-
-  var keyMap = {
-    '0':'0','1':'1','2':'2','3':'3','4':'4','5':'5','6':'6','7':'7','8':'8','9':'9',
-    '.':'.', ',':'.',
-    '+':'+', '-':'-', '*':'*', '/':'/',
-    'x':'*', 'X':'*',
-    'Enter':'equals', '=':'equals',
-    'Backspace':'backspace',
-    'Delete':'clear',
-    '%':'percent'
-  };
-
-  document.addEventListener('keydown', function (e) {
-    if (!calculatorModal.classList.contains('open')) return;
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
-    var mapped = keyMap[e.key];
-    if (!mapped) return;
-    e.preventDefault();
-
-    var targetBtn = null;
-    if (['equals','backspace','clear','percent'].indexOf(mapped) !== -1) {
-      targetBtn = keysEl.querySelector('[data-action="' + mapped + '"]');
-    } else if (['+','-','*','/'].indexOf(mapped) !== -1) {
-      targetBtn = keysEl.querySelector('[data-action="op"][data-value="' + mapped + '"]');
-    } else {
-      targetBtn = keysEl.querySelector('[data-action="num"][data-value="' + mapped + '"]');
-    }
-    if (targetBtn) {
-      targetBtn.classList.add('pressed');
-      setTimeout(function(){ targetBtn.classList.remove('pressed'); }, 120);
-      handleCalcAction(targetBtn);
-    }
-  });
-
-  renderCalcHistory();
-  renderCalc();
-
-  /* ============ تبدیل واحد ============ */
-  var convCategories = document.getElementById('convCategories');
-  var convFromValue = document.getElementById('convFromValue');
-  var convFromUnit = document.getElementById('convFromUnit');
-  var convToUnit = document.getElementById('convToUnit');
-  var convResult = document.getElementById('convResult');
-  var convSwap = document.getElementById('convSwap');
-
-  var unitsData = {
-    length: {
-      base: 'm',
-      units: {
-        'mm': { factor: 0.001 },
-        'cm': { factor: 0.01 },
-        'm':  { factor: 1 },
-        'km': { factor: 1000 },
-        'in': { factor: 0.0254 },
-        'ft': { factor: 0.3048 },
-        'yd': { factor: 0.9144 },
-        'mi': { factor: 1609.344 }
-      }
-    },
-    weight: {
-      base: 'g',
-      units: {
-        'mg': { factor: 0.001 },
-        'g':  { factor: 1 },
-        'kg': { factor: 1000 },
-        't':  { factor: 1000000 },
-        'oz': { factor: 28.3495 },
-        'lb': { factor: 453.592 }
-      }
-    },
-    temp: {
-      isTemp: true,
-      units: {
-        'C': {},
-        'F': {},
-        'K': {}
-      }
-    }
-  };
-
-  var currentCategory = 'length';
-
-  function getUnitName(key) {
-    return t('unit_' + key) || key;
-  }
-
-  function populateUnits() {
-    var data = unitsData[currentCategory];
-    var prevFrom = convFromUnit.value;
-    var prevTo = convToUnit.value;
-    convFromUnit.innerHTML = '';
-    convToUnit.innerHTML = '';
-    var keys = Object.keys(data.units);
-    keys.forEach(function(k){
-      var o1 = document.createElement('option');
-      o1.value = k;
-      o1.textContent = getUnitName(k);
-      convFromUnit.appendChild(o1);
-
-      var o2 = document.createElement('option');
-      o2.value = k;
-      o2.textContent = getUnitName(k);
-      convToUnit.appendChild(o2);
-    });
-    if (keys.indexOf(prevFrom) !== -1) convFromUnit.value = prevFrom;
-    if (keys.indexOf(prevTo) !== -1) {
-      convToUnit.value = prevTo;
-    } else if (keys.length > 1) {
-      convToUnit.value = keys[1];
-    }
-    convert();
-  }
-
-  function formatNumber(n) {
-    if (Math.abs(n) >= 1e9 || (Math.abs(n) < 1e-6 && n !== 0)) {
-      return n.toExponential(4);
-    }
-    var rounded = Math.round(n * 1e6) / 1e6;
-    return rounded.toLocaleString('en-US', { maximumFractionDigits: 6 });
-  }
-
-  function parseConvInput(str) {
-    if (!str) return NaN;
-    var cleaned = String(str).replace(/[^0-9.\-]/g, '');
-    var neg = cleaned.startsWith('-') ? '-' : '';
-    cleaned = cleaned.replace(/-/g, '');
-    var parts = cleaned.split('.');
-    var joined = parts.shift() + (parts.length ? '.' + parts.join('') : '');
-    var n = parseFloat(neg + joined);
-    return n;
-  }
-
-  function convert() {
-    var value = parseConvInput(convFromValue.value);
-    if (isNaN(value)) { convResult.textContent = '—'; return; }
-    var from = convFromUnit.value;
-    var to = convToUnit.value;
-    var data = unitsData[currentCategory];
-    var result;
-
-    if (data.isTemp) {
-      var celsius;
-      if (from === 'C') celsius = value;
-      else if (from === 'F') celsius = (value - 32) * 5 / 9;
-      else celsius = value - 273.15;
-
-      if (to === 'C') result = celsius;
-      else if (to === 'F') result = celsius * 9 / 5 + 32;
-      else result = celsius + 273.15;
-    } else {
-      var fromFactor = data.units[from].factor;
-      var toFactor = data.units[to].factor;
-      result = value * fromFactor / toFactor;
-    }
-
-    var fromName = getUnitName(from);
-    var toName = getUnitName(to);
-
-    convResult.innerHTML =
-      '<span class="conv-num">' + formatNumber(value) + '</span> ' +
-      '<span class="conv-unit-fa">' + fromName + '</span>' +
-      '<span class="eq">' + t('convEquals') + '</span>' +
-      '<span class="conv-num">' + formatNumber(result) + '</span> ' +
-      '<span class="conv-unit-fa">' + toName + '</span>';
-  }
-
-  convCategories.addEventListener('click', function(e){
-    var btn = e.target.closest('.cat-btn');
-    if (!btn) return;
-    convCategories.querySelectorAll('.cat-btn').forEach(function(b){ b.classList.remove('active'); });
-    btn.classList.add('active');
-    currentCategory = btn.getAttribute('data-cat');
-    populateUnits();
-  });
-
-  convFromValue.addEventListener('input', convert);
-  convFromUnit.addEventListener('change', convert);
-  convToUnit.addEventListener('change', convert);
-
-  convSwap.addEventListener('click', function(){
-    var tmp = convFromUnit.value;
-    convFromUnit.value = convToUnit.value;
-    convToUnit.value = tmp;
-    convert();
-  });
-
-  /* ============ محاسبه سن ============ */
-  var birthCalendar = document.getElementById('birthCalendar');
-  var jalaliInputs = document.getElementById('jalaliInputs');
-  var gregorianInputs = document.getElementById('gregorianInputs');
-  var jYear = document.getElementById('jYear');
-  var jMonth = document.getElementById('jMonth');
-  var jDay = document.getElementById('jDay');
-  var gYear = document.getElementById('gYear');
-  var gMonth = document.getElementById('gMonth');
-  var gDay = document.getElementById('gDay');
-  var calcAgeBtn = document.getElementById('calcAgeBtn');
-  var birthResults = document.getElementById('birthResults');
-  var birthdayBanner = document.getElementById('birthdayBanner');
-
-  var monthNamesFa = ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
-  var monthNamesEnJ = ['Farvardin','Ordibehesht','Khordad','Tir','Mordad','Shahrivar','Mehr','Aban','Azar','Dey','Bahman','Esfand'];
-  var monthNamesEnG = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-  var monthNamesFaG = ['ژانویه','فوریه','مارس','آوریل','مه','ژوئن','ژوئیه','اوت','سپتامبر','اکتبر','نوامبر','دسامبر'];
-
-  function jalaliToGregorian(jy, jm, jd) {
-    var g_days_in_month = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-    var j_days_in_month = [31, 31, 31, 31, 31, 31, 30, 30, 30, 30, 30, 29];
-
-    jy += 1595;
-    var days = -355668 + (365 * jy) + (Math.floor(jy / 33) * 8) + Math.floor(((jy % 33) + 3) / 4) + jd;
-    for (var i = 0; i < jm - 1; i++) days += j_days_in_month[i];
-
-    var gy = 400 * Math.floor(days / 146097);
-    days %= 146097;
-    if (days > 36524) {
-      gy += 100 * Math.floor(--days / 36524);
-      days %= 36524;
-      if (days >= 365) days++;
-    }
-    gy += 4 * Math.floor(days / 1461);
-    days %= 1461;
-    if (days > 365) {
-      gy += Math.floor((days - 1) / 365);
-      days = (days - 1) % 365;
-    }
-    var gd = days + 1;
-    var leap = (gy % 4 === 0 && gy % 100 !== 0) || (gy % 400 === 0);
-    var monthDays = g_days_in_month.slice();
-    if (leap) monthDays[1] = 29;
-    var gm = 0;
-    while (gm < 12 && gd > monthDays[gm]) {
-      gd -= monthDays[gm];
-      gm++;
-    }
-    return { gy: gy, gm: gm + 1, gd: gd };
-  }
-
-  function gregorianToJalali(gy, gm, gd) {
-    var g_days_in_month = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-    var j_days_in_month = [31, 31, 31, 31, 31, 31, 30, 30, 30, 30, 30, 29];
-    gy -= 1600; gm -= 1; gd -= 1;
-    var g_day_no = 365 * gy + Math.floor((gy + 3) / 4) - Math.floor((gy + 99) / 100) + Math.floor((gy + 399) / 400);
-    for (var i = 0; i < gm; i++) g_day_no += g_days_in_month[i];
-    if (gm > 1 && ((gy + 1600) % 4 === 0 && ((gy + 1600) % 100 !== 0 || (gy + 1600) % 400 === 0))) g_day_no++;
-    g_day_no += gd;
-
-    var j_day_no = g_day_no - 79;
-    var j_np = Math.floor(j_day_no / 12053);
-    j_day_no %= 12053;
-    var jy = 979 + 33 * j_np + 4 * Math.floor(j_day_no / 1461);
-    j_day_no %= 1461;
-    if (j_day_no >= 366) {
-      jy += Math.floor((j_day_no - 1) / 365);
-      j_day_no = (j_day_no - 1) % 365;
-    }
-    var jm = 0;
-    while (jm < 12 && j_day_no >= j_days_in_month[jm]) {
-      j_day_no -= j_days_in_month[jm];
-      jm++;
-    }
-    return { jy: jy, jm: jm + 1, jd: j_day_no + 1 };
-  }
-
-  function getDaysInGregorianMonth(year, month) {
-    return new Date(year, month, 0).getDate();
-  }
-
-  function syncGregorianDays() {
-    var gy = parseInt(gYear.value, 10);
-    var gm = parseInt(gMonth.value, 10);
-    var maxDays = getDaysInGregorianMonth(gy, gm);
-    var currentDay = parseInt(gDay.value, 10) || 1;
-    gDay.innerHTML = '';
-    for (var d = 1; d <= maxDays; d++) {
-      var opt = document.createElement('option');
-      opt.value = d;
-      opt.textContent = d;
-      gDay.appendChild(opt);
-    }
-    if (currentDay <= maxDays) gDay.value = currentDay;
-    else gDay.value = maxDays;
-  }
-
-  function populateYears() {
-    var thisYear = new Date().getFullYear();
-    var thisJYear = gregorianToJalali(thisYear, 1, 1).jy;
-    jYear.innerHTML = '';
-    for (var y = thisJYear; y >= 1300; y--) {
-      var opt = document.createElement('option');
-      opt.value = y;
-      opt.textContent = y;
-      jYear.appendChild(opt);
-    }
-    jYear.value = thisJYear - 20;
-
-    gYear.innerHTML = '';
-    for (var gy = thisYear; gy >= 1920; gy--) {
-      var optG = document.createElement('option');
-      optG.value = gy;
-      optG.textContent = gy;
-      gYear.appendChild(optG);
-    }
-    gYear.value = thisYear - 20;
-  }
-
-  function populateMonths() {
-    var prevJ = jMonth.value;
-    jMonth.innerHTML = '';
-    for (var i = 1; i <= 12; i++) {
-      var opt = document.createElement('option');
-      opt.value = i;
-      opt.textContent = (currentLang === 'fa' ? monthNamesFa[i-1] : monthNamesEnJ[i-1]);
-      jMonth.appendChild(opt);
-    }
-    if (prevJ) jMonth.value = prevJ;
-
-    var prevG = gMonth.value;
-    gMonth.innerHTML = '';
-    for (var k = 1; k <= 12; k++) {
-      var optG = document.createElement('option');
-      optG.value = k;
-      optG.textContent = (currentLang === 'fa' ? monthNamesFaG[k-1] : monthNamesEnG[k-1]);
-      gMonth.appendChild(optG);
-    }
-    if (prevG) gMonth.value = prevG;
-  }
-
-  function populateDays() {
-    var prevJ = jDay.value;
-    jDay.innerHTML = '';
-    for (var i = 1; i <= 31; i++) {
-      var opt = document.createElement('option');
-      opt.value = i;
-      opt.textContent = i;
-      jDay.appendChild(opt);
-    }
-    if (prevJ) jDay.value = prevJ;
-
-    syncGregorianDays();
-  }
-
-  function getSelectedDate() {
-    if (birthCalendar.value === 'jalali') {
-      var jy = parseInt(jYear.value, 10);
-      var jm = parseInt(jMonth.value, 10);
-      var jd = parseInt(jDay.value, 10);
-      var maxDays = jm <= 6 ? 31 : (jm <= 11 ? 30 : 29);
-      if (jd > maxDays) return null;
-      var g = jalaliToGregorian(jy, jm, jd);
-      return new Date(g.gy, g.gm - 1, g.gd);
-    } else {
-      var gy = parseInt(gYear.value, 10);
-      var gm = parseInt(gMonth.value, 10);
-      var gd = parseInt(gDay.value, 10);
-      var maxD = getDaysInGregorianMonth(gy, gm);
-      if (gd > maxD) return null;
-      var d = new Date(gy, gm - 1, gd);
-      if (d.getFullYear() !== gy || d.getMonth() !== gm - 1 || d.getDate() !== gd) return null;
-      return d;
-    }
-  }
-
-  function calculateAge() {
-    var birth = getSelectedDate();
-    if (!birth || isNaN(birth.getTime())) {
-      alert(t('birthInvalid'));
-      return;
-    }
-
-    var today = new Date();
-    today.setHours(0, 0, 0, 0);
-    birth.setHours(0, 0, 0, 0);
-
-    if (birth > today) {
-      alert(t('birthFuture'));
-      return;
-    }
-
-    var years = today.getFullYear() - birth.getFullYear();
-    var months = today.getMonth() - birth.getMonth();
-    var days = today.getDate() - birth.getDate();
-
-    if (days < 0) {
-      months--;
-      var prevMonth = new Date(today.getFullYear(), today.getMonth(), 0);
-      days += prevMonth.getDate();
-    }
-    if (months < 0) {
-      years--;
-      months += 12;
-    }
-
-    var oneDay = 24 * 60 * 60 * 1000;
-    var totalDays = Math.floor((today - birth) / oneDay);
-    var totalWeeks = Math.floor(totalDays / 7);
-    var totalMonths = years * 12 + months;
-
-    var nextBirthday = new Date(today.getFullYear(), birth.getMonth(), birth.getDate());
-    if (nextBirthday < today) {
-      nextBirthday.setFullYear(today.getFullYear() + 1);
-    }
-    var daysUntil = Math.round((nextBirthday - today) / oneDay);
-    var isBirthdayToday = (today.getMonth() === birth.getMonth() && today.getDate() === birth.getDate());
-
-    document.getElementById('ageExactValue').innerHTML =
-      '<span class="num">' + years + '</span> <span class="unit-fa">' + t('yearUnit') + '</span> ' +
-      '<span class="num">' + months + '</span> <span class="unit-fa">' + t('monthUnit') + '</span> ' +
-      '<span class="num">' + days + '</span> <span class="unit-fa">' + t('dayUnit') + '</span>';
-
-    document.getElementById('monthsPassed').innerHTML =
-      '<span class="num">' + totalMonths.toLocaleString('en-US') + '</span>';
-    document.getElementById('weeksPassed').innerHTML =
-      '<span class="num">' + totalWeeks.toLocaleString('en-US') + '</span>';
-    document.getElementById('daysPassed').innerHTML =
-      '<span class="num">' + totalDays.toLocaleString('en-US') + '</span>';
-    document.getElementById('daysUntilBirthday').innerHTML =
-      '<span class="num">' + (isBirthdayToday ? 0 : daysUntil).toLocaleString('en-US') + '</span>';
-
-    if (isBirthdayToday) {
-      birthdayBanner.classList.add('show');
-      document.getElementById('nextBirthdayInfo').innerHTML = '🎉 ' + t('birthToday');
-    } else {
-      birthdayBanner.classList.remove('show');
-      document.getElementById('nextBirthdayInfo').innerHTML =
-        t('birthNextIn').replace('{days}', daysUntil);
-    }
-
-    birthResults.style.display = 'flex';
-
-    try {
-      localStorage.setItem('abzarkade_birthdate', JSON.stringify({
-        calendar: birthCalendar.value,
-        jalali: birthCalendar.value === 'jalali' ? { y: jYear.value, m: jMonth.value, d: jDay.value } : null,
-        gregorian: birthCalendar.value === 'gregorian' ? { y: gYear.value, m: gMonth.value, d: gDay.value } : null
-      }));
-    } catch (e) {}
-  }
-
-  birthCalendar.addEventListener('change', function(){
-    if (birthCalendar.value === 'jalali') {
-      jalaliInputs.style.display = 'flex';
-      gregorianInputs.style.display = 'none';
-    } else {
-      jalaliInputs.style.display = 'none';
-      gregorianInputs.style.display = 'flex';
-      syncGregorianDays();
-    }
-  });
-
-  gYear.addEventListener('change', syncGregorianDays);
-  gMonth.addEventListener('change', syncGregorianDays);
-
-  calcAgeBtn.addEventListener('click', calculateAge);
-
-  function loadSavedBirthdate() {
-    try {
-      var raw = localStorage.getItem('abzarkade_birthdate');
-      if (!raw) return;
-      var saved = JSON.parse(raw);
-      if (!saved || typeof saved !== 'object') return;
-
-      if (saved.calendar === 'jalali' && saved.jalali && saved.jalali.y) {
-        birthCalendar.value = 'jalali';
-        if (jYear.querySelector('option[value="' + saved.jalali.y + '"]')) {
-          jYear.value = saved.jalali.y;
-        }
-        if (saved.jalali.m) jMonth.value = saved.jalali.m;
-        if (saved.jalali.d) jDay.value = saved.jalali.d;
-      } else if (saved.calendar === 'gregorian' && saved.gregorian && saved.gregorian.y) {
-        birthCalendar.value = 'gregorian';
-        if (gYear.querySelector('option[value="' + saved.gregorian.y + '"]')) {
-          gYear.value = saved.gregorian.y;
-        }
-        if (saved.gregorian.m) gMonth.value = saved.gregorian.m;
-        syncGregorianDays();
-        if (saved.gregorian.d) gDay.value = saved.gregorian.d;
-        jalaliInputs.style.display = 'none';
-        gregorianInputs.style.display = 'flex';
-      }
-      setTimeout(calculateAge, 100);
-    } catch (e) {
-      try { localStorage.removeItem('abzarkade_birthdate'); } catch (e2) {}
-    }
-  }
-
-  populateYears();
-  populateMonths();
-  populateDays();
-  loadSavedBirthdate();
-
-  /* ============ بازی‌ها ============ */
-  var gamesModal = document.getElementById('gamesModal');
-
-  var gameTabs = document.querySelectorAll('.game-tab');
-  var panels = {
-    '2048': document.getElementById('panel2048'),
-    'snake': document.getElementById('panelSnake')
-  };
-
-  function showStartOverlayFor(game) {
-    if (game === '2048') {
-      g2048StartOverlay.classList.remove('hidden');
-      g2048Overlay.classList.remove('show');
-      g2048Running = false;
-    } else if (game === 'snake') {
-      if (snakeTimer) { clearInterval(snakeTimer); snakeTimer = null; }
-      snakeRunning = false;
-      snakeStarted = false;
-      snakeStartOverlay.classList.remove('hidden');
-      snakeOverlay.classList.remove('show');
-      if (snakeCanvas.width > 0) drawSnake();
-    }
-  }
-
-  gameTabs.forEach(function(tab){
-    tab.addEventListener('click', function(){
-      gameTabs.forEach(function(t){ t.classList.remove('active'); });
-      tab.classList.add('active');
-      var g = tab.getAttribute('data-game');
-      Object.keys(panels).forEach(function(k){
-        panels[k].classList.toggle('active', k === g);
-      });
-      showStartOverlayFor(g);
-      if (g === 'snake') {
-        resizeSnakeCanvas();
-        drawSnake();
-      }
-      if (g === '2048') {
-        init2048Board();
-      }
-    });
-  });
-
-  /* ====== درجه سختی ====== */
-  var g2048Difficulty = 'medium';
-  var snakeDifficulty = 'medium';
-
-  var g2048DifficultyConfig = {
-    easy:   { startTiles: 2, fourChance: 0.05, target: 1024 },
-    medium: { startTiles: 2, fourChance: 0.10, target: 2048 },
-    hard:   { startTiles: 2, fourChance: 0.20, target: 2048 }
-  };
-
-  var snakeDifficultyConfig = {
-    easy:   { startSpeed: 170, minSpeed: 100, speedStep: 1, grid: 16 },
-    medium: { startSpeed: 130, minSpeed: 70,  speedStep: 2, grid: 16 },
-    hard:   { startSpeed: 90,  minSpeed: 50,  speedStep: 3, grid: 20 }
-  };
-
-  var g2048DiffBtns = document.querySelectorAll('#g2048DifficultyRow .difficulty-btn');
-  g2048DiffBtns.forEach(function(btn){
-    btn.addEventListener('click', function(){
-      g2048DiffBtns.forEach(function(b){ b.classList.remove('active'); });
-      btn.classList.add('active');
-      g2048Difficulty = btn.getAttribute('data-diff');
-      if (g2048Running) {
-        g2048StartOverlay.classList.remove('hidden');
-        g2048Running = false;
-      }
-    });
-  });
-
-  var snakeDiffBtns = document.querySelectorAll('#snakeDifficultyRow .difficulty-btn');
-  snakeDiffBtns.forEach(function(btn){
-    btn.addEventListener('click', function(){
-      snakeDiffBtns.forEach(function(b){ b.classList.remove('active'); });
-      btn.classList.add('active');
-      snakeDifficulty = btn.getAttribute('data-diff');
-      if (snakeRunning) {
-        if (snakeTimer) { clearInterval(snakeTimer); snakeTimer = null; }
-        snakeRunning = false;
-        snakeStarted = false;
-        snakeStartOverlay.classList.remove('hidden');
-        var cfg = snakeDifficultyConfig[snakeDifficulty];
-        snakeGridSize = cfg.grid;
-        resizeSnakeCanvas();
-        drawSnake();
-      }
-    });
-  });
-
-  /* ====== بازی 2048 ====== */
-  var g2048Board = document.getElementById('g2048Board');
-  var g2048ScoreEl = document.getElementById('g2048Score');
-  var g2048BestEl = document.getElementById('g2048Best');
-  var g2048Overlay = document.getElementById('g2048Overlay');
-  var g2048OverlayTitle = document.getElementById('g2048OverlayTitle');
-  var g2048OverlayMsg = document.getElementById('g2048OverlayMsg');
-  var g2048OverlayBtn = document.getElementById('g2048OverlayBtn');
-  var g2048NewGame = document.getElementById('g2048NewGame');
-  var g2048StartOverlay = document.getElementById('g2048StartOverlay');
-  var g2048StartBtn = document.getElementById('g2048StartBtn');
-
-  var g2048Grid = [];
-  var g2048Score = 0;
-  var g2048Best = 0;
-  var g2048Started = false;
-  var g2048Running = false;
-  var g2048Won = false;
-  var g2048KeepPlaying = false;
-  var g2048JustMerged = [];
-  var g2048JustAdded = [];
-
-  try {
-    var savedBest = parseInt(localStorage.getItem('abzarkade_2048_best') || '0', 10);
-    if (!isNaN(savedBest)) g2048Best = savedBest;
-  } catch (e) {}
-
-  function init2048Board() {
-    if (g2048Board.children.length === 0) {
-      for (var i = 0; i < 16; i++) {
-        var cell = document.createElement('div');
-        cell.className = 'g2048-cell';
-        g2048Board.appendChild(cell);
-      }
-    }
-    render2048();
-  }
-
-  function render2048() {
-    var cells = g2048Board.children;
-    for (var i = 0; i < 16; i++) {
-      var v = g2048Grid[i] || 0;
-      var cell = cells[i];
-      if (!cell) continue;
-      cell.classList.remove('pop', 'merge');
-      if (v === 0) {
-        cell.textContent = '';
-        cell.removeAttribute('data-v');
-      } else {
-        cell.textContent = v;
-        cell.setAttribute('data-v', v);
-        if (g2048JustMerged.indexOf(i) !== -1) {
-          cell.classList.add('merge');
-        }
-        else if (g2048JustAdded.indexOf(i) !== -1) {
-          cell.classList.add('pop');
-        }
-      }
-    }
-    g2048ScoreEl.textContent = g2048Score;
-    g2048BestEl.textContent = g2048Best;
-    g2048JustMerged = [];
-    g2048JustAdded = [];
-  }
-
-  function add2048Random() {
-    var empty = [];
-    for (var i = 0; i < 16; i++) if (g2048Grid[i] === 0) empty.push(i);
-    if (empty.length === 0) return null;
-    var idx = empty[Math.floor(Math.random() * empty.length)];
-    var cfg = g2048DifficultyConfig[g2048Difficulty];
-    g2048Grid[idx] = Math.random() < (1 - cfg.fourChance) ? 2 : 4;
-    return idx;
-  }
-
-  function start2048() {
-    init2048Board();
-    g2048Grid = new Array(16).fill(0);
-    g2048Score = 0;
-    g2048Started = true;
-    g2048Running = true;
-    g2048Won = false;
-    g2048KeepPlaying = false;
-    g2048StartOverlay.classList.add('hidden');
-    g2048Overlay.classList.remove('show');
-    var added1 = add2048Random();
-    var added2 = add2048Random();
-    g2048JustAdded = [added1, added2].filter(function(x){ return x !== null; });
-    render2048();
-  }
-
-  function move2048(dir) {
-    if (!g2048Running || !g2048Started) return;
-    var moved = false;
-    var grid = g2048Grid;
-    var size = 4;
-    var newGrid = new Array(16).fill(0);
-    var mergedIndices = [];
-
-    function getIdx(r, c) { return r * 4 + c; }
-
-    for (var r = 0; r < size; r++) {
-      var row = [];
-      var rowIndices = [];
-      for (var c = 0; c < size; c++) {
-        var idx;
-        if (dir === 'left') idx = getIdx(r, c);
-        else if (dir === 'right') idx = getIdx(r, size - 1 - c);
-        else if (dir === 'up') idx = getIdx(c, r);
-        else if (dir === 'down') idx = getIdx(size - 1 - c, r);
-        if (grid[idx] !== 0) {
-          row.push(grid[idx]);
-          rowIndices.push(idx);
-        }
-      }
-      var merged = [];
-      var mergedFrom = [];
-      var i = 0;
-      while (i < row.length) {
-        if (i + 1 < row.length && row[i] === row[i + 1]) {
-          var sum = row[i] * 2;
-          merged.push(sum);
-          mergedFrom.push([rowIndices[i], rowIndices[i+1]]);
-          g2048Score += sum;
-          i += 2;
-        } else {
-          merged.push(row[i]);
-          mergedFrom.push([rowIndices[i]]);
-          i += 1;
-        }
-      }
-      while (merged.length < size) {
-        merged.push(0);
-        mergedFrom.push([]);
-      }
-
-      for (var c2 = 0; c2 < size; c2++) {
-        var v2 = merged[c2];
-        var idx2;
-        if (dir === 'left') idx2 = getIdx(r, c2);
-        else if (dir === 'right') idx2 = getIdx(r, size - 1 - c2);
-        else if (dir === 'up') idx2 = getIdx(c2, r);
-        else if (dir === 'down') idx2 = getIdx(size - 1 - c2, r);
-        newGrid[idx2] = v2;
-        if (mergedFrom[c2] && mergedFrom[c2].length === 2 && v2 !== 0) {
-          mergedIndices.push(idx2);
-        }
-      }
-    }
-
-    for (var k = 0; k < 16; k++) {
-      if (g2048Grid[k] !== newGrid[k]) { moved = true; break; }
-    }
-
-    if (moved) {
-      g2048Grid = newGrid;
-      var addedIdx = add2048Random();
-      g2048JustMerged = mergedIndices;
-      g2048JustAdded = addedIdx !== null ? [addedIdx] : [];
-      if (g2048Score > g2048Best) {
-        g2048Best = g2048Score;
-        try { localStorage.setItem('abzarkade_2048_best', String(g2048Best)); } catch (e) {}
-      }
-      render2048();
-
-      var cfg = g2048DifficultyConfig[g2048Difficulty];
-      var winTarget = cfg.target;
-      if (!g2048Won && g2048Grid.indexOf(winTarget) !== -1) {
-        g2048Won = true;
-        g2048Running = false;
-        g2048OverlayTitle.textContent = t('youWon');
-        g2048OverlayMsg.textContent = t('game2048Won');
-        g2048OverlayBtn.textContent = t('continueGame');
-        g2048Overlay.classList.add('show');
-      } else if (!has2048Moves()) {
-        g2048Running = false;
-        g2048OverlayTitle.textContent = t('gameOver');
-        g2048OverlayMsg.textContent = t('game2048Over');
-        g2048OverlayBtn.textContent = t('tryAgain');
-        g2048Overlay.classList.add('show');
-      }
-    }
-  }
-
-  function has2048Moves() {
-    for (var i = 0; i < 16; i++) if (g2048Grid[i] === 0) return true;
-    for (var r = 0; r < 4; r++) {
-      for (var c = 0; c < 4; c++) {
-        var v = g2048Grid[r*4+c];
-        if (c < 3 && g2048Grid[r*4+c+1] === v) return true;
-        if (r < 3 && g2048Grid[(r+1)*4+c] === v) return true;
-      }
-    }
-    return false;
-  }
-
-  g2048NewGame.addEventListener('click', function(){
-    g2048StartOverlay.classList.remove('hidden');
-    g2048Running = false;
-    g2048Started = false;
-    g2048Overlay.classList.remove('show');
-  });
-
-  g2048StartBtn.addEventListener('click', start2048);
-
-  g2048OverlayBtn.addEventListener('click', function(){
-    if (g2048Won && !g2048KeepPlaying) {
-      g2048KeepPlaying = true;
-      g2048Running = true;
-      g2048Overlay.classList.remove('show');
-    } else {
-      g2048StartOverlay.classList.remove('hidden');
-      g2048Overlay.classList.remove('show');
-      g2048Running = false;
-      g2048Started = false;
-    }
-  });
-
-  document.addEventListener('keydown', function(e){
-    if (!gamesModal.classList.contains('open')) return;
-    if (!panels['2048'].classList.contains('active')) return;
-    if (!g2048Running) return;
-    var k = e.key;
-    if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].indexOf(k) !== -1) {
-      e.preventDefault();
-      move2048(k.replace('Arrow', '').toLowerCase());
-    }
-  });
-
-  var t2048StartX = 0, t2048StartY = 0;
-  g2048Board.addEventListener('touchstart', function(e){
-    var t = e.touches[0];
-    t2048StartX = t.clientX; t2048StartY = t.clientY;
-  }, { passive: true });
-  g2048Board.addEventListener('touchend', function(e){
-    var t = e.changedTouches[0];
-    var dx = t.clientX - t2048StartX;
-    var dy = t.clientY - t2048StartY;
-    if (Math.abs(dx) < 20 && Math.abs(dy) < 20) return;
-    if (Math.abs(dx) > Math.abs(dy)) {
-      move2048(dx > 0 ? 'right' : 'left');
-    } else {
-      move2048(dy > 0 ? 'down' : 'up');
-    }
-  }, { passive: true });
-
-  /* ====== بازی مار ====== */
-  var snakeCanvas = document.getElementById('snakeCanvas');
-  var snakeCtx = snakeCanvas.getContext('2d');
-  var snakeScoreEl = document.getElementById('snakeScore');
-  var snakeBestEl = document.getElementById('snakeBest');
-  var snakeOverlay = document.getElementById('snakeOverlay');
-  var snakeOverlayTitle = document.getElementById('snakeOverlayTitle');
-  var snakeOverlayMsg = document.getElementById('snakeOverlayMsg');
-  var snakeOverlayBtn = document.getElementById('snakeOverlayBtn');
-  var snakeNewGame = document.getElementById('snakeNewGame');
-  var snakeStartOverlay = document.getElementById('snakeStartOverlay');
-  var snakeStartBtn = document.getElementById('snakeStartBtn');
-
-  var snakeGridSize = 16;
-  var snakeCellPx = 20;
-  var snake = [];
-  var snakeDir = { x: 1, y: 0 };
-  var snakeNextDir = { x: 1, y: 0 };
-  var snakeFood = { x: 0, y: 0 };
-  var snakeScore = 0;
-  var snakeBest = 0;
-  var snakeTimer = null;
-  var snakeStarted = false;
-  var snakeRunning = false;
-  var snakeSpeedMs = 130;
-  var snakeTouchStartX = 0, snakeTouchStartY = 0;
-
-  try {
-    var sb = parseInt(localStorage.getItem('abzarkade_snake_best') || '0', 10);
-    if (!isNaN(sb)) snakeBest = sb;
-  } catch (e) {}
-
-  function resizeSnakeCanvas() {
-    var wrap = snakeCanvas.parentElement;
-    var size = wrap.clientWidth;
-    snakeCellPx = size / snakeGridSize;
-    var dpr = window.devicePixelRatio || 1;
-    snakeCanvas.width = size * dpr;
-    snakeCanvas.height = size * dpr;
-    snakeCanvas.style.width = size + 'px';
-    snakeCanvas.style.height = size + 'px';
-    snakeCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-
-  function drawSnake() {
-    var size = snakeGridSize * snakeCellPx;
-    snakeCtx.clearRect(0, 0, size, size);
-
-    for (var gy = 0; gy < snakeGridSize; gy++) {
-      for (var gx = 0; gx < snakeGridSize; gx++) {
-        var isDark = ((gx + gy) % 2 === 0);
-        snakeCtx.fillStyle = isDark ? 'rgba(255,255,255,0.035)' : 'rgba(255,255,255,0.08)';
-        snakeCtx.fillRect(gx * snakeCellPx, gy * snakeCellPx, snakeCellPx, snakeCellPx);
-      }
-    }
-
-    snakeCtx.strokeStyle = 'rgba(168,85,247,0.12)';
-    snakeCtx.lineWidth = 1;
-    for (var i = 0; i <= snakeGridSize; i++) {
-      snakeCtx.beginPath();
-      snakeCtx.moveTo(i * snakeCellPx, 0);
-      snakeCtx.lineTo(i * snakeCellPx, size);
-      snakeCtx.stroke();
-      snakeCtx.beginPath();
-      snakeCtx.moveTo(0, i * snakeCellPx);
-      snakeCtx.lineTo(size, i * snakeCellPx);
-      snakeCtx.stroke();
-    }
-
-    snakeCtx.fillStyle = '#ec4899';
-    snakeCtx.shadowColor = '#ec4899';
-    snakeCtx.shadowBlur = 12;
-    snakeCtx.beginPath();
-    snakeCtx.arc(
-      (snakeFood.x + 0.5) * snakeCellPx,
-      (snakeFood.y + 0.5) * snakeCellPx,
-      snakeCellPx * 0.32, 0, Math.PI * 2
-    );
-    snakeCtx.fill();
-    snakeCtx.shadowBlur = 0;
-
-    for (var si = 0; si < snake.length; si++) {
-      var s = snake[si];
-      var t = si / Math.max(1, snake.length - 1);
-      var r = Math.round(34 + (6 - 34) * t);
-      var g = Math.round(197 + (182 - 197) * t);
-      var b = Math.round(94 + (212 - 94) * t);
-      snakeCtx.fillStyle = 'rgb(' + r + ',' + g + ',' + b + ')';
-      if (si === 0) {
-        snakeCtx.shadowColor = '#22c55e';
-        snakeCtx.shadowBlur = 10;
-      } else {
-        snakeCtx.shadowBlur = 0;
-      }
-      var pad = 1.5;
-      var x = s.x * snakeCellPx + pad;
-      var y = s.y * snakeCellPx + pad;
-      var w = snakeCellPx - pad * 2;
-      var h = snakeCellPx - pad * 2;
-      var radius = Math.min(4, w / 2);
-      snakeCtx.beginPath();
-      snakeCtx.moveTo(x + radius, y);
-      snakeCtx.lineTo(x + w - radius, y);
-      snakeCtx.quadraticCurveTo(x + w, y, x + w, y + radius);
-      snakeCtx.lineTo(x + w, y + h - radius);
-      snakeCtx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
-      snakeCtx.lineTo(x + radius, y + h);
-      snakeCtx.quadraticCurveTo(x, y + h, x, y + h - radius);
-      snakeCtx.lineTo(x, y + radius);
-      snakeCtx.quadraticCurveTo(x, y, x + radius, y);
-      snakeCtx.fill();
-    }
-    snakeCtx.shadowBlur = 0;
-  }
-
-  function randomFood() {
-    var empty = [];
-    for (var y = 0; y < snakeGridSize; y++) {
-      for (var x = 0; x < snakeGridSize; x++) {
-        var found = false;
-        for (var i = 0; i < snake.length; i++) {
-          if (snake[i].x === x && snake[i].y === y) { found = true; break; }
-        }
-        if (!found) empty.push({ x: x, y: y });
-      }
-    }
-    if (empty.length === 0) return;
-    snakeFood = empty[Math.floor(Math.random() * empty.length)];
-  }
-
-  function startSnake() {
-    if (snakeTimer) { clearInterval(snakeTimer); snakeTimer = null; }
-    var cfg = snakeDifficultyConfig[snakeDifficulty];
-    snakeGridSize = cfg.grid;
-    snakeSpeedMs = cfg.startSpeed;
-    resizeSnakeCanvas();
-    var mid = Math.floor(snakeGridSize / 2);
-    snake = [
-      { x: mid, y: mid },
-      { x: mid - 1, y: mid },
-      { x: mid - 2, y: mid }
-    ];
-    snakeDir = { x: 1, y: 0 };
-    snakeNextDir = { x: 1, y: 0 };
-    snakeScore = 0;
-    snakeScoreEl.textContent = '0';
-    snakeBestEl.textContent = snakeBest;
-    randomFood();
-    snakeStartOverlay.classList.add('hidden');
-    snakeOverlay.classList.remove('show');
-    snakeStarted = true;
-    snakeRunning = true;
-    drawSnake();
-    snakeTimer = setInterval(snakeTick, snakeSpeedMs);
-  }
-
-  function snakeTick() {
-    snakeDir = snakeNextDir;
-    var head = { x: snake[0].x + snakeDir.x, y: snake[0].y + snakeDir.y };
-
-    if (head.x < 0 || head.x >= snakeGridSize || head.y < 0 || head.y >= snakeGridSize) {
-      return snakeGameOver();
-    }
-    for (var i = 0; i < snake.length - 1; i++) {
-      if (snake[i].x === head.x && snake[i].y === head.y) {
-        return snakeGameOver();
-      }
-    }
-
-    snake.unshift(head);
-
-    if (head.x === snakeFood.x && head.y === snakeFood.y) {
-      snakeScore += 10;
-      snakeScoreEl.textContent = String(snakeScore);
-      if (snakeScore > snakeBest) {
-        snakeBest = snakeScore;
-        snakeBestEl.textContent = String(snakeBest);
-        try { localStorage.setItem('abzarkade_snake_best', String(snakeBest)); } catch (e) {}
-      }
-      randomFood();
-      var cfg = snakeDifficultyConfig[snakeDifficulty];
-      if (snakeSpeedMs > cfg.minSpeed) {
-        snakeSpeedMs = Math.max(cfg.minSpeed, snakeSpeedMs - cfg.speedStep);
-        clearInterval(snakeTimer);
-        snakeTimer = setInterval(snakeTick, snakeSpeedMs);
-      }
-    } else {
-      snake.pop();
-    }
-
-    drawSnake();
-  }
-
-  function snakeGameOver() {
-    if (snakeTimer) { clearInterval(snakeTimer); snakeTimer = null; }
-    snakeRunning = false;
-    snakeStarted = false;
-    snakeOverlayTitle.textContent = t('gameOver');
-    snakeOverlayMsg.textContent = t('snakeOver');
-    snakeOverlayBtn.textContent = t('tryAgain');
-    snakeOverlay.classList.add('show');
-  }
-
-  function setSnakeDir(dx, dy) {
-    if (!snakeRunning) return;
-    if (snakeDir.x === -dx && snakeDir.y === -dy) return;
-    if (snakeDir.x === dx && snakeDir.y === dy) return;
-    snakeNextDir = { x: dx, y: dy };
-  }
-
-  snakeNewGame.addEventListener('click', function(){
-    if (snakeTimer) { clearInterval(snakeTimer); snakeTimer = null; }
-    snakeRunning = false;
-    snakeStarted = false;
-    snakeStartOverlay.classList.remove('hidden');
-    snakeOverlay.classList.remove('show');
-  });
-
-  snakeStartBtn.addEventListener('click', startSnake);
-  snakeOverlayBtn.addEventListener('click', function(){
-    snakeOverlay.classList.remove('show');
-    snakeStartOverlay.classList.remove('hidden');
-  });
-
-  document.addEventListener('keydown', function(e){
-    if (!gamesModal.classList.contains('open')) return;
-    if (!panels['snake'].classList.contains('active')) return;
-    if (!snakeRunning) return;
-    var k = e.key;
-    if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].indexOf(k) !== -1) {
-      e.preventDefault();
-      if (k === 'ArrowUp') setSnakeDir(0, -1);
-      else if (k === 'ArrowDown') setSnakeDir(0, 1);
-      else if (k === 'ArrowLeft') setSnakeDir(-1, 0);
-      else if (k === 'ArrowRight') setSnakeDir(1, 0);
-    }
-  });
-
-  snakeCanvas.addEventListener('touchstart', function(e){
-    var t = e.touches[0];
-    snakeTouchStartX = t.clientX; snakeTouchStartY = t.clientY;
-  }, { passive: true });
-  snakeCanvas.addEventListener('touchend', function(e){
-    var t = e.changedTouches[0];
-    var dx = t.clientX - snakeTouchStartX;
-    var dy = t.clientY - snakeTouchStartY;
-    if (Math.abs(dx) < 20 && Math.abs(dy) < 20) return;
-    if (Math.abs(dx) > Math.abs(dy)) {
-      setSnakeDir(dx > 0 ? 1 : -1, 0);
-    } else {
-      setSnakeDir(0, dy > 0 ? 1 : -1);
-    }
-  }, { passive: true });
-
-  window.addEventListener('resize', function(){
-    if (snakeRunning && gamesModal.classList.contains('open') && panels['snake'].classList.contains('active')) {
-      resizeSnakeCanvas();
-      drawSnake();
-    }
-  });
-
-  var gamesCloseObserver = new MutationObserver(function(){
-    if (!gamesModal.classList.contains('open')) {
-      if (snakeTimer) {
-        clearInterval(snakeTimer);
-        snakeTimer = null;
-      }
-      snakeRunning = false;
-      snakeStarted = false;
-      g2048Running = false;
-      if (g2048StartOverlay) g2048StartOverlay.classList.remove('hidden');
-      if (snakeStartOverlay) snakeStartOverlay.classList.remove('hidden');
-      if (g2048Overlay) g2048Overlay.classList.remove('show');
-      if (snakeOverlay) snakeOverlay.classList.remove('show');
-    }
-  });
-  gamesCloseObserver.observe(gamesModal, { attributes: true, attributeFilter: ['class'] });
-
-  /* ============ سیستم زبان ============ */
-  function applyLanguage(lang) {
-    currentLang = lang;
-    try { localStorage.setItem('abzarkade_lang', lang); } catch (e) {}
-
-    document.documentElement.lang = lang;
-    document.documentElement.dir = (lang === 'fa') ? 'rtl' : 'ltr';
-
-    document.querySelectorAll('[data-i18n]').forEach(function(el){
-      var key = el.getAttribute('data-i18n');
-      var val = t(key);
-      if (val) el.textContent = val;
-    });
-
-    document.querySelectorAll('[data-i18n-title]').forEach(function(el){
-      var key = el.getAttribute('data-i18n-title');
-      var val = t(key);
-      if (val) el.title = val;
-    });
-
-    document.querySelectorAll('[data-close]').forEach(function(el){
-      el.setAttribute('aria-label', t('closeAria'));
-    });
-
-    document.title = t('pageTitle');
-
-    var langBtn = document.getElementById('langBtn');
-    langBtn.textContent = t('langBtn');
-
-    renderCalcHistory();
-    renderCalc();
-    populateMonths();
-    populateUnits();
-
-    if (birthResults && birthResults.style.display !== 'none') {
-      try { calculateAge(); } catch (e) {}
-    }
-
-    if (g2048Overlay.classList.contains('show')) {
-      g2048OverlayBtn.textContent = (g2048Won && !g2048KeepPlaying) ? t('continueGame') : t('tryAgain');
-    }
-    if (snakeOverlay.classList.contains('show')) {
-      snakeOverlayTitle.textContent = t('gameOver');
-      snakeOverlayMsg.textContent = t('snakeOver');
-      snakeOverlayBtn.textContent = t('tryAgain');
-    }
-  }
-
-  document.getElementById('langBtn').addEventListener('click', function(){
-    applyLanguage(currentLang === 'fa' ? 'en' : 'fa');
-  });
-
-  applyLanguage(currentLang);
-
-});
 </script>
 
+
 </body>
- </html>
+
+</html>
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+
+:root {
+
+  --bg2: #0d001a;
+
+  --accent: #a855f7;
+
+  --accent2: #ec4899;
+
+  --accent3: #06b6d4;
+
+  --glass: rgba(255, 255, 255, 0.06);
+
+  --glass-border: rgba(255, 255, 255, 0.12);
+
+  --text: #f4f4f8;
+
+  --muted: #8b8ba7;
+
+}
+
+
+html, body { min-height: 100%; font-family: 'Vazirmatn', Tahoma, sans-serif; }
+
+html { scrollbar-gutter: stable; }
+
+
+body {
+
+  background: var(--bg2);
+
+  color: var(--text);
+
+  display: flex;
+
+  flex-direction: column;
+
+  position: relative;
+
+  overflow-x: hidden;
+
+  min-height: 100vh;
+
+}
+
+body.modal-open { overflow: hidden; }
+
+
+.bg-orb {
+
+  position: fixed; border-radius: 50%; filter: blur(80px);
+
+  opacity: 0.5; pointer-events: none; z-index: 0;
+
+}
+
+.orb1 { width: 400px; height: 400px; background: var(--accent); top: -120px; left: -120px; animation: float1 14s ease-in-out infinite; }
+
+.orb2 { width: 380px; height: 380px; background: var(--accent2); bottom: -140px; right: -100px; animation: float2 16s ease-in-out infinite; }
+
+.orb3 { width: 300px; height: 300px; background: var(--accent3); top: 40%; left: 60%; animation: float3 18s ease-in-out infinite; opacity: 0.3; }
+
+@keyframes float1 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(80px,60px) scale(1.15); } }
+
+@keyframes float2 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-70px,-50px) scale(1.2); } }
+
+@keyframes float3 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-100px,80px) scale(0.9); } }
+
+
+header {
+
+  position: relative; z-index: 10;
+
+  padding: 20px 24px;
+
+  display: flex; justify-content: space-between; align-items: center;
+
+  max-width: 1100px; width: 100%;
+
+  margin: 0 auto;
+
+  gap: 8px;
+
+}
+
+.header-actions { display: flex; align-items: center; gap: 8px; }
+
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+
+.logo-icon {
+
+  width: 40px; height: 40px; border-radius: 12px;
+
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+
+  display: flex; align-items: center; justify-content: center;
+
+  font-size: 1.3rem;
+
+  box-shadow: 0 0 20px -5px var(--accent);
+
+}
+
+.logo-text {
+
+  font-family: 'Orbitron', sans-serif; font-size: 1.1rem; font-weight: 900;
+
+  background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent3));
+
+  -webkit-background-clip: text; background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+
+  letter-spacing: 1px;
+
+}
+
+.nav-btn {
+
+  background: var(--glass);
+
+  border: 1px solid var(--glass-border);
+
+  color: var(--text);
+
+  padding: 8px 16px; border-radius: 10px;
+
+  font-family: inherit; font-size: 0.85rem; cursor: pointer;
+
+  transition: all 0.25s;
+
+  white-space: nowrap;
+
+}
+
+.nav-btn:hover {
+
+  border-color: var(--accent);
+
+  background: rgba(168, 85, 247, 0.15);
+
+  box-shadow: 0 0 20px -5px var(--accent);
+
+}
+
+
+.hero {
+
+  position: relative; z-index: 2;
+
+  text-align: center;
+
+  padding: 30px 24px 50px;
+
+  max-width: 800px; margin: 0 auto;
+
+  animation: fadeUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+}
+
+@keyframes fadeUp {
+
+  from { opacity: 0; transform: translateY(30px); }
+
+  to { opacity: 1; transform: translateY(0); }
+
+}
+
+.hero h1 {
+
+  font-family: 'Orbitron', sans-serif;
+
+  font-size: 2.6rem; font-weight: 900; letter-spacing: 3px;
+
+  margin-bottom: 12px;
+
+  background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent3));
+
+  -webkit-background-clip: text; background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+
+  filter: drop-shadow(0 0 30px rgba(168, 85, 247, 0.5));
+
+}
+
+.hero p { color: var(--muted); font-size: 1rem; line-height: 1.8; }
+
+.hero .badge {
+
+  display: inline-block; margin-top: 16px;
+
+  padding: 6px 16px;
+
+  background: rgba(6, 182, 212, 0.15);
+
+  border: 1px solid rgba(6, 182, 212, 0.3);
+
+  border-radius: 20px;
+
+  font-size: 0.8rem; color: #a5f3fc;
+
+}
+
+
+.tools-section {
+
+  position: relative; z-index: 2;
+
+  max-width: 1100px; width: 100%;
+
+  margin: 0 auto;
+
+  padding: 0 24px 60px;
+
+}
+
+.tools-header {
+
+  display: flex; align-items: center; justify-content: space-between;
+
+  margin-bottom: 24px; padding: 0 4px;
+
+}
+
+.tools-header h2 { font-size: 1.3rem; font-weight: 700; }
+
+.tools-count {
+
+  font-size: 0.8rem; color: var(--muted);
+
+  background: var(--glass);
+
+  border: 1px solid var(--glass-border);
+
+  padding: 4px 12px; border-radius: 20px;
+
+}
+
+
+.tools-grid {
+
+  display: grid;
+
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+
+  gap: 20px;
+
+}
+
+
+.tool-card {
+
+  position: relative;
+
+  background: rgba(20, 10, 40, 0.55);
+
+  backdrop-filter: blur(20px) saturate(180%);
+
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+
+  border-radius: 22px;
+
+  padding: 24px;
+
+  text-decoration: none;
+
+  color: var(--text);
+
+  display: flex; flex-direction: column; gap: 14px;
+
+  cursor: pointer;
+
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  overflow: hidden;
+
+  animation: cardIn 0.6s backwards;
+
+  font-family: inherit;
+
+  text-align: right;
+
+  border: 1px solid var(--glass-border);
+
+}
+
+html[dir="ltr"] .tool-card { text-align: left; }
+
+.tool-card:nth-child(1) { animation-delay: 0.1s; }
+
+.tool-card:nth-child(2) { animation-delay: 0.2s; }
+
+.tool-card:nth-child(3) { animation-delay: 0.3s; }
+
+.tool-card:nth-child(4) { animation-delay: 0.4s; }
+
+.tool-card:nth-child(5) { animation-delay: 0.5s; }
+
+.tool-card:nth-child(6) { animation-delay: 0.6s; }
+
+.tool-card:nth-child(7) { animation-delay: 0.7s; }
+
+.tool-card:nth-child(8) { animation-delay: 0.8s; }
+
+@keyframes cardIn {
+
+  from { opacity: 0; transform: translateY(20px) scale(0.96); }
+
+  to { opacity: 1; transform: translateY(0) scale(1); }
+
+}
+
+.tool-card::before {
+
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+
+  background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), transparent);
+
+  opacity: 0; transition: opacity 0.3s;
+
+}
+
+.tool-card:hover {
+
+  transform: translateY(-6px);
+
+  border-color: rgba(168, 85, 247, 0.5);
+
+  box-shadow: 0 20px 50px -20px rgba(0,0,0,0.8), 0 0 40px -10px var(--accent);
+
+  background: rgba(20, 10, 40, 0.75);
+
+}
+
+.tool-card:hover::before { opacity: 1; }
+
+
+.tool-icon {
+
+  width: 56px; height: 56px; border-radius: 16px;
+
+  display: flex; align-items: center; justify-content: center;
+
+  font-size: 1.6rem;
+
+  background: linear-gradient(135deg, rgba(168,85,247,0.25), rgba(236,72,153,0.15));
+
+  border: 1px solid rgba(168,85,247,0.3);
+
+  box-shadow: 0 0 25px -10px var(--accent);
+
+}
+
+.tool-card:nth-child(2) .tool-icon {
+
+  background: linear-gradient(135deg, rgba(6,182,212,0.25), rgba(168,85,247,0.15));
+
+  border-color: rgba(6,182,212,0.3);
+
+  box-shadow: 0 0 25px -10px var(--accent3);
+
+}
+
+.tool-card:nth-child(3) .tool-icon {
+
+  background: linear-gradient(135deg, rgba(245,158,11,0.25), rgba(236,72,153,0.15));
+
+  border-color: rgba(245,158,11,0.3);
+
+  box-shadow: 0 0 25px -10px #f59e0b;
+
+}
+
+.tool-card:nth-child(4) .tool-icon {
+
+  background: linear-gradient(135deg, rgba(34,197,94,0.25), rgba(6,182,212,0.15));
+
+  border-color: rgba(34,197,94,0.3);
+
+  box-shadow: 0 0 25px -10px #22c55e;
+
+}
+
+.tool-card:nth-child(5) .tool-icon {
+
+  background: linear-gradient(135deg, rgba(239,68,68,0.25), rgba(245,158,11,0.15));
+
+  border-color: rgba(239,68,68,0.3);
+
+  box-shadow: 0 0 25px -10px #ef4444;
+
+}
+
+.tool-card:nth-child(6) .tool-icon {
+
+  background: linear-gradient(135deg, rgba(59,130,246,0.25), rgba(168,85,247,0.15));
+
+  border-color: rgba(59,130,246,0.3);
+
+  box-shadow: 0 0 25px -10px #3b82f6;
+
+}
+
+.tool-card:nth-child(7) .tool-icon {
+
+  background: linear-gradient(135deg, rgba(2
