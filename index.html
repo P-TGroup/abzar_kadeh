@@ -54,7 +54,9 @@
     display: flex; justify-content: space-between; align-items: center;
     max-width: 1100px; width: 100%;
     margin: 0 auto;
+    gap: 8px;
   }
+  .header-actions { display: flex; align-items: center; gap: 8px; }
   .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
   .logo-icon {
     width: 40px; height: 40px; border-radius: 12px;
@@ -77,6 +79,7 @@
     padding: 8px 16px; border-radius: 10px;
     font-family: inherit; font-size: 0.85rem; cursor: pointer;
     transition: all 0.25s;
+    white-space: nowrap;
   }
   .nav-btn:hover {
     border-color: var(--accent);
@@ -156,9 +159,11 @@
     text-align: right;
     border: 1px solid var(--glass-border);
   }
+  html[dir="ltr"] .tool-card { text-align: left; }
   .tool-card:nth-child(1) { animation-delay: 0.1s; }
   .tool-card:nth-child(2) { animation-delay: 0.2s; }
   .tool-card:nth-child(3) { animation-delay: 0.3s; }
+  .tool-card:nth-child(4) { animation-delay: 0.4s; }
   @keyframes cardIn {
     from { opacity: 0; transform: translateY(20px) scale(0.96); }
     to { opacity: 1; transform: translateY(0) scale(1); }
@@ -189,6 +194,11 @@
     border-color: rgba(6,182,212,0.3);
     box-shadow: 0 0 25px -10px var(--accent3);
   }
+  .tool-card:nth-child(3) .tool-icon {
+    background: linear-gradient(135deg, rgba(245,158,11,0.25), rgba(236,72,153,0.15));
+    border-color: rgba(245,158,11,0.3);
+    box-shadow: 0 0 25px -10px #f59e0b;
+  }
   .tool-title { font-size: 1.15rem; font-weight: 700; }
   .tool-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.7; flex: 1; }
   .tool-footer {
@@ -202,6 +212,7 @@
     transition: transform 0.25s;
   }
   .tool-card:hover .tool-footer .arrow { transform: translateX(-5px); }
+  html[dir="ltr"] .tool-card:hover .tool-footer .arrow { transform: translateX(5px); }
 
   .tool-card.soon {
     opacity: 0.55; cursor: not-allowed; pointer-events: none;
@@ -530,6 +541,113 @@
   }
   .swap-btn:hover { background: rgba(6,182,212,0.2); border-color: var(--accent3); }
 
+  /* محاسبه سن */
+  .birthday-banner {
+    display: none;
+    text-align: center;
+    padding: 20px;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, rgba(245,158,11,0.2), rgba(236,72,153,0.2));
+    border: 1px solid rgba(245,158,11,0.5);
+    border-radius: 16px;
+    animation: birthdayPulse 1.5s ease-in-out infinite;
+  }
+  .birthday-banner.show { display: block; }
+  @keyframes birthdayPulse {
+    0%,100% { box-shadow: 0 0 20px -5px rgba(245,158,11,0.6); }
+    50% { box-shadow: 0 0 40px -5px rgba(236,72,153,0.8); }
+  }
+  .birthday-emoji { font-size: 2rem; margin-bottom: 8px; }
+  .birthday-text {
+    font-size: 1.3rem; font-weight: 900;
+    background: linear-gradient(135deg, #f59e0b, #ec4899, #a855f7);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 4px;
+  }
+  .birthday-sub { font-size: 0.8rem; color: var(--muted); }
+
+  .birthday-form { display: flex; flex-direction: column; gap: 14px; }
+  .birth-date-row { display: flex; gap: 8px; }
+  .birth-calendar { flex: 1; }
+  .birth-inputs { display: flex; gap: 8px; }
+  .birth-inputs select { flex: 1; min-width: 0; }
+
+  .birth-calc-btn {
+    padding: 14px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border: none; border-radius: 14px;
+    color: #fff;
+    font-family: inherit; font-size: 1rem; font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 0 20px -5px var(--accent);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .birth-calc-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px -5px var(--accent);
+  }
+  .birth-calc-btn:active { transform: scale(0.97); }
+
+  .birth-results { margin-top: 20px; display: flex; flex-direction: column; gap: 12px; }
+
+  .birth-result-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    padding: 14px;
+    text-align: center;
+    transition: all 0.25s;
+  }
+  .birth-result-card.main {
+    background: linear-gradient(135deg, rgba(168,85,247,0.15), rgba(236,72,153,0.1));
+    border-color: rgba(168,85,247,0.4);
+    box-shadow: 0 0 25px -10px var(--accent);
+  }
+  .birth-result-card.highlight {
+    background: linear-gradient(135deg, rgba(245,158,11,0.15), rgba(236,72,153,0.1));
+    border-color: rgba(245,158,11,0.4);
+  }
+  .birth-result-label {
+    font-size: 0.75rem; color: var(--muted);
+    margin-bottom: 6px; font-weight: 600;
+  }
+  .birth-result-value {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.3rem; font-weight: 700;
+    color: var(--text);
+    line-height: 1.5;
+    word-break: break-word;
+  }
+  .birth-result-value.small { font-size: 1.1rem; }
+  .birth-result-value .num {
+    color: var(--accent3);
+    font-size: 1.4em;
+  }
+  .birth-result-value .unit-fa {
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 0.85em;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .birth-result-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .birth-next-birthday {
+    text-align: center;
+    padding: 12px;
+    background: rgba(6,182,212,0.1);
+    border: 1px solid rgba(6,182,212,0.3);
+    border-radius: 12px;
+    font-size: 0.85rem;
+    color: #a5f3fc;
+    line-height: 1.7;
+  }
+
   /* درباره ما */
   .about-content { text-align: center; padding: 10px 0; }
   .about-icon {
@@ -582,6 +700,7 @@
     transition: all 0.25s;
     text-align: right;
   }
+  html[dir="ltr"] .site-link-card { text-align: left; }
   .site-link-card:hover {
     background: linear-gradient(135deg, rgba(6,182,212,0.25), rgba(168,85,247,0.25));
     border-color: var(--accent3);
@@ -622,11 +741,21 @@
   .site-link-card:hover .site-arrow {
     transform: translateX(-4px);
   }
+  html[dir="ltr"] .site-link-card:hover .site-arrow {
+    transform: translateX(4px);
+  }
+
+  .lang-btn {
+    display: flex; align-items: center; gap: 6px;
+    font-family: 'Orbitron', 'Vazirmatn', sans-serif;
+    font-weight: 700;
+  }
 
   @media (max-width: 640px) {
     .hero h1 { font-size: 1.9rem; letter-spacing: 2px; }
     .hero p { font-size: 0.9rem; }
     header { padding: 16px 16px; }
+    .nav-btn { padding: 7px 12px; font-size: 0.78rem; }
     .tools-section { padding: 0 16px 40px; }
     .tools-grid { gap: 14px; grid-template-columns: 1fr; }
     .modal-window { border-radius: 20px; }
@@ -634,7 +763,7 @@
     .result { font-size: 1.9rem; }
     .key { font-size: 0.9rem; border-radius: 12px; }
     .keys { gap: 6px; }
-    /* اورب‌ها روی موبایل سبک‌تر بشن تا افت فریم نده */
+    .birth-result-grid { grid-template-columns: 1fr; }
     .bg-orb { filter: blur(50px); opacity: 0.3; animation: none !important; }
     .orb1 { width: 220px; height: 220px; }
     .orb2 { width: 200px; height: 200px; }
@@ -651,51 +780,64 @@
 <header>
   <a href="#" class="logo">
     <div class="logo-icon">🛠️</div>
-    <span class="logo-text">ابزارکده</span>
+    <span class="logo-text" data-i18n="logoText">ابزارکده</span>
   </a>
-  <button type="button" class="nav-btn" id="aboutBtn">💡 درباره ما</button>
+  <div class="header-actions">
+    <button type="button" class="nav-btn lang-btn" id="langBtn">🌐 EN</button>
+    <button type="button" class="nav-btn" id="aboutBtn" data-i18n="aboutBtn">💡 درباره ما</button>
+  </div>
 </header>
 
 <section class="hero">
-  <h1>ابزارکده</h1>
-  <p>مجموعه‌ای از ابزارهای آنلاین رایگان و ساده — بدون نصب، بدون ثبت‌نام، مستقیم در مرورگر.</p>
-  <span class="badge">✨ ابزارهای جدید به‌مرور اضافه می‌شوند</span>
+  <h1 data-i18n="heroTitle">ابزارکده</h1>
+  <p data-i18n="heroDesc">مجموعه‌ای از ابزارهای آنلاین رایگان و ساده — بدون نصب، بدون ثبت‌نام، مستقیم در مرورگر.</p>
+  <span class="badge" data-i18n="heroBadge">✨ ابزارهای جدید به‌مرور اضافه می‌شوند</span>
 </section>
 
 <section class="tools-section">
   <div class="tools-header">
-    <h2>ابزارها</h2>
-    <span class="tools-count">۲ ابزار فعال</span>
+    <h2 data-i18n="toolsHeader">ابزارها</h2>
+    <span class="tools-count" data-i18n="toolsCount">۳ ابزار فعال</span>
   </div>
 
   <div class="tools-grid">
 
     <button type="button" class="tool-card" data-open="calculatorModal">
       <span class="tool-icon">🧮</span>
-      <span class="tool-title">ماشین‌حساب</span>
-      <span class="tool-desc">ماشین‌حساب حرفه‌ای با تاریخچه، پشتیبانی از صفحه‌کلید و طراحی مدرن.</span>
+      <span class="tool-title" data-i18n="calcTitle">ماشین‌حساب</span>
+      <span class="tool-desc" data-i18n="calcDesc">ماشین‌حساب حرفه‌ای با تاریخچه، پشتیبانی از صفحه‌کلید و طراحی مدرن.</span>
       <span class="tool-footer">
-        <span>باز کردن ابزار</span>
+        <span data-i18n="openTool">باز کردن ابزار</span>
         <span class="arrow">←</span>
       </span>
     </button>
 
     <button type="button" class="tool-card" data-open="converterModal">
       <span class="tool-icon">📐</span>
-      <span class="tool-title">تبدیل واحد</span>
-      <span class="tool-desc">تبدیل سریع واحدهای طول، وزن و دما با دقت بالا.</span>
+      <span class="tool-title" data-i18n="convTitle">تبدیل واحد</span>
+      <span class="tool-desc" data-i18n="convDesc">تبدیل سریع واحدهای طول، وزن و دما با دقت بالا.</span>
       <span class="tool-footer">
-        <span>باز کردن ابزار</span>
+        <span data-i18n="openTool">باز کردن ابزار</span>
+        <span class="arrow">←</span>
+      </span>
+    </button>
+
+    <button type="button" class="tool-card" data-open="birthdayModal">
+      <span class="tool-icon">🎂</span>
+      <span class="tool-title" data-i18n="birthdayTitle">محاسبه سن</span>
+      <span class="tool-desc" data-i18n="birthdayDesc">سن دقیق خود را به سال، ماه، هفته و روز محاسبه کنید و روزهای مانده تا تولد را ببینید.</span>
+      <span class="tool-footer">
+        <span data-i18n="openTool">باز کردن ابزار</span>
         <span class="arrow">←</span>
       </span>
     </button>
 
     <div class="tool-card soon">
       <span class="tool-icon">🔜</span>
-      <span class="tool-title">به‌زودی...</span>
-      <span class="tool-desc">ابزارهای بیشتری در راه هستند. با ما همراه باشید!</span>
+      <span class="tool-title" data-i18n="soonTitle">به‌زودی...</span>
+      <span class="tool-desc" data-i18n="soonDesc">ابزارهای بیشتری در راه هستند. با ما همراه باشید!</span>
       <span class="tool-footer">
-        <span class="soon-badge">در حال ساخت</span>
+        <span class="soon-badge" data-i18n="soonBadge">در حال ساخت</span>
         <span class="arrow">⏳</span>
       </span>
     </div>
@@ -704,8 +846,8 @@
 </section>
 
 <footer>
-  <div>مجموعه ابزارهای آنلاین ابزارکده</div>
-  <div class="creator">سازنده: <span class="name">P.T</span></div>
+  <div data-i18n="footerText">مجموعه ابزارهای آنلاین ابزارکده</div>
+  <div class="creator"><span data-i18n="creatorLabel">سازنده:</span> <span class="name">P.T</span></div>
 </footer>
 
 <!-- ===== مودال ماشین‌حساب ===== -->
@@ -714,7 +856,7 @@
     <div class="modal-header">
       <div class="modal-title" id="calcModalTitle">
         <span class="dot"></span>
-        <span>🧮 ماشین‌حساب</span>
+        <span>🧮 <span data-i18n="calcModalTitle">ماشین‌حساب</span></span>
       </div>
       <button type="button" class="modal-close" data-close aria-label="بستن">✕</button>
     </div>
@@ -725,7 +867,7 @@
           <span class="brand-dot"></span>
           <span>ONLINE</span>
         </div>
-        <button type="button" class="history-toggle" id="historyToggle">تاریخچه</button>
+        <button type="button" class="history-toggle" id="historyToggle" data-i18n="historyBtn">تاریخچه</button>
       </div>
 
       <div class="display" aria-live="polite">
@@ -756,14 +898,13 @@
         <button type="button" class="key num" data-action="num" data-value="3">3</button>
         <button type="button" class="key op" data-action="op" data-value="+">+</button>
 
-        <!-- 4 ستون: ± ، 0 ، . ، = -->
         <button type="button" class="key func" data-action="sign">±</button>
         <button type="button" class="key num" data-action="num" data-value="0">0</button>
         <button type="button" class="key num" data-action="num" data-value=".">.</button>
         <button type="button" class="key equals" data-action="equals">=</button>
       </div>
 
-      <div class="calc-hint">⌨️ از صفحه‌کلید هم می‌تونی استفاده کنی</div>
+      <div class="calc-hint" data-i18n="calcHint">⌨️ از صفحه‌کلید هم می‌تونی استفاده کنی</div>
 
     </div>
   </div>
@@ -775,7 +916,7 @@
     <div class="modal-header">
       <div class="modal-title" id="convModalTitle">
         <span class="dot" style="background: var(--accent3); box-shadow: 0 0 10px var(--accent3);"></span>
-        <span>📐 تبدیل واحد</span>
+        <span>📐 <span data-i18n="convModalTitle">تبدیل واحد</span></span>
       </div>
       <button type="button" class="modal-close" data-close aria-label="بستن">✕</button>
     </div>
@@ -783,26 +924,26 @@
       <div class="converter">
 
         <div class="conv-row">
-          <div class="conv-label">دسته</div>
+          <div class="conv-label" data-i18n="convCategory">دسته</div>
           <div class="conv-categories" id="convCategories">
-            <button type="button" class="cat-btn active" data-cat="length">📏 طول</button>
-            <button type="button" class="cat-btn" data-cat="weight">⚖️ وزن</button>
-            <button type="button" class="cat-btn" data-cat="temp">🌡️ دما</button>
+            <button type="button" class="cat-btn active" data-cat="length">📏 <span data-i18n="catLength">طول</span></button>
+            <button type="button" class="cat-btn" data-cat="weight">⚖️ <span data-i18n="catWeight">وزن</span></button>
+            <button type="button" class="cat-btn" data-cat="temp">🌡️ <span data-i18n="catTemp">دما</span></button>
           </div>
         </div>
 
         <div class="conv-row">
-          <div class="conv-label">مقدار</div>
+          <div class="conv-label" data-i18n="convValueLabel">مقدار</div>
           <div class="conv-input-wrap">
             <input type="text" inputmode="decimal" class="conv-input" id="convFromValue" value="1" autocomplete="off">
             <select class="conv-select" id="convFromUnit"></select>
           </div>
         </div>
 
-        <button type="button" class="swap-btn" id="convSwap" title="جابه‌جایی واحدها" aria-label="جابه‌جایی واحدها">⇅</button>
+        <button type="button" class="swap-btn" id="convSwap" data-i18n-title="convSwapTitle" title="جابه‌جایی واحدها" aria-label="جابه‌جایی واحدها">⇅</button>
 
         <div class="conv-row">
-          <div class="conv-label">تبدیل به</div>
+          <div class="conv-label" data-i18n="convToLabel">تبدیل به</div>
           <div class="conv-input-wrap">
             <select class="conv-select" id="convToUnit" style="flex:1;"></select>
           </div>
@@ -815,30 +956,104 @@
   </div>
 </div>
 
+<!-- ===== مودال محاسبه سن ===== -->
+<div class="modal-overlay" id="birthdayModal" data-modal role="dialog" aria-modal="true" aria-labelledby="birthdayModalTitle">
+  <div class="modal-window">
+    <div class="modal-header">
+      <div class="modal-title" id="birthdayModalTitle">
+        <span class="dot" style="background: #f59e0b; box-shadow: 0 0 10px #f59e0b;"></span>
+        <span>🎂 <span data-i18n="birthdayTitle">محاسبه سن</span></span>
+      </div>
+      <button type="button" class="modal-close" data-close aria-label="بستن">✕</button>
+    </div>
+    <div class="modal-body">
+
+      <div class="birthday-banner" id="birthdayBanner">
+        <div class="birthday-emoji">🎉🎂🎈</div>
+        <div class="birthday-text" data-i18n="happyBirthday">تولدت مبارک!</div>
+        <div class="birthday-sub" data-i18n="happyBirthdaySub">امیدوارم سالی پر از شادی داشته باشی 💜</div>
+      </div>
+
+      <div class="birthday-form">
+        <div class="conv-row">
+          <div class="conv-label" data-i18n="birthDateLabel">تاریخ تولد</div>
+          <div class="birth-date-row">
+            <select class="conv-select birth-calendar" id="birthCalendar">
+              <option value="jalali" data-i18n="calJalali">شمسی</option>
+              <option value="gregorian" data-i18n="calGregorian">میلادی</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="birth-inputs" id="jalaliInputs">
+          <select class="conv-select" id="jYear"></select>
+          <select class="conv-select" id="jMonth"></select>
+          <select class="conv-select" id="jDay"></select>
+        </div>
+
+        <div class="birth-inputs" id="gregorianInputs" style="display:none;">
+          <input type="date" class="conv-input" id="gDate">
+        </div>
+
+        <button type="button" class="birth-calc-btn" id="calcAgeBtn" data-i18n="calcAgeBtn">محاسبه سن</button>
+      </div>
+
+      <div class="birth-results" id="birthResults" style="display:none;">
+        <div class="birth-result-card main">
+          <div class="birth-result-label" data-i18n="ageExact">سن دقیق</div>
+          <div class="birth-result-value" id="ageExactValue">—</div>
+        </div>
+
+        <div class="birth-result-grid">
+          <div class="birth-result-card">
+            <div class="birth-result-label" data-i18n="monthsPassed">ماه گذشته</div>
+            <div class="birth-result-value small" id="monthsPassed">—</div>
+          </div>
+          <div class="birth-result-card">
+            <div class="birth-result-label" data-i18n="weeksPassed">هفته گذشته</div>
+            <div class="birth-result-value small" id="weeksPassed">—</div>
+          </div>
+          <div class="birth-result-card">
+            <div class="birth-result-label" data-i18n="daysPassed">روز گذشته</div>
+            <div class="birth-result-value small" id="daysPassed">—</div>
+          </div>
+          <div class="birth-result-card highlight">
+            <div class="birth-result-label" data-i18n="daysUntilBirthday">روز مانده تا تولد</div>
+            <div class="birth-result-value small" id="daysUntilBirthday">—</div>
+          </div>
+        </div>
+
+        <div class="birth-next-birthday" id="nextBirthdayInfo"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
 <!-- ===== مودال درباره ما ===== -->
 <div class="modal-overlay" id="aboutModal" data-modal role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
   <div class="modal-window">
     <div class="modal-header">
       <div class="modal-title" id="aboutModalTitle">
         <span class="dot" style="background: var(--accent); box-shadow: 0 0 10px var(--accent);"></span>
-        <span>💡 درباره ما</span>
+        <span>💡 <span data-i18n="aboutTitle">درباره ما</span></span>
       </div>
       <button type="button" class="modal-close" data-close aria-label="بستن">✕</button>
     </div>
     <div class="modal-body">
       <div class="about-content">
         <div class="about-icon">P.T</div>
-        <h3>ابزارکده</h3>
-        <p class="about-subtitle">مجموعه ابزارهای آنلاین رایگان</p>
+        <h3 data-i18n="logoText">ابزارکده</h3>
+        <p class="about-subtitle" data-i18n="aboutSubtitle">مجموعه ابزارهای آنلاین رایگان</p>
 
         <div class="creator-card">
-          <div class="creator-label">ساخته شده توسط</div>
+          <div class="creator-label" data-i18n="createdBy">ساخته شده توسط</div>
           <div class="creator-name">P.T</div>
         </div>
 
         <div class="about-divider"></div>
 
-        <div class="other-sites-label">دیگر سایت‌های ما</div>
+        <div class="other-sites-label" data-i18n="otherSites">دیگر سایت‌های ما</div>
 
         <a href="https://timeinworld.github.io/Timeinworld/" target="_blank" rel="noopener" class="site-link-card">
           <div class="site-icon">🌍</div>
@@ -855,6 +1070,178 @@
 </div>
 
 <script>
+/* ============ دیکشنری ترجمه ============ */
+var translations = {
+  fa: {
+    pageTitle: 'ابزارکده — مجموعه ابزارهای آنلاین',
+    logoText: 'ابزارکده',
+    aboutBtn: '💡 درباره ما',
+    heroTitle: 'ابزارکده',
+    heroDesc: 'مجموعه‌ای از ابزارهای آنلاین رایگان و ساده — بدون نصب، بدون ثبت‌نام، مستقیم در مرورگر.',
+    heroBadge: '✨ ابزارهای جدید به‌مرور اضافه می‌شوند',
+    toolsHeader: 'ابزارها',
+    toolsCount: '۳ ابزار فعال',
+    calcTitle: 'ماشین‌حساب',
+    calcDesc: 'ماشین‌حساب حرفه‌ای با تاریخچه، پشتیبانی از صفحه‌کلید و طراحی مدرن.',
+    convTitle: 'تبدیل واحد',
+    convDesc: 'تبدیل سریع واحدهای طول، وزن و دما با دقت بالا.',
+    birthdayTitle: 'محاسبه سن',
+    birthdayDesc: 'سن دقیق خود را به سال، ماه، هفته و روز محاسبه کنید و روزهای مانده تا تولد را ببینید.',
+    soonTitle: 'به‌زودی...',
+    soonDesc: 'ابزارهای بیشتری در راه هستند. با ما همراه باشید!',
+    soonBadge: 'در حال ساخت',
+    openTool: 'باز کردن ابزار',
+    footerText: 'مجموعه ابزارهای آنلاین ابزارکده',
+    creatorLabel: 'سازنده:',
+    calcModalTitle: 'ماشین‌حساب',
+    convModalTitle: 'تبدیل واحد',
+    aboutTitle: 'درباره ما',
+    aboutSubtitle: 'مجموعه ابزارهای آنلاین رایگان',
+    createdBy: 'ساخته شده توسط',
+    otherSites: 'دیگر سایت‌های ما',
+    historyBtn: 'تاریخچه',
+    calcHint: '⌨️ از صفحه‌کلید هم می‌تونی استفاده کنی',
+    historyEmpty: 'تاریخچه خالی است',
+    calcError: 'خطا',
+    divZero: '÷ صفر مجاز نیست',
+    convCategory: 'دسته',
+    catLength: 'طول',
+    catWeight: 'وزن',
+    catTemp: 'دما',
+    convValueLabel: 'مقدار',
+    convToLabel: 'تبدیل به',
+    convSwapTitle: 'جابه‌جایی واحدها',
+    convEquals: '⬇ معادل ⬇',
+    unit_mm: 'میلی‌متر',
+    unit_cm: 'سانتی‌متر',
+    unit_m: 'متر',
+    unit_km: 'کیلومتر',
+    unit_in: 'اینچ',
+    unit_ft: 'فوت',
+    unit_yd: 'یارد',
+    unit_mi: 'مایل',
+    unit_mg: 'میلی‌گرم',
+    unit_g: 'گرم',
+    unit_kg: 'کیلوگرم',
+    unit_t: 'تن',
+    unit_oz: 'اونس',
+    unit_lb: 'پوند',
+    unit_C: 'سلسیوس (°C)',
+    unit_F: 'فارنهایت (°F)',
+    unit_K: 'کلوین (K)',
+    langBtn: '🌐 EN',
+    closeAria: 'بستن',
+    happyBirthday: 'تولدت مبارک! 🎉',
+    happyBirthdaySub: 'امیدوارم سالی پر از شادی داشته باشی 💜',
+    birthDateLabel: 'تاریخ تولد',
+    calJalali: 'شمسی',
+    calGregorian: 'میلادی',
+    calcAgeBtn: 'محاسبه سن',
+    ageExact: 'سن دقیق',
+    monthsPassed: 'ماه گذشته',
+    weeksPassed: 'هفته گذشته',
+    daysPassed: 'روز گذشته',
+    daysUntilBirthday: 'روز مانده تا تولد',
+    yearUnit: 'سال',
+    monthUnit: 'ماه',
+    dayUnit: 'روز',
+    weekUnit: 'هفته',
+    birthInvalid: 'تاریخ نامعتبر است',
+    birthFuture: 'تاریخ تولد نمی‌تواند در آینده باشد',
+    birthNextIn: 'تولد بعدی شما در {days} روز دیگر است',
+    birthToday: 'امروز روز تولد شماست! 🎂'
+  },
+  en: {
+    pageTitle: 'Abzarkade — Online Tools Collection',
+    logoText: 'Abzarkade',
+    aboutBtn: '💡 About Us',
+    heroTitle: 'Abzarkade',
+    heroDesc: 'A collection of free and simple online tools — no install, no signup, right in your browser.',
+    heroBadge: '✨ New tools are added over time',
+    toolsHeader: 'Tools',
+    toolsCount: '3 Active Tools',
+    calcTitle: 'Calculator',
+    calcDesc: 'Professional calculator with history, keyboard support and modern design.',
+    convTitle: 'Unit Converter',
+    convDesc: 'Fast conversion of length, weight and temperature units with high precision.',
+    birthdayTitle: 'Age Calculator',
+    birthdayDesc: 'Calculate your exact age in years, months, weeks and days, and see days until your birthday.',
+    soonTitle: 'Coming Soon...',
+    soonDesc: 'More tools are on the way. Stay tuned!',
+    soonBadge: 'Under Construction',
+    openTool: 'Open Tool',
+    footerText: 'Abzarkade Online Tools Collection',
+    creatorLabel: 'Creator:',
+    calcModalTitle: 'Calculator',
+    convModalTitle: 'Unit Converter',
+    aboutTitle: 'About Us',
+    aboutSubtitle: 'Free online tools collection',
+    createdBy: 'Created by',
+    otherSites: 'Our other sites',
+    historyBtn: 'History',
+    calcHint: '⌨️ You can also use the keyboard',
+    historyEmpty: 'History is empty',
+    calcError: 'Error',
+    divZero: '÷ Division by zero',
+    convCategory: 'Category',
+    catLength: 'Length',
+    catWeight: 'Weight',
+    catTemp: 'Temperature',
+    convValueLabel: 'Value',
+    convToLabel: 'Convert to',
+    convSwapTitle: 'Swap units',
+    convEquals: '⬇ equals ⬇',
+    unit_mm: 'Millimeter',
+    unit_cm: 'Centimeter',
+    unit_m: 'Meter',
+    unit_km: 'Kilometer',
+    unit_in: 'Inch',
+    unit_ft: 'Foot',
+    unit_yd: 'Yard',
+    unit_mi: 'Mile',
+    unit_mg: 'Milligram',
+    unit_g: 'Gram',
+    unit_kg: 'Kilogram',
+    unit_t: 'Ton',
+    unit_oz: 'Ounce',
+    unit_lb: 'Pound',
+    unit_C: 'Celsius (°C)',
+    unit_F: 'Fahrenheit (°F)',
+    unit_K: 'Kelvin (K)',
+    langBtn: '🌐 فارسی',
+    closeAria: 'Close',
+    happyBirthday: 'Happy Birthday! 🎉',
+    happyBirthdaySub: 'Wishing you a year full of joy 💜',
+    birthDateLabel: 'Birth Date',
+    calJalali: 'Jalali',
+    calGregorian: 'Gregorian',
+    calcAgeBtn: 'Calculate Age',
+    ageExact: 'Exact Age',
+    monthsPassed: 'Months passed',
+    weeksPassed: 'Weeks passed',
+    daysPassed: 'Days passed',
+    daysUntilBirthday: 'Days until birthday',
+    yearUnit: 'years',
+    monthUnit: 'months',
+    dayUnit: 'days',
+    weekUnit: 'weeks',
+    birthInvalid: 'Invalid date',
+    birthFuture: 'Birth date cannot be in the future',
+    birthNextIn: 'Your next birthday is in {days} days',
+    birthToday: 'Today is your birthday! 🎂'
+  }
+};
+
+var currentLang = 'fa';
+try {
+  var savedLang = localStorage.getItem('abzarkade_lang');
+  if (savedLang === 'fa' || savedLang === 'en') currentLang = savedLang;
+} catch (e) {}
+
+function t(key) {
+  return (translations[currentLang] && translations[currentLang][key]) || key;
+}
+
 document.addEventListener('DOMContentLoaded', function () {
 
   /* ============ مدیریت مودال‌ها ============ */
@@ -869,7 +1256,6 @@ document.addEventListener('DOMContentLoaded', function () {
     lastFocused = document.activeElement;
     m.classList.add('open');
     document.body.classList.add('modal-open');
-    // فوکوس روی دکمه بستن
     var closeBtn = m.querySelector('[data-close]');
     if (closeBtn) setTimeout(function(){ closeBtn.focus(); }, 50);
   }
@@ -904,7 +1290,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  // فوکوس‌تراپ ساده
   document.addEventListener('keydown', function(e){
     var openM = document.querySelector('.modal-overlay.open');
     if (!openM) return;
@@ -938,7 +1323,6 @@ document.addEventListener('DOMContentLoaded', function () {
   var justCalculated = false;
   var history = [];
 
-  // ✅ باگ #3: تاریخچه به‌صورت آبجکت ذخیره می‌شه
   try {
     var raw = JSON.parse(localStorage.getItem('calc_history_v2') || '[]');
     if (Array.isArray(raw)) {
@@ -990,14 +1374,12 @@ document.addEventListener('DOMContentLoaded', function () {
     renderCalc();
   }
 
-  // ✅ باگ اصلی: تقسیم بر صفر حالا پیام واضح می‌ده
   function calculate() {
     if (!expression && currentInput === '0') return;
     var fullExpr = expression + currentInput;
     try {
       if (!/^[0-9+\-*/.]+$/.test(fullExpr)) throw new Error('invalid');
 
-      // بررسی صریح تقسیم بر صفر
       if (/\/\s*0(\.0*)?(?![0-9])/.test(fullExpr)) {
         throw new Error('div0');
       }
@@ -1005,7 +1387,6 @@ document.addEventListener('DOMContentLoaded', function () {
       var result = Function('"use strict"; return (' + fullExpr + ')')();
 
       if (!isFinite(result) || isNaN(result)) {
-        // اگر NaN شد یعنی چیزی شبیه 0/0 بوده
         throw new Error('div0');
       }
 
@@ -1019,11 +1400,10 @@ document.addEventListener('DOMContentLoaded', function () {
       justCalculated = true;
       addCalcHistory(fullExpr, finalResult);
     } catch (e) {
-      // پیام خطای مخصوص تقسیم بر صفر
       if (e.message === 'div0') {
-        resultEl.textContent = '÷ صفر مجاز نیست';
+        resultEl.textContent = t('divZero');
       } else {
-        resultEl.textContent = 'خطا';
+        resultEl.textContent = t('calcError');
       }
       resultEl.classList.add('error');
       expressionEl.textContent = fullExpr;
@@ -1075,7 +1455,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function renderCalcHistory() {
     if (history.length === 0) {
-      historyEl.innerHTML = '<div class="history-empty">تاریخچه خالی است</div>';
+      historyEl.innerHTML = '<div class="history-empty">' + t('historyEmpty') + '</div>';
       return;
     }
     historyEl.innerHTML = '';
@@ -1084,7 +1464,6 @@ document.addEventListener('DOMContentLoaded', function () {
       div.className = 'history-item';
       div.textContent = item.expr + ' = ' + item.result;
       div.addEventListener('click', function () {
-        // ✅ باگ #3: به‌جای split، مستقیم از result آبجکت استفاده می‌کنیم
         currentInput = String(item.result);
         expression = '';
         justCalculated = true;
@@ -1141,7 +1520,6 @@ document.addEventListener('DOMContentLoaded', function () {
     handleCalcAction(btn);
   });
 
-  // ✅ باگ #1: نگاشت درست کیبورد (اکشن‌ها نه مقدار)
   var keyMap = {
     '0':'0','1':'1','2':'2','3':'3','4':'4','5':'5','6':'6','7':'7','8':'8','9':'9',
     '.':'.', ',':'.',
@@ -1150,7 +1528,6 @@ document.addEventListener('DOMContentLoaded', function () {
     'Enter':'equals', '=':'equals',
     'Backspace':'backspace',
     'Delete':'clear',
-    'Escape':'clear',
     '%':'percent'
   };
 
@@ -1191,56 +1568,67 @@ document.addEventListener('DOMContentLoaded', function () {
     length: {
       base: 'm',
       units: {
-        'mm': { name: 'میلی‌متر', factor: 0.001 },
-        'cm': { name: 'سانتی‌متر', factor: 0.01 },
-        'm':  { name: 'متر', factor: 1 },
-        'km': { name: 'کیلومتر', factor: 1000 },
-        'in': { name: 'اینچ', factor: 0.0254 },
-        'ft': { name: 'فوت', factor: 0.3048 },
-        'yd': { name: 'یارد', factor: 0.9144 },
-        'mi': { name: 'مایل', factor: 1609.344 }
+        'mm': { factor: 0.001 },
+        'cm': { factor: 0.01 },
+        'm':  { factor: 1 },
+        'km': { factor: 1000 },
+        'in': { factor: 0.0254 },
+        'ft': { factor: 0.3048 },
+        'yd': { factor: 0.9144 },
+        'mi': { factor: 1609.344 }
       }
     },
     weight: {
       base: 'g',
       units: {
-        'mg': { name: 'میلی‌گرم', factor: 0.001 },
-        'g':  { name: 'گرم', factor: 1 },
-        'kg': { name: 'کیلوگرم', factor: 1000 },
-        't':  { name: 'تن', factor: 1000000 },
-        'oz': { name: 'اونس', factor: 28.3495 },
-        'lb': { name: 'پوند', factor: 453.592 }
+        'mg': { factor: 0.001 },
+        'g':  { factor: 1 },
+        'kg': { factor: 1000 },
+        't':  { factor: 1000000 },
+        'oz': { factor: 28.3495 },
+        'lb': { factor: 453.592 }
       }
     },
     temp: {
       isTemp: true,
       units: {
-        'C': { name: 'سلسیوس (°C)' },
-        'F': { name: 'فارنهایت (°F)' },
-        'K': { name: 'کلوین (K)' }
+        'C': {},
+        'F': {},
+        'K': {}
       }
     }
   };
 
   var currentCategory = 'length';
 
+  function getUnitName(key) {
+    return t('unit_' + key) || key;
+  }
+
   function populateUnits() {
     var data = unitsData[currentCategory];
+    var prevFrom = convFromUnit.value;
+    var prevTo = convToUnit.value;
     convFromUnit.innerHTML = '';
     convToUnit.innerHTML = '';
     var keys = Object.keys(data.units);
     keys.forEach(function(k){
       var o1 = document.createElement('option');
       o1.value = k;
-      o1.textContent = data.units[k].name;
+      o1.textContent = getUnitName(k);
       convFromUnit.appendChild(o1);
 
       var o2 = document.createElement('option');
       o2.value = k;
-      o2.textContent = data.units[k].name;
+      o2.textContent = getUnitName(k);
       convToUnit.appendChild(o2);
     });
-    if (keys.length > 1) convToUnit.value = keys[1];
+    if (keys.indexOf(prevFrom) !== -1) convFromUnit.value = prevFrom;
+    if (keys.indexOf(prevTo) !== -1) {
+      convToUnit.value = prevTo;
+    } else if (keys.length > 1) {
+      convToUnit.value = keys[1];
+    }
     convert();
   }
 
@@ -1252,11 +1640,9 @@ document.addEventListener('DOMContentLoaded', function () {
     return rounded.toLocaleString('en-US', { maximumFractionDigits: 6 });
   }
 
-  // ✅ باگ #4: ورودی تبدیل واحد حالا type=text هست و به‌صورت دستی parse می‌شه
   function parseConvInput(str) {
     if (!str) return NaN;
     var cleaned = String(str).replace(/[^0-9.\-]/g, '');
-    // فقط یک منفی در ابتدا و یک نقطه مجاز باشه
     var neg = cleaned.startsWith('-') ? '-' : '';
     cleaned = cleaned.replace(/-/g, '');
     var parts = cleaned.split('.');
@@ -1288,13 +1674,13 @@ document.addEventListener('DOMContentLoaded', function () {
       result = value * fromFactor / toFactor;
     }
 
-    var fromName = data.units[from].name;
-    var toName = data.units[to].name;
+    var fromName = getUnitName(from);
+    var toName = getUnitName(to);
 
     convResult.innerHTML =
       '<span class="conv-num">' + formatNumber(value) + '</span> ' +
       '<span class="conv-unit-fa">' + fromName + '</span>' +
-      '<span class="eq">⬇ معادل ⬇</span>' +
+      '<span class="eq">' + t('convEquals') + '</span>' +
       '<span class="conv-num">' + formatNumber(result) + '</span> ' +
       '<span class="conv-unit-fa">' + toName + '</span>';
   }
@@ -1319,10 +1705,292 @@ document.addEventListener('DOMContentLoaded', function () {
     convert();
   });
 
-  populateUnits();
+  /* ============ محاسبه سن ============ */
+  var birthCalendar = document.getElementById('birthCalendar');
+  var jalaliInputs = document.getElementById('jalaliInputs');
+  var gregorianInputs = document.getElementById('gregorianInputs');
+  var jYear = document.getElementById('jYear');
+  var jMonth = document.getElementById('jMonth');
+  var jDay = document.getElementById('jDay');
+  var gDate = document.getElementById('gDate');
+  var calcAgeBtn = document.getElementById('calcAgeBtn');
+  var birthResults = document.getElementById('birthResults');
+  var birthdayBanner = document.getElementById('birthdayBanner');
+
+  var monthNamesFa = ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+  var monthNamesEn = ['Farvardin','Ordibehesht','Khordad','Tir','Mordad','Shahrivar','Mehr','Aban','Azar','Dey','Bahman','Esfand'];
+
+  function jalaliToGregorian(jy, jm, jd) {
+    var g_days_in_month = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    var j_days_in_month = [31, 31, 31, 31, 31, 31, 30, 30, 30, 30, 30, 29];
+
+    jy += 1595;
+    var days = -355668 + (365 * jy) + (Math.floor(jy / 33) * 8) + Math.floor(((jy % 33) + 3) / 4) + jd;
+    for (var i = 0; i < jm - 1; i++) days += j_days_in_month[i];
+
+    var gy = 400 * Math.floor(days / 146097);
+    days %= 146097;
+    if (days > 36524) {
+      gy += 100 * Math.floor(--days / 36524);
+      days %= 36524;
+      if (days >= 365) days++;
+    }
+    gy += 4 * Math.floor(days / 1461);
+    days %= 1461;
+    if (days > 365) {
+      gy += Math.floor((days - 1) / 365);
+      days = (days - 1) % 365;
+    }
+    var gd = days + 1;
+    var leap = (gy % 4 === 0 && gy % 100 !== 0) || (gy % 400 === 0);
+    var monthDays = g_days_in_month.slice();
+    if (leap) monthDays[1] = 29;
+    var gm = 0;
+    while (gm < 12 && gd > monthDays[gm]) {
+      gd -= monthDays[gm];
+      gm++;
+    }
+    return { gy: gy, gm: gm + 1, gd: gd };
+  }
+
+  function gregorianToJalali(gy, gm, gd) {
+    var g_days_in_month = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    var j_days_in_month = [31, 31, 31, 31, 31, 31, 30, 30, 30, 30, 30, 29];
+    gy -= 1600; gm -= 1; gd -= 1;
+    var g_day_no = 365 * gy + Math.floor((gy + 3) / 4) - Math.floor((gy + 99) / 100) + Math.floor((gy + 399) / 400);
+    for (var i = 0; i < gm; i++) g_day_no += g_days_in_month[i];
+    if (gm > 1 && ((gy + 1600) % 4 === 0 && ((gy + 1600) % 100 !== 0 || (gy + 1600) % 400 === 0))) g_day_no++;
+    g_day_no += gd;
+
+    var j_day_no = g_day_no - 79;
+    var j_np = Math.floor(j_day_no / 12053);
+    j_day_no %= 12053;
+    var jy = 979 + 33 * j_np + 4 * Math.floor(j_day_no / 1461);
+    j_day_no %= 1461;
+    if (j_day_no >= 366) {
+      jy += Math.floor((j_day_no - 1) / 365);
+      j_day_no = (j_day_no - 1) % 365;
+    }
+    var jm = 0;
+    while (jm < 12 && j_day_no >= j_days_in_month[jm]) {
+      j_day_no -= j_days_in_month[jm];
+      jm++;
+    }
+    return { jy: jy, jm: jm + 1, jd: j_day_no + 1 };
+  }
+
+  function populateYears() {
+    var thisYear = new Date().getFullYear();
+    var thisJYear = gregorianToJalali(thisYear, 1, 1).jy;
+    jYear.innerHTML = '';
+    for (var y = thisJYear; y >= 1300; y--) {
+      var opt = document.createElement('option');
+      opt.value = y;
+      opt.textContent = y;
+      jYear.appendChild(opt);
+    }
+    jYear.value = thisJYear - 20;
+  }
+
+  function populateMonths() {
+    var prev = jMonth.value;
+    jMonth.innerHTML = '';
+    for (var i = 1; i <= 12; i++) {
+      var opt = document.createElement('option');
+      opt.value = i;
+      opt.textContent = (currentLang === 'fa' ? monthNamesFa[i-1] : monthNamesEn[i-1]);
+      jMonth.appendChild(opt);
+    }
+    if (prev) jMonth.value = prev;
+  }
+
+  function populateDays() {
+    var prev = jDay.value;
+    jDay.innerHTML = '';
+    for (var i = 1; i <= 31; i++) {
+      var opt = document.createElement('option');
+      opt.value = i;
+      opt.textContent = i;
+      jDay.appendChild(opt);
+    }
+    if (prev) jDay.value = prev;
+  }
+
+  function getSelectedDate() {
+    if (birthCalendar.value === 'jalali') {
+      var jy = parseInt(jYear.value, 10);
+      var jm = parseInt(jMonth.value, 10);
+      var jd = parseInt(jDay.value, 10);
+      var maxDays = jm <= 6 ? 31 : (jm <= 11 ? 30 : 29);
+      if (jd > maxDays) return null;
+      var g = jalaliToGregorian(jy, jm, jd);
+      return new Date(g.gy, g.gm - 1, g.gd);
+    } else {
+      if (!gDate.value) return null;
+      var parts = gDate.value.split('-');
+      return new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+    }
+  }
+
+  function calculateAge() {
+    var birth = getSelectedDate();
+    if (!birth || isNaN(birth.getTime())) {
+      alert(t('birthInvalid'));
+      return;
+    }
+
+    var today = new Date();
+    today.setHours(0, 0, 0, 0);
+    birth.setHours(0, 0, 0, 0);
+
+    if (birth > today) {
+      alert(t('birthFuture'));
+      return;
+    }
+
+    var years = today.getFullYear() - birth.getFullYear();
+    var months = today.getMonth() - birth.getMonth();
+    var days = today.getDate() - birth.getDate();
+
+    if (days < 0) {
+      months--;
+      var prevMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+      days += prevMonth.getDate();
+    }
+    if (months < 0) {
+      years--;
+      months += 12;
+    }
+
+    var oneDay = 24 * 60 * 60 * 1000;
+    var totalDays = Math.floor((today - birth) / oneDay);
+    var totalWeeks = Math.floor(totalDays / 7);
+    var totalMonths = years * 12 + months;
+
+    var nextBirthday = new Date(today.getFullYear(), birth.getMonth(), birth.getDate());
+    if (nextBirthday < today) {
+      nextBirthday.setFullYear(today.getFullYear() + 1);
+    }
+    var daysUntil = Math.round((nextBirthday - today) / oneDay);
+    var isBirthdayToday = (today.getMonth() === birth.getMonth() && today.getDate() === birth.getDate());
+
+    document.getElementById('ageExactValue').innerHTML =
+      '<span class="num">' + years + '</span> <span class="unit-fa">' + t('yearUnit') + '</span> ' +
+      '<span class="num">' + months + '</span> <span class="unit-fa">' + t('monthUnit') + '</span> ' +
+      '<span class="num">' + days + '</span> <span class="unit-fa">' + t('dayUnit') + '</span>';
+
+    document.getElementById('monthsPassed').innerHTML =
+      '<span class="num">' + totalMonths.toLocaleString('en-US') + '</span>';
+    document.getElementById('weeksPassed').innerHTML =
+      '<span class="num">' + totalWeeks.toLocaleString('en-US') + '</span>';
+    document.getElementById('daysPassed').innerHTML =
+      '<span class="num">' + totalDays.toLocaleString('en-US') + '</span>';
+    document.getElementById('daysUntilBirthday').innerHTML =
+      '<span class="num">' + (isBirthdayToday ? 0 : daysUntil).toLocaleString('en-US') + '</span>';
+
+    if (isBirthdayToday) {
+      birthdayBanner.classList.add('show');
+      document.getElementById('nextBirthdayInfo').innerHTML = '🎉 ' + t('birthToday');
+    } else {
+      birthdayBanner.classList.remove('show');
+      document.getElementById('nextBirthdayInfo').innerHTML =
+        t('birthNextIn').replace('{days}', daysUntil);
+    }
+
+    birthResults.style.display = 'flex';
+
+    try {
+      localStorage.setItem('abzarkade_birthdate', JSON.stringify({
+        calendar: birthCalendar.value,
+        jalali: birthCalendar.value === 'jalali' ? { y: jYear.value, m: jMonth.value, d: jDay.value } : null,
+        gregorian: birthCalendar.value === 'gregorian' ? gDate.value : null
+      }));
+    } catch (e) {}
+  }
+
+  birthCalendar.addEventListener('change', function(){
+    if (birthCalendar.value === 'jalali') {
+      jalaliInputs.style.display = 'flex';
+      gregorianInputs.style.display = 'none';
+    } else {
+      jalaliInputs.style.display = 'none';
+      gregorianInputs.style.display = 'flex';
+    }
+  });
+
+  calcAgeBtn.addEventListener('click', calculateAge);
+
+  function loadSavedBirthdate() {
+    try {
+      var saved = JSON.parse(localStorage.getItem('abzarkade_birthdate') || 'null');
+      if (!saved) return;
+      if (saved.calendar === 'jalali' && saved.jalali) {
+        birthCalendar.value = 'jalali';
+        jYear.value = saved.jalali.y;
+        jMonth.value = saved.jalali.m;
+        jDay.value = saved.jalali.d;
+      } else if (saved.calendar === 'gregorian' && saved.gregorian) {
+        birthCalendar.value = 'gregorian';
+        gDate.value = saved.gregorian;
+        jalaliInputs.style.display = 'none';
+        gregorianInputs.style.display = 'flex';
+      }
+      setTimeout(calculateAge, 100);
+    } catch (e) {}
+  }
+
+  populateYears();
+  populateMonths();
+  populateDays();
+  loadSavedBirthdate();
+
+  /* ============ سیستم زبان ============ */
+  function applyLanguage(lang) {
+    currentLang = lang;
+    try { localStorage.setItem('abzarkade_lang', lang); } catch (e) {}
+
+    document.documentElement.lang = lang;
+    document.documentElement.dir = (lang === 'fa') ? 'rtl' : 'ltr';
+
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var key = el.getAttribute('data-i18n');
+      var val = t(key);
+      if (val) el.textContent = val;
+    });
+
+    document.querySelectorAll('[data-i18n-title]').forEach(function(el){
+      var key = el.getAttribute('data-i18n-title');
+      var val = t(key);
+      if (val) el.title = val;
+    });
+
+    document.querySelectorAll('[data-close]').forEach(function(el){
+      el.setAttribute('aria-label', t('closeAria'));
+    });
+
+    document.title = t('pageTitle');
+
+    var langBtn = document.getElementById('langBtn');
+    langBtn.textContent = t('langBtn');
+
+    renderCalcHistory();
+    renderCalc();
+    populateMonths();
+    populateUnits();
+
+    if (birthResults && birthResults.style.display !== 'none') {
+      try { calculateAge(); } catch (e) {}
+    }
+  }
+
+  document.getElementById('langBtn').addEventListener('click', function(){
+    applyLanguage(currentLang === 'fa' ? 'en' : 'fa');
+  });
+
+  applyLanguage(currentLang);
 
 });
 </script>
 
 </body>
-</html>
+ </html>
